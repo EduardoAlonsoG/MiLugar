@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lote 4.2: CoordinatorLayout como raíz para anclar el FAB a la BottomAppBar (D4.1) -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/coordRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".ConfirmacionActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clRaiz"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/margen_barra_inferior">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/tbConfirmacion"
+            style="@style/MiLugar.BarraSuperior"
+            android:layout_width="0dp"
+            android:layout_height="?attr/actionBarSize"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:title="@string/app_name" />
+
+        <ImageView
+            android:id="@+id/ivConfirmado"
+            android:layout_width="@dimen/tamano_logo_chico"
+            android:layout_height="@dimen/tamano_logo_chico"
+            android:layout_marginTop="@dimen/espaciado_grande"
+            android:contentDescription="@string/desc_confirmado"
+            android:src="@drawable/ic_confirmado"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tbConfirmacion" />
+
+        <TextView
+            android:id="@+id/tvTitulo"
+            style="@style/MiLugar.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_medio"
+            android:text="@string/reservacion_confirmada"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/ivConfirmado" />
+
+        <TextView
+            android:id="@+id/tvSubtitulo"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_chico"
+            android:text="@string/subtitulo_confirmacion"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTitulo" />
+
+        <!-- Tabla Lugar / Fecha / Hora / Placa / Folio. Los valores llegan por Intent desde
+             SeleccionLugarActivity (Lote 2.3); tools:text sólo sirve para el editor -->
+
+        <TableLayout
+            android:id="@+id/tlDetalle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaciado_lateral"
+            android:layout_marginTop="@dimen/espaciado_grande"
+            android:layout_marginEnd="@dimen/espaciado_lateral"
+            android:background="@drawable/bg_card"
+            android:padding="@dimen/espaciado_medio"
+            android:stretchColumns="1"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSubtitulo">
+
+            <TableRow
+                android:id="@+id/trFila1"
+                android:paddingTop="@dimen/espaciado_chico"
+                android:paddingBottom="@dimen/espaciado_chico">
+
+                <TextView
+                    android:id="@+id/tvEtiquetaLugar"
+                    style="@style/MiLugar.Subtitulo"
+                    android:text="@string/etiqueta_lugar" />
+
+                <TextView
+                    android:id="@+id/tvValorLugar"
+                    style="@style/MiLugar.Etiqueta"
+                    android:gravity="end"
+                    tools:text="@string/valor_faltante" />
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/trFila2"
+                android:paddingTop="@dimen/espaciado_chico"
+                android:paddingBottom="@dimen/espaciado_chico">
+
+                <TextView
+                    android:id="@+id/tvEtiquetaFecha"
+                    style="@style/MiLugar.Subtitulo"
+                    android:text="@string/etiqueta_fecha" />
+
+                <TextView
+                    android:id="@+id/tvValorFecha"
+                    style="@style/MiLugar.Etiqueta"
+                    android:gravity="end"
+                    tools:text="@string/valor_faltante" />
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/trFila3"
+                android:paddingTop="@dimen/espaciado_chico"
+                android:paddingBottom="@dimen/espaciado_chico">
+
+                <TextView
+                    android:id="@+id/tvEtiquetaHora"
+                    style="@style/MiLugar.Subtitulo"
+                    android:text="@string/etiqueta_hora" />
+
+                <TextView
+                    android:id="@+id/tvValorHora"
+                    style="@style/MiLugar.Etiqueta"
+                    android:gravity="end"
+                    tools:text="@string/valor_faltante" />
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/trFila4"
+                android:paddingTop="@dimen/espaciado_chico"
+                android:paddingBottom="@dimen/espaciado_chico">
+
+                <TextView
+                    android:id="@+id/tvEtiquetaPlaca"
+                    style="@style/MiLugar.Subtitulo"
+                    android:text="@string/etiqueta_placa" />
+
+                <TextView
+                    android:id="@+id/tvValorPlaca"
+                    style="@style/MiLugar.Etiqueta"
+                    android:gravity="end"
+                    tools:text="@string/valor_placa" />
+
+            </TableRow>
+
+            <TableRow
+                android:id="@+id/trFila5"
+                android:paddingTop="@dimen/espaciado_chico"
+                android:paddingBottom="@dimen/espaciado_chico">
+
+                <TextView
+                    android:id="@+id/tvEtiquetaFolio"
+                    style="@style/MiLugar.Subtitulo"
+                    android:text="@string/etiqueta_folio" />
+
+                <TextView
+                    android:id="@+id/tvValorFolio"
+                    style="@style/MiLugar.Etiqueta"
+                    android:gravity="end"
+                    tools:text="@string/valor_faltante" />
+
+            </TableRow>
+
+        </TableLayout>
+
+        <Button
+            android:id="@+id/btnVolverInicio"
+            style="@style/MiLugar.BotonPrimario"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaciado_lateral"
+            android:layout_marginEnd="@dimen/espaciado_lateral"
+            android:layout_marginBottom="@dimen/espaciado_medio"
+            android:text="@string/volver_inicio"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <include layout="@layout/barra_inferior" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

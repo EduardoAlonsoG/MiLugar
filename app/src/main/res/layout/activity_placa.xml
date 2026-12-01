@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".PlacaActivity">
+
+    <!-- El tema es NoActionBar: esta Toolbar hace de barra superior (D0.5) -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tbPlaca"
+        style="@style/MiLugar.BarraSuperior"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/titulo_placa" />
+
+    <TextView
+        android:id="@+id/tvSubtitulo"
+        style="@style/MiLugar.Subtitulo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginTop="@dimen/espaciado_medio"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:text="@string/subtitulo_placa"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbPlaca" />
+
+    <!-- Lote 3.8 · TextureView: vista previa de la cámara. D3.9: sólo se ve en teléfono físico;
+         en el emulador se queda en negro sin dar error. Ocupa el espacio entre el subtítulo y el campo -->
+    <TextureView
+        android:id="@+id/txvCamara"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginTop="@dimen/espaciado_medio"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:layout_marginBottom="@dimen/espaciado_medio"
+        android:contentDescription="@string/desc_vista_camara"
+        app:layout_constraintBottom_toTopOf="@id/tvEtiquetaPlaca"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitulo" />
+
+    <!-- Si se niega el permiso de cámara, la placa se escribe a mano -->
+    <TextView
+        android:id="@+id/tvEtiquetaPlaca"
+        style="@style/MiLugar.Etiqueta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:text="@string/etiqueta_placa"
+        app:layout_constraintBottom_toTopOf="@id/etPlaca"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <EditText
+        android:id="@+id/etPlaca"
+        style="@style/MiLugar.CampoTexto"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginTop="@dimen/espaciado_chico"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:layout_marginBottom="@dimen/espaciado_medio"
+        android:autofillHints=""
+        android:hint="@string/valor_placa"
+        android:inputType="textCapCharacters"
+        app:layout_constraintBottom_toTopOf="@id/btnGuardarPlaca"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Button
+        android:id="@+id/btnGuardarPlaca"
+        style="@style/MiLugar.BotonPrimario"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:layout_marginBottom="@dimen/espaciado_medio"
+        android:text="@string/accion_guardar_placa"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

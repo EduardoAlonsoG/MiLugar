@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Android 15+ dibuja la app detrás de la barra de estado e ignora statusBarColor.
+        Se usan iconos oscuros para que se vean sobre el fondo blanco de las pantallas.
+    -->
+    <style name="Theme.MiLugar" parent="Base.Theme.MiLugar">
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

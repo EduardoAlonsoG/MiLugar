@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".TutorialActivity">
+
+    <!-- El tema es NoActionBar: esta Toolbar hace de barra superior (D0.5) -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tbTutorial"
+        style="@style/MiLugar.BarraSuperior"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/titulo_tutorial" />
+
+    <TextView
+        android:id="@+id/tvSubtitulo"
+        style="@style/MiLugar.Subtitulo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginTop="@dimen/espaciado_medio"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:text="@string/subtitulo_tutorial"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbTutorial" />
+
+    <!-- Lote 3.7 · VideoView. Ocupa el ancho y se centra en el espacio libre; los controles
+         del MediaController se dibujan sobre él gracias a setAnchorView() (D3.8) -->
+    <VideoView
+        android:id="@+id/vvTutorial"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginTop="@dimen/espaciado_medio"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:contentDescription="@string/desc_video_tutorial"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitulo" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

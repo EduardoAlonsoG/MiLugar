@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Options menu de la barra superior -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_notificaciones"
+        android:icon="@drawable/ic_bell"
+        android:title="@string/notificaciones"
+        app:iconTint="@color/white"
+        app:showAsAction="ifRoom" />
+    <item
+        android:id="@+id/action_cerrar_sesion"
+        android:title="@string/cerrar_sesion"
+        app:showAsAction="never" />
+</menu>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote 4.1 · Menú de opciones de SeleccionLugarActivity.
+    Sólo acciones sobre la pantalla actual, no destinos (tabla 6.4 de FASES.md):
+    los destinos viven en el menú principal, el drawer y la barra inferior.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_actualizar_lista"
+        android:title="@string/menu_actualizar_lista"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_elegir_fecha_hora"
+        android:title="@string/menu_elegir_fecha_hora"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_limpiar_seleccion"
+        android:title="@string/menu_limpiar_seleccion"
+        app:showAsAction="never" />
+</menu>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lote 4.2: CoordinatorLayout como raíz para anclar el FAB a la BottomAppBar (D4.1) -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/coordRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".PerfilActivity">
+
+    <LinearLayout
+        android:id="@+id/llRaiz"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_marginBottom="@dimen/margen_barra_inferior">
+
+        <!-- FrameLayout: apila el fondo navy y el avatar, que queda montado sobre el borde -->
+        <FrameLayout
+            android:id="@+id/flHeader"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/alto_header">
+
+            <View
+                android:id="@+id/vFondoHeader"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/alto_fondo_header"
+                android:layout_gravity="top"
+                android:background="@drawable/bg_header_navy" />
+
+            <TextView
+                android:id="@+id/tvTitulo"
+                style="@style/MiLugar.TituloHeader"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|center_horizontal"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/titulo_perfil" />
+
+            <ImageView
+                android:id="@+id/ivAvatar"
+                android:layout_width="@dimen/tamano_avatar"
+                android:layout_height="@dimen/tamano_avatar"
+                android:layout_gravity="bottom|center_horizontal"
+                android:background="@drawable/bg_avatar"
+                android:contentDescription="@string/desc_avatar"
+                android:padding="@dimen/espaciado_grande"
+                android:src="@drawable/ic_perfil" />
+
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvNombre"
+            style="@style/MiLugar.Titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/espaciado_chico"
+            tools:text="@string/perfil_nombre" />
+
+        <TextView
+            android:id="@+id/tvCorreo"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            tools:text="@string/perfil_correo" />
+
+        <ScrollView
+            android:id="@+id/svOpciones"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:id="@+id/llOpciones"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/espaciado_lateral">
+
+                <RelativeLayout
+                    android:id="@+id/rlEditarPerfil"
+                    style="@style/MiLugar.ItemMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/ivEditarPerfil"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_icono_seccion"
+                        android:src="@drawable/ic_editar" />
+
+                    <ImageView
+                        android:id="@+id/ivChevronEditarPerfil"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_chevron"
+                        android:src="@drawable/ic_chevron_derecha" />
+
+                    <TextView
+                        android:id="@+id/tvEditarPerfil"
+                        style="@style/MiLugar.ItemLista"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/espaciado_medio"
+                        android:layout_marginEnd="@dimen/espaciado_medio"
+                        android:layout_toStartOf="@id/ivChevronEditarPerfil"
+                        android:layout_toEndOf="@id/ivEditarPerfil"
+                        android:text="@string/editar_perfil" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rlCambiarPassword"
+                    style="@style/MiLugar.ItemMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/ivCambiarPassword"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_icono_seccion"
+                        android:src="@drawable/ic_candado" />
+
+                    <ImageView
+                        android:id="@+id/ivChevronCambiarPassword"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_chevron"
+                        android:src="@drawable/ic_chevron_derecha" />
+
+                    <TextView
+                        android:id="@+id/tvCambiarPassword"
+                        style="@style/MiLugar.ItemLista"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/espaciado_medio"
+                        android:layout_marginEnd="@dimen/espaciado_medio"
+                        android:layout_toStartOf="@id/ivChevronCambiarPassword"
+                        android:layout_toEndOf="@id/ivCambiarPassword"
+                        android:text="@string/cambiar_password" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rlReservaciones"
+                    style="@style/MiLugar.ItemMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/ivReservaciones"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_icono_seccion"
+                        android:src="@drawable/ic_reservaciones" />
+
+                    <ImageView
+                        android:id="@+id/ivChevronReservaciones"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_chevron"
+                        android:src="@drawable/ic_chevron_derecha" />
+
+                    <TextView
+                        android:id="@+id/tvReservaciones"
+                        style="@style/MiLugar.ItemLista"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/espaciado_medio"
+                        android:layout_marginEnd="@dimen/espaciado_medio"
+                        android:layout_toStartOf="@id/ivChevronReservaciones"
+                        android:layout_toEndOf="@id/ivReservaciones"
+                        android:text="@string/mis_reservaciones" />
+
+                </RelativeLayout>
+
+                <!-- Fase 3 (Lote 3.9): acceso a la calificación del servicio -->
+                <RelativeLayout
+                    android:id="@+id/rlCalificar"
+                    style="@style/MiLugar.ItemMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/ivCalificar"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_icono_seccion"
+                        android:src="@drawable/ic_calificar" />
+
+                    <ImageView
+                        android:id="@+id/ivChevronCalificar"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_chevron"
+                        android:src="@drawable/ic_chevron_derecha" />
+
+                    <TextView
+                        android:id="@+id/tvCalificar"
+                        style="@style/MiLugar.ItemLista"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/espaciado_medio"
+                        android:layout_marginEnd="@dimen/espaciado_medio"
+                        android:layout_toStartOf="@id/ivChevronCalificar"
+                        android:layout_toEndOf="@id/ivCalificar"
+                        android:text="@string/calificar_servicio" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rlCerrarSesion"
+                    style="@style/MiLugar.ItemMenu"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/ivCerrarSesion"
+                        android:layout_width="@dimen/tamano_icono"
+                        android:layout_height="@dimen/tamano_icono"
+                        android:layout_alignParentStart="true"
+                        android:layout_centerVertical="true"
+                        android:contentDescription="@string/desc_icono_seccion"
+                        android:src="@drawable/ic_salir" />
+
+                    <TextView
+                        android:id="@+id/tvCerrarSesion"
+                        style="@style/MiLugar.ItemLista"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="@dimen/espaciado_medio"
+                        android:layout_toEndOf="@id/ivCerrarSesion"
+                        android:text="@string/cerrar_sesion"
+                        android:textColor="@color/destructive" />
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </LinearLayout>
+
+    <include layout="@layout/barra_inferior" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

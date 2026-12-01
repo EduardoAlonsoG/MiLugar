@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lote 4.2: CoordinatorLayout como raíz para anclar el FAB a la BottomAppBar (D4.1) -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/coordRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".MapaActivity">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clRaiz"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginBottom="@dimen/margen_barra_inferior">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/tbMapa"
+            style="@style/MiLugar.BarraSuperior"
+            android:layout_width="0dp"
+            android:layout_height="?attr/actionBarSize"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:title="@string/titulo_mapa" />
+
+        <TextView
+            android:id="@+id/tvSubtitulo"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaciado_lateral"
+            android:layout_marginTop="@dimen/espaciado_medio"
+            android:layout_marginEnd="@dimen/espaciado_lateral"
+            android:text="@string/subtitulo_mapa"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tbMapa" />
+
+        <!-- Cuadrícula del estacionamiento: 3 filas x 2 columnas. NO es Google Maps. -->
+        <TableLayout
+            android:id="@+id/tlMapa"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaciado_lateral"
+            android:layout_marginTop="@dimen/espaciado_medio"
+            android:layout_marginEnd="@dimen/espaciado_lateral"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvSubtitulo">
+
+            <!-- Fila 1: Edificio A | vacío -->
+            <TableRow android:id="@+id/trFila1">
+
+                <TextView
+                    android:id="@+id/tvEdificioA"
+                    style="@style/MiLugar.CeldaMapa.Edificio"
+                    android:text="@string/edificio_a" />
+
+                <View
+                    android:id="@+id/vCeldaVacia1"
+                    style="@style/MiLugar.CeldaMapa" />
+
+            </TableRow>
+
+            <!-- Fila 2: 6 lugares | 3 lugares.
+                 El color de cada lugar lo asigna MapaActivity.pintarLugares() en tiempo de ejecución;
+                 tools:background sólo sirve para verlo en el editor de Android Studio. -->
+            <TableRow android:id="@+id/trFila2">
+
+                <LinearLayout
+                    android:id="@+id/llLugaresIzquierda"
+                    style="@style/MiLugar.CeldaMapa"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <View
+                            android:id="@+id/vLugar1"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_disponible" />
+                        <View
+                            android:id="@+id/vLugar2"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_disponible" />
+                        <View
+                            android:id="@+id/vLugar3"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_ocupado" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <View
+                            android:id="@+id/vLugar4"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_seleccionado" />
+                        <View
+                            android:id="@+id/vLugar5"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_disponible" />
+                        <View
+                            android:id="@+id/vLugar6"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_disponible" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/llLugaresDerecha"
+                    style="@style/MiLugar.CeldaMapa"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <View
+                            android:id="@+id/vLugar7"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_disponible" />
+                        <View
+                            android:id="@+id/vLugar8"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_ocupado" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <View
+                            android:id="@+id/vLugar9"
+                            style="@style/MiLugar.Lugar"
+                            tools:background="@drawable/dot_disponible" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </TableRow>
+
+            <!-- Fila 3: vacío | Edificio C -->
+            <TableRow android:id="@+id/trFila3">
+
+                <View
+                    android:id="@+id/vCeldaVacia2"
+                    style="@style/MiLugar.CeldaMapa" />
+
+                <TextView
+                    android:id="@+id/tvEdificioC"
+                    style="@style/MiLugar.CeldaMapa.Edificio"
+                    android:text="@string/edificio_c" />
+
+            </TableRow>
+
+        </TableLayout>
+
+        <!-- Leyenda de colores -->
+        <LinearLayout
+            android:id="@+id/llLeyenda"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_medio"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tlMapa">
+
+            <View
+                style="@style/MiLugar.Lugar"
+                android:background="@drawable/dot_disponible" />
+
+            <TextView
+                android:id="@+id/tvLeyendaDisponible"
+                style="@style/MiLugar.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/espaciado_chico"
+                android:text="@string/disponible" />
+
+            <View
+                style="@style/MiLugar.Lugar"
+                android:background="@drawable/dot_ocupado" />
+
+            <TextView
+                android:id="@+id/tvLeyendaOcupado"
+                style="@style/MiLugar.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/espaciado_chico"
+                android:text="@string/ocupado" />
+
+            <View
+                style="@style/MiLugar.Lugar"
+                android:background="@drawable/dot_seleccionado" />
+
+            <TextView
+                android:id="@+id/tvLeyendaSeleccionado"
+                style="@style/MiLugar.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/seleccionado" />
+
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnSeleccionarLugar"
+            style="@style/MiLugar.BotonPrimario"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaciado_lateral"
+            android:layout_marginEnd="@dimen/espaciado_lateral"
+            android:layout_marginBottom="@dimen/espaciado_medio"
+            android:text="@string/seleccionar_lugar"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <include layout="@layout/barra_inferior" />
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:padding="@dimen/espaciado_lateral"
+    tools:context=".LoginActivity">
+
+    <ImageView
+        android:id="@+id/ivLogo"
+        android:layout_width="@dimen/tamano_logo_chico"
+        android:layout_height="@dimen/tamano_logo_chico"
+        android:layout_marginTop="@dimen/espaciado_grande"
+        android:contentDescription="@string/desc_logo"
+        android:src="@drawable/ic_logo_milugar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTitulo"
+        style="@style/MiLugar.Titulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaciado_medio"
+        android:text="@string/iniciar_sesion"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/ivLogo" />
+
+    <TextView
+        android:id="@+id/tvSubtitulo"
+        style="@style/MiLugar.Subtitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaciado_chico"
+        android:text="@string/subtitulo_login"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTitulo" />
+
+    <!-- Formulario apilado verticalmente -->
+    <LinearLayout
+        android:id="@+id/llFormulario"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaciado_grande"
+        android:orientation="vertical"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitulo">
+
+        <TextView
+            android:id="@+id/tvEtiquetaCorreo"
+            style="@style/MiLugar.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/etiqueta_correo" />
+
+        <EditText
+            android:id="@+id/etUsuario"
+            style="@style/MiLugar.CampoTexto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_chico"
+            android:autofillHints="emailAddress"
+            android:hint="@string/hint_usuario"
+            android:inputType="textEmailAddress" />
+
+        <TextView
+            android:id="@+id/tvEtiquetaPassword"
+            style="@style/MiLugar.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_medio"
+            android:text="@string/etiqueta_password" />
+
+        <EditText
+            android:id="@+id/etPassword"
+            style="@style/MiLugar.CampoTexto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_chico"
+            android:autofillHints="password"
+            android:hint="@string/hint_password"
+            android:inputType="textPassword" />
+
+        <!-- CheckBox de Lesson 5 -->
+        <CheckBox
+            android:id="@+id/cbRecordarme"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_chico"
+            android:text="@string/recordar_datos"
+            android:textColor="@color/navy_primary" />
+
+        <TextView
+            android:id="@+id/tvOlvidastePassword"
+            style="@style/MiLugar.Link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:text="@string/olvidaste_password" />
+
+        <Button
+            android:id="@+id/btnIngresar"
+            style="@style/MiLugar.BotonPrimario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_medio"
+            android:text="@string/ingresar" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llCrearCuenta"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tvNoTienesCuenta"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/no_tienes_cuenta" />
+
+        <!-- El clic se engancha desde LoginActivity con setOnClickListener (D0.2) -->
+        <TextView
+            android:id="@+id/tvCrearCuenta"
+            style="@style/MiLugar.Link"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/crear_cuenta" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

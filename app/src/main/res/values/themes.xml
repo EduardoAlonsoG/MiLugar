@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema base que hereda del tema padre de Material Components -->
+    <style name="Base.Theme.MiLugar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/navy_primary</item>
+        <item name="colorPrimaryVariant">@color/navy_primary</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/blue_action</item>
+        <item name="android:windowBackground">@color/white</item>
+        <item name="android:statusBarColor">@color/navy_primary</item>
+    </style>
+
+    <!-- Tema que usa la app (se aplica en el AndroidManifest.xml) -->
+    <style name="Theme.MiLugar" parent="Base.Theme.MiLugar" />
+</resources>

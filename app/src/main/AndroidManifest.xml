@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Fase 2: aviso de reserva confirmada. En API 33+ además se pide en tiempo de ejecución (D2.5) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Fase 3: el WebView del reglamento carga una página por https (D3.7, excepción de la tabla 2.1) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Fase 3: vista previa de la cámara en PlacaActivity. Además se pide en tiempo de ejecución (D3.9) -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- La cámara es opcional: sin ella la placa se escribe a mano -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MiLugar">
+        <!-- Activity de inicio: la que abre el icono de la app -->
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".RecuperarPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".MenuPrincipalActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MapaActivity"
+            android:exported="false" />
+        <!-- Lote 3.1: vertical fija. Al girar, la Activity se recrea y el hilo de la búsqueda
+             seguiría escribiendo en vistas que ya no existen; el manejo de estado no se vio en clase -->
+        <activity
+            android:name=".SeleccionLugarActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
+        <activity
+            android:name=".ConfirmacionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".VehiculosActivity"
+            android:exported="false" />
+        <activity
+            android:name=".PerfilActivity"
+            android:exported="false" />
+
+        <!-- Fase 5 -->
+        <activity
+            android:name=".CrearCuentaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".BienvenidaActivity"
+            android:exported="false" />
+
+        <!-- Fase 3 -->
+        <activity
+            android:name=".FechaHoraActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CalificacionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ReglamentoActivity"
+            android:exported="false" />
+        <activity
+            android:name=".TutorialActivity"
+            android:exported="false" />
+        <!-- Vertical fija: la vista previa se gira 90° para esa orientación (Lote 3.8) -->
+        <activity
+            android:name=".PlacaActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity" />
+    </application>
+
+</manifest>

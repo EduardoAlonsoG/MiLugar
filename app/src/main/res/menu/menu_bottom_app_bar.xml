@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote 4.2 · Destinos de la BottomAppBar. Sustituye a bottom_nav.xml con los mismos cuatro
+    destinos y los mismos iconos de la Fase 1 (D0.6). Sólo los accesos más frecuentes (tabla 6.4).
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/nav_inicio"
+        android:icon="@drawable/ic_inicio"
+        android:title="@string/nav_inicio"
+        app:iconTint="@color/white"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/nav_mapa"
+        android:icon="@drawable/ic_mapa"
+        android:title="@string/nav_mapa"
+        app:iconTint="@color/white"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/nav_vehiculos"
+        android:icon="@drawable/ic_vehiculo"
+        android:title="@string/nav_vehiculos"
+        app:iconTint="@color/white"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/nav_perfil"
+        android:icon="@drawable/ic_perfil"
+        android:title="@string/nav_perfil"
+        app:iconTint="@color/white"
+        app:showAsAction="always" />
+</menu>

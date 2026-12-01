@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo redondeado del estado «Ocupado» en la tarjeta del cajón (Lote 4.3) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/ocupado" />
+    <corners android:radius="@dimen/radio_tarjeta" />
+</shape>

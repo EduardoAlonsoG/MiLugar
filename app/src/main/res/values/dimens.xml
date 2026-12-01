@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="espaciado_lateral">16dp</dimen>
+    <dimen name="espaciado_chico">8dp</dimen>
+    <dimen name="espaciado_medio">16dp</dimen>
+    <dimen name="espaciado_grande">24dp</dimen>
+    <dimen name="radio_esquina">8dp</dimen>
+    <dimen name="radio_tarjeta">12dp</dimen>
+    <dimen name="grosor_borde">1dp</dimen>
+    <dimen name="alto_item_lista">56dp</dimen>
+    <dimen name="tamano_icono">24dp</dimen>
+    <dimen name="tamano_logo">120dp</dimen>
+    <dimen name="tamano_logo_chico">72dp</dimen>
+    <dimen name="tamano_avatar">96dp</dimen>
+    <dimen name="alto_header">160dp</dimen>
+    <dimen name="tamano_lugar">16dp</dimen>   <!-- círculos del mapa -->
+    <dimen name="margen_lugar">6dp</dimen>
+    <dimen name="margen_celda">4dp</dimen>
+    <dimen name="alto_celda_mapa">96dp</dimen>
+    <dimen name="tamano_icono_grande">48dp</dimen>
+    <dimen name="alto_fondo_header">112dp</dimen>
+    <dimen name="grosor_borde_avatar">4dp</dimen>
+    <!-- Fase 4: espacio libre debajo del contenido para la BottomAppBar y el FAB que sobresale de ella -->
+    <dimen name="margen_barra_inferior">88dp</dimen>
+    <!-- Fase 4: tarjeta del cajón -->
+    <dimen name="elevacion_tarjeta">2dp</dimen>
+    <dimen name="padding_chip">4dp</dimen>
+</resources>

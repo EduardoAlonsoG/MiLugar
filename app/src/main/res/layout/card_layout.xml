@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote 4.3 · Tarjeta de un cajón en el RecyclerView.
+    D4.5: la altura va en wrap_content; con match_parent cada tarjeta ocupa la pantalla completa.
+-->
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardCajon"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/espaciado_chico"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardCornerRadius="@dimen/radio_tarjeta"
+    app:cardElevation="@dimen/elevacion_tarjeta"
+    app:cardPreventCornerOverlap="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTarjeta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/espaciado_medio">
+
+        <ImageView
+            android:id="@+id/ivCajon"
+            android:layout_width="@dimen/tamano_icono_grande"
+            android:layout_height="@dimen/tamano_icono_grande"
+            android:background="@drawable/bg_circulo"
+            android:contentDescription="@string/desc_vehiculo"
+            android:padding="@dimen/espaciado_chico"
+            android:src="@drawable/ic_vehiculo"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvClave"
+            style="@style/MiLugar.ItemLista"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaciado_medio"
+            android:layout_marginEnd="@dimen/espaciado_chico"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/tvEstado"
+            app:layout_constraintStart_toEndOf="@id/ivCajon"
+            app:layout_constraintTop_toTopOf="@id/ivCajon"
+            tools:text="@string/valor_faltante" />
+
+        <TextView
+            android:id="@+id/tvUbicacion"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="@id/tvClave"
+            app:layout_constraintStart_toStartOf="@id/tvClave"
+            app:layout_constraintTop_toBottomOf="@id/tvClave"
+            tools:text="@string/valor_faltante" />
+
+        <!-- Libre u Ocupado: el texto y el fondo los asigna el adaptador desde recursos -->
+        <TextView
+            android:id="@+id/tvEstado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/espaciado_chico"
+            android:paddingTop="@dimen/padding_chip"
+            android:paddingEnd="@dimen/espaciado_chico"
+            android:paddingBottom="@dimen/padding_chip"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:background="@drawable/bg_chip_libre"
+            tools:text="@string/estado_libre" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

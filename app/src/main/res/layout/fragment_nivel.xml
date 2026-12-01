@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lote 4.5 · Contenido de las pestañas Nivel 1 y Nivel 2: el mismo fragment con distinto nivel -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/llNivel"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/espaciado_lateral"
+    android:paddingEnd="@dimen/espaciado_lateral"
+    tools:context=".ui.NivelFragment">
+
+    <!-- Lote 4.4: cuántos cajones quedaron después de filtrar -->
+    <TextView
+        android:id="@+id/tvResultados"
+        style="@style/MiLugar.Subtitulo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/espaciado_chico"
+        android:layout_marginBottom="@dimen/espaciado_chico"
+        tools:text="@string/valor_faltante" />
+
+    <!-- Lote 4.3 · Lista de cajones. Sustituye al RadioGroup de las fases anteriores -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvCajones"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:listitem="@layout/card_layout" />
+
+</LinearLayout>

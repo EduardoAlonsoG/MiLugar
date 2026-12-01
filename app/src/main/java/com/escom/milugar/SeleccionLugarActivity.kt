@@ -1,0 +1,406 @@
+package com.escom.milugar
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
+import com.escom.milugar.data.AuthRepository
+import com.escom.milugar.data.NivelPagerAdapter
+import com.escom.milugar.data.ReservaRepository
+import com.escom.milugar.databinding.ActivitySeleccionLugarBinding
+import com.escom.milugar.model.Cajon
+import com.escom.milugar.model.Reserva
+import com.escom.milugar.ui.NivelFragment
+import com.escom.milugar.util.Extras
+import com.escom.milugar.util.Notificaciones
+import com.google.android.material.snackbar.Snackbar
+import com.google.android.material.tabs.TabLayoutMediator
+import java.util.Calendar
+
+/**
+ * Selección y reserva de un cajón. Es la pantalla que más cambia en el proyecto:
+ *
+ * - Fase 2: diálogo de apartado, paso de datos y notificación.
+ * - Fase 3: ProgressBar de búsqueda y sincronización, e ida y vuelta a FechaHoraActivity.
+ * - Fase 4: menú de opciones (4.1), lista con RecyclerView en fragments (4.3), SearchView (4.4),
+ *   pestañas con ViewPager2 (4.5) y Spinner de vehículo (4.6).
+ */
+class SeleccionLugarActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivitySeleccionLugarBinding
+
+    /** Reserva aceptada en el diálogo que espera la respuesta del permiso de notificaciones. */
+    private var reservaPendiente: Intent? = null
+
+    // Lote 3.3: fecha, hora de entrada y duración que regresa FechaHoraActivity
+    private var fecha: String? = null
+    private var hora: String? = null
+    private var horas = 0
+
+    /** Lote 4.3: el cajón que se tocó en la lista de algún nivel. */
+    private var cajonElegido: Cajon? = null
+
+    /** Lote 4.6: placa del vehículo elegido en el Spinner. */
+    private var vehiculoElegido: String? = null
+
+    /** Lote 4.4: lo que está escrito en el SearchView. Los fragments lo leen al crearse. */
+    var textoBusqueda = ""
+        private set
+
+    /** true después de abrir la confirmación: al volver de ahí se limpia la selección. */
+    private var reservaEnviada = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivitySeleccionLugarBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        setSupportActionBar(binding.tbSeleccion)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true) // Flecha para regresar al mapa
+        // En esta pantalla el FAB aparta el cajón elegido, igual que el botón Apartar
+        configurarNavegacionInferior(binding.root, R.id.nav_mapa, esPantallaPrincipal = false) { apartarLugar() }
+
+        configurarPestanas()
+        configurarVehiculos()
+
+        binding.btnApartarLugar.setOnClickListener { apartarLugar() }
+        binding.btnBuscarCajones.setOnClickListener { buscarCajones() }
+        binding.btnCancelarSincronizacion.setOnClickListener { cancelarSincronizacion() }
+        binding.btnElegirFechaHora.setOnClickListener { abrirFechaHora() }
+    }
+
+    // ---------------------------------------------------------------- Lote 4.5 · Pestañas
+
+    private fun configurarPestanas() {
+        binding.vpNiveles.adapter = NivelPagerAdapter(this)
+
+        val titulos = intArrayOf(R.string.tab_nivel_1, R.string.tab_nivel_2, R.string.tab_mis_reservas)
+        TabLayoutMediator(binding.tabNiveles, binding.vpNiveles) { pestana, posicion ->
+            pestana.setText(titulos[posicion])
+        }.attach() // D4.6: sin attach() las pestañas quedan vacías y no responden
+
+        // Desde el drawer o el menú principal se puede llegar directo a «Mis reservas»
+        val pestanaInicial = intent.getIntExtra(Extras.PESTANA, NivelPagerAdapter.PESTANA_NIVEL_1)
+        binding.vpNiveles.setCurrentItem(pestanaInicial, false)
+    }
+
+    // ---------------------------------------------------------------- Lote 4.6 · Spinner
+
+    private fun configurarVehiculos() {
+        val vehiculos = resources.getStringArray(R.array.vehiculos_demo)
+        val adaptador = ArrayAdapter(this, android.R.layout.simple_spinner_item, vehiculos)
+        adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        binding.spVehiculo.adapter = adaptador
+
+        binding.spVehiculo.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            // D4.8: se dispara solo al crear la pantalla con la posición 0, así que el primer
+            // vehículo queda elegido aunque el usuario no toque el Spinner
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                vehiculoElegido = parent?.getItemAtPosition(position).toString()
+            }
+
+            // D4.8: vacío a propósito; con el TODO() que genera Android Studio, la app truena
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+            }
+        }
+    }
+
+    // ---------------------------------------------------------------- Lote 4.3 · Cajón elegido
+
+    /** La llama NivelFragment al tocar una tarjeta. Un cajón ocupado no se puede elegir. */
+    fun elegirCajon(cajon: Cajon) {
+        if (!cajon.disponible) {
+            // D2.2: binding.root como vista
+            Snackbar.make(binding.root, R.string.msg_lugar_apartado, Snackbar.LENGTH_SHORT).show()
+            return
+        }
+        cajonElegido = cajon
+        binding.tvCajonElegido.text = getString(R.string.formato_cajon_elegido, cajon.clave)
+    }
+
+    private fun limpiarSeleccion() {
+        cajonElegido = null
+        binding.tvCajonElegido.setText(R.string.sin_cajon)
+    }
+
+    // ---------------------------------------------------------------- Lote 4.1 · Menú de opciones
+
+    /** D0.5: sólo se llama porque la pantalla registró su Toolbar con setSupportActionBar(). */
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menuInflater.inflate(R.menu.menu_buscar, menu)
+        menuInflater.inflate(R.menu.menu_seleccion, menu)
+        configurarBusqueda(menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_actualizar_lista -> {
+                buscarCajones()
+                true
+            }
+            R.id.action_elegir_fecha_hora -> {
+                abrirFechaHora()
+                true
+            }
+            R.id.action_limpiar_seleccion -> {
+                limpiarSeleccion()
+                true
+            }
+            // Incluye la flecha de regreso, que termina en onSupportNavigateUp()
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    // ---------------------------------------------------------------- Lote 4.4 · SearchView
+
+    /** D4.3: el SearchView es el de AppCompat, igual que en app:actionViewClass. */
+    private fun configurarBusqueda(menu: Menu) {
+        val buscador = menu.findItem(R.id.action_buscar).actionView as SearchView
+        buscador.queryHint = getString(R.string.hint_buscar)
+
+        buscador.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            // Al pulsar buscar en el teclado no hay nada extra que hacer: ya se filtró al escribir
+            override fun onQueryTextSubmit(query: String?): Boolean = false
+
+            override fun onQueryTextChange(newText: String?): Boolean {
+                textoBusqueda = newText.orEmpty()
+                // Se filtran las pestañas de nivel que ya existen; las demás leen textoBusqueda al crearse
+                for (fragment in supportFragmentManager.fragments) {
+                    if (fragment is NivelFragment) fragment.filtrar(textoBusqueda)
+                }
+                return true
+            }
+        })
+    }
+
+    // ---------------------------------------------------------------- Lote 3.3 · Fecha y hora
+
+    private fun abrirFechaHora() {
+        @Suppress("DEPRECATION") // startActivityForResult es el mecanismo visto en clase
+        startActivityForResult(Intent(this, FechaHoraActivity::class.java), CODIGO_FECHA_HORA)
+    }
+
+    /** Recibe la fecha, la hora y la duración elegidas en FechaHoraActivity. */
+    @Deprecated("Se conserva startActivityForResult, que es el mecanismo visto en clase")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == CODIGO_FECHA_HORA && resultCode == RESULT_OK && data != null) {
+            fecha = data.getStringExtra(Extras.FECHA)
+            hora = data.getStringExtra(Extras.HORA)
+            horas = data.getIntExtra(Extras.HORAS, 0)
+            mostrarFechaHora()
+        }
+    }
+
+    private fun mostrarFechaHora() {
+        val fechaElegida = fecha
+        val horaElegida = hora
+        if (fechaElegida == null || horaElegida == null) {
+            binding.tvFechaHoraElegida.setText(R.string.sin_fecha_hora)
+            return
+        }
+        val duracion = resources.getQuantityString(R.plurals.duracion_horas, horas, horas)
+        binding.tvFechaHoraElegida.text =
+            getString(R.string.formato_fecha_hora_elegida, fechaElegida, horaElegida, duracion)
+    }
+
+    // ---------------------------------------------------------------- Lote 3.1 · ProgressBar
+
+    /**
+     * ProgressBar horizontal. Un hilo secundario avanza la barra de 10 en 10 cada medio segundo.
+     * Las vistas sólo se tocan dentro de runOnUiThread (D3.1). Desde la Fase 4 la búsqueda oculta
+     * y vuelve a mostrar las pestañas de cajones; «Actualizar lista» del menú también la llama.
+     */
+    private fun buscarCajones() {
+        // Si ya hay una búsqueda en curso (el botón está desactivado), no se arranca otra
+        if (!binding.btnBuscarCajones.isEnabled) return
+        binding.btnBuscarCajones.isEnabled = false
+
+        limpiarSeleccion()
+        binding.vpNiveles.visibility = View.INVISIBLE
+        binding.pbBusqueda.progress = 0
+        binding.tvPorcentaje.text = getString(R.string.formato_porcentaje, 0)
+        binding.pbBusqueda.visibility = View.VISIBLE
+        binding.tvPorcentaje.visibility = View.VISIBLE
+
+        Thread(Runnable {
+            var progreso = 0
+            while (progreso < 100) {
+                Thread.sleep(PAUSA_BUSQUEDA_MS)
+                progreso += PASO_BUSQUEDA
+                val valor = progreso // Copia fija para el bloque que corre en el hilo principal
+                runOnUiThread {
+                    binding.pbBusqueda.progress = valor
+                    binding.tvPorcentaje.text = getString(R.string.formato_porcentaje, valor)
+                }
+            }
+            runOnUiThread {
+                // D3.2: INVISIBLE conserva el espacio de la barra, así la lista no brinca
+                binding.pbBusqueda.visibility = View.INVISIBLE
+                binding.tvPorcentaje.visibility = View.INVISIBLE
+                binding.vpNiveles.visibility = View.VISIBLE
+                binding.btnBuscarCajones.isEnabled = true
+            }
+        }).start()
+    }
+
+    /** ProgressBar circular. GONE la quita y libera su espacio (D3.2). */
+    private fun cancelarSincronizacion() {
+        binding.llSincronizacion.visibility = View.GONE
+    }
+
+    // ---------------------------------------------------------------- Fase 2 · Apartar
+
+    private fun apartarLugar() {
+        val cajon = cajonElegido
+        if (cajon == null) {
+            // D2.2: el Snackbar siempre recibe binding.root
+            Snackbar.make(binding.root, R.string.msg_selecciona_lugar, Snackbar.LENGTH_SHORT).show()
+            return
+        }
+
+        // Lote 3.3: la fecha y la hora no son constantes; sin ellas no se aparta
+        if (fecha == null || hora == null) {
+            Snackbar.make(binding.root, R.string.msg_elige_fecha_hora, Snackbar.LENGTH_SHORT).show()
+            return
+        }
+
+        // D2.7: AlertDialog de AppCompat, para que respete Theme.MiLugar.
+        // Un solo botón de cada tipo: positivo, negativo y neutral.
+        AlertDialog.Builder(this)
+            .setTitle(R.string.dlg_apartar_titulo)
+            .setMessage(getString(R.string.dlg_apartar_mensaje, cajon.clave))
+            .setPositiveButton(R.string.accion_si) { _, _ -> confirmarApartado(cajon) }
+            .setNegativeButton(R.string.accion_no) { _, _ ->
+                Snackbar.make(binding.root, R.string.msg_no_se_aparto, Snackbar.LENGTH_SHORT).show()
+            }
+            // null: el botón sólo cierra el diálogo
+            .setNeutralButton(R.string.accion_recordar_despues, null)
+            .show()
+    }
+
+    /**
+     * Botón positivo del diálogo. La solicitud del permiso de notificaciones es asíncrona: si
+     * falta, se pide y el apartado termina en onRequestPermissionsResult(), con la respuesta que
+     * haya dado el usuario. Así el diálogo del permiso no queda encimado con la confirmación.
+     */
+    private fun confirmarApartado(cajon: Cajon) {
+        reservaPendiente = crearIntentConfirmacion(cajon)
+        if (Notificaciones.tienePermiso(this)) {
+            terminarApartado()
+        } else {
+            Notificaciones.pedirPermiso(this)
+        }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<out String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == Notificaciones.CODIGO_PERMISO) {
+            // Concedido o negado, la reserva continúa; sin permiso sólo no hay aviso (D2.5)
+            terminarApartado()
+        }
+    }
+
+    /**
+     * Lote 5.4 · Guarda la reserva en Firestore y, sólo si se guardó, lanza la notificación (si
+     * hay permiso) y abre la confirmación con los mismos datos.
+     */
+    private fun terminarApartado() {
+        val intent = reservaPendiente ?: return
+        reservaPendiente = null
+
+        // Lote 5.6: toda escritura ocurre con sesión iniciada y con el UID de la cuenta actual
+        val uid = AuthRepository.uidActual()
+        if (uid == null) {
+            Snackbar.make(binding.root, R.string.msg_sin_sesion, Snackbar.LENGTH_LONG).show()
+            return
+        }
+
+        val reserva = Reserva(
+            folio = intent.getStringExtra(Extras.FOLIO).orEmpty(),
+            uid = uid,
+            cajon = intent.getStringExtra(Extras.LUGAR).orEmpty(),
+            nivel = intent.getIntExtra(Extras.NIVEL, 0),
+            fecha = intent.getStringExtra(Extras.FECHA).orEmpty(),
+            horaInicio = intent.getStringExtra(Extras.HORA).orEmpty(),
+            horas = intent.getIntExtra(Extras.HORAS, 0),
+            placa = intent.getStringExtra(Extras.PLACA).orEmpty(),
+            estado = Reserva.ESTADO_ACTIVA
+        )
+
+        binding.btnApartarLugar.isEnabled = false // Evita guardar dos veces mientras responde
+        ReservaRepository.guardar(reserva) { guardada ->
+            binding.btnApartarLugar.isEnabled = true
+            if (!guardada) {
+                // D5.7: la respuesta llega aquí, después; la app no se cierra si falla
+                Snackbar.make(binding.root, R.string.msg_reserva_error, Snackbar.LENGTH_LONG).show()
+                return@guardar
+            }
+            Notificaciones.notificarReserva(this, reserva.cajon, reserva.horaInicio, reserva.folio, intent)
+            reservaEnviada = true
+            startActivity(intent)
+        }
+    }
+
+    private fun crearIntentConfirmacion(cajon: Cajon): Intent {
+        // Sólo se usan las claves de Extras, nunca literales (D2.3)
+        val intent = Intent(this, ConfirmacionActivity::class.java)
+        intent.putExtra(Extras.LUGAR, cajon.clave)
+        // Lote 4.3: nivel y zona llegan con el modelo Cajon
+        intent.putExtra(Extras.NIVEL, cajon.nivel)
+        intent.putExtra(Extras.ZONA, cajon.zona)
+        // Lote 4.6: la placa del vehículo elegido en el Spinner, ya no siempre la principal
+        intent.putExtra(Extras.PLACA, vehiculoElegido ?: getString(R.string.valor_placa))
+        // Lote 3.3: elegidas en FechaHoraActivity
+        intent.putExtra(Extras.FECHA, fecha)
+        intent.putExtra(Extras.HORA, hora)
+        intent.putExtra(Extras.HORAS, horas)
+        intent.putExtra(Extras.FOLIO, generarFolio())
+        return intent
+    }
+
+    /**
+     * Folio con formato MLG-AAAA-NNNN. Sin persistencia no hay forma de llevar un consecutivo
+     * real, así que NNNN es aleatorio; en la Fase 5 el folio identifica el documento en Firestore.
+     */
+    private fun generarFolio(): String {
+        val anio = Calendar.getInstance().get(Calendar.YEAR)
+        val numero = (1..9999).random()
+        return getString(R.string.formato_folio, anio, numero)
+    }
+
+    override fun onRestart() {
+        super.onRestart()
+        // Al volver con atrás desde la confirmación, no dejar elegido un cajón que ya se apartó.
+        // Al volver de FechaHoraActivity la selección se conserva.
+        if (reservaEnviada) {
+            reservaEnviada = false
+            limpiarSeleccion()
+        }
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        finish()
+        return true
+    }
+
+    companion object {
+        /** Búsqueda simulada: 10 pasos de 10 % cada medio segundo, 5 s en total. */
+        private const val PASO_BUSQUEDA = 10
+        private const val PAUSA_BUSQUEDA_MS = 500L
+
+        /** Identifica la respuesta de FechaHoraActivity en onActivityResult. */
+        private const val CODIGO_FECHA_HORA = 3001
+    }
+}

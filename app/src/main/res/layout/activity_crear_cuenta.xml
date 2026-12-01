@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote 5.1 · Crear cuenta. Pantalla sin maquetado previo en Figma (sección 10).
+    Pre-login: sin barra inferior. El formulario va en un ScrollView para que el teclado no lo tape.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".CrearCuentaActivity">
+
+    <!-- El tema es NoActionBar: esta Toolbar hace de barra superior (D0.5) -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tbCrearCuenta"
+        style="@style/MiLugar.BarraSuperior"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/crear_cuenta" />
+
+    <ScrollView
+        android:id="@+id/svFormulario"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbCrearCuenta">
+
+        <LinearLayout
+            android:id="@+id/llFormulario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espaciado_lateral">
+
+            <TextView
+                android:id="@+id/tvSubtitulo"
+                style="@style/MiLugar.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/subtitulo_crear_cuenta" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaNombre"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_grande"
+                android:text="@string/etiqueta_nombre" />
+
+            <EditText
+                android:id="@+id/etNombre"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints="name"
+                android:hint="@string/etiqueta_nombre"
+                android:inputType="textPersonName|textCapWords" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaBoleta"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_boleta" />
+
+            <EditText
+                android:id="@+id/etBoleta"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints=""
+                android:hint="@string/etiqueta_boleta"
+                android:inputType="number" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaCarrera"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_carrera" />
+
+            <Spinner
+                android:id="@+id/spCarrera"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:minHeight="@dimen/alto_item_lista" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaCorreo"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_correo" />
+
+            <EditText
+                android:id="@+id/etCorreo"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints="emailAddress"
+                android:hint="@string/hint_usuario"
+                android:inputType="textEmailAddress" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaPassword"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_password" />
+
+            <EditText
+                android:id="@+id/etPassword"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints="newPassword"
+                android:hint="@string/hint_password_nueva"
+                android:inputType="textPassword" />
+
+            <Button
+                android:id="@+id/btnCrearCuenta"
+                style="@style/MiLugar.BotonPrimario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_grande"
+                android:text="@string/crear_cuenta" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote 4.7 · Navigation Drawer: la lista completa de secciones, incluidas las poco usadas
+    (tabla 6.4). La barra inferior es sólo un atajo a las cuatro más frecuentes.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:id="@+id/grpPrincipales">
+        <item
+            android:id="@+id/drawer_mapa"
+            android:icon="@drawable/ic_mapa"
+            android:title="@string/mapa_estacionamiento" />
+        <item
+            android:id="@+id/drawer_vehiculos"
+            android:icon="@drawable/ic_vehiculo"
+            android:title="@string/mis_vehiculos" />
+        <item
+            android:id="@+id/drawer_perfil"
+            android:icon="@drawable/ic_perfil"
+            android:title="@string/titulo_perfil" />
+        <item
+            android:id="@+id/drawer_reservaciones"
+            android:icon="@drawable/ic_reservaciones"
+            android:title="@string/mis_reservaciones" />
+    </group>
+
+    <group android:id="@+id/grpInformacion">
+        <item
+            android:id="@+id/drawer_reglamento"
+            android:icon="@drawable/ic_reglamento"
+            android:title="@string/titulo_reglamento" />
+        <item
+            android:id="@+id/drawer_tutorial"
+            android:icon="@drawable/ic_tutorial"
+            android:title="@string/titulo_tutorial" />
+        <item
+            android:id="@+id/drawer_contactanos"
+            android:icon="@drawable/ic_contacto"
+            android:title="@string/contactanos" />
+    </group>
+
+    <group android:id="@+id/grpSesion">
+        <item
+            android:id="@+id/drawer_cerrar_sesion"
+            android:icon="@drawable/ic_salir"
+            android:title="@string/cerrar_sesion" />
+    </group>
+
+</menu>

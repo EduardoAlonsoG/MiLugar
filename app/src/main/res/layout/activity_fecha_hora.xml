@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".FechaHoraActivity">
+
+    <!-- El tema es NoActionBar: esta Toolbar hace de barra superior (D0.5) -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tbFechaHora"
+        style="@style/MiLugar.BarraSuperior"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/titulo_fecha_hora" />
+
+    <TextView
+        android:id="@+id/tvSubtitulo"
+        style="@style/MiLugar.Subtitulo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginTop="@dimen/espaciado_medio"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:text="@string/subtitulo_fecha_hora"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbFechaHora" />
+
+    <!-- Contenido desplazable: el CalendarView del Lote 3.4 no cabe junto con lo demás.
+         Los pickers (Lote 3.3) y el CalendarView (Lote 3.4) se agregan dentro de llContenido -->
+    <ScrollView
+        android:id="@+id/svContenido"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/espaciado_chico"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvSubtitulo">
+
+        <LinearLayout
+            android:id="@+id/llContenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espaciado_lateral">
+
+            <!-- Lote 3.3 · DatePickerDialog y Lote 3.4 · CalendarView: los dos eligen el día -->
+            <TextView
+                android:id="@+id/tvEtiquetaFecha"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/etiqueta_fecha" />
+
+            <Button
+                android:id="@+id/btnElegirFecha"
+                style="@style/MiLugar.BotonSecundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/accion_elegir_fecha" />
+
+            <!-- Los límites minDate y maxDate se asignan desde Kotlin en milisegundos (D3.5) -->
+            <CalendarView
+                android:id="@+id/cvCalendario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico" />
+
+            <!-- Lote 3.3 · TimePickerDialog: hora de entrada en formato de 24 horas -->
+            <TextView
+                android:id="@+id/tvEtiquetaEntrada"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_entrada" />
+
+            <Button
+                android:id="@+id/btnElegirHora"
+                style="@style/MiLugar.BotonSecundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/accion_elegir_hora" />
+
+            <!-- Lote 3.2 · SeekBar: duración de 1 a 8 horas (max = 7, al valor se le suma 1) -->
+            <TextView
+                android:id="@+id/tvEtiquetaDuracion"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_duracion" />
+
+            <TextView
+                android:id="@+id/tvDuracion"
+                style="@style/MiLugar.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                tools:text="@string/etiqueta_duracion" />
+
+            <SeekBar
+                android:id="@+id/sbDuracion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:max="7"
+                android:progress="0" />
+
+            <TextView
+                android:id="@+id/tvAyudaDuracion"
+                style="@style/MiLugar.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/msg_ayuda_duracion" />
+
+            <TableLayout
+                android:id="@+id/tlHorario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:background="@drawable/bg_card"
+                android:padding="@dimen/espaciado_medio"
+                android:stretchColumns="1">
+
+                <TableRow android:id="@+id/trFecha">
+
+                    <TextView
+                        android:id="@+id/tvEtiquetaFechaResumen"
+                        style="@style/MiLugar.Subtitulo"
+                        android:text="@string/etiqueta_fecha" />
+
+                    <TextView
+                        android:id="@+id/tvValorFecha"
+                        style="@style/MiLugar.Etiqueta"
+                        android:gravity="end"
+                        tools:text="@string/valor_faltante" />
+
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/trEntrada"
+                    android:paddingTop="@dimen/espaciado_chico">
+
+                    <TextView
+                        android:id="@+id/tvEtiquetaEntradaResumen"
+                        style="@style/MiLugar.Subtitulo"
+                        android:text="@string/etiqueta_entrada" />
+
+                    <TextView
+                        android:id="@+id/tvValorEntrada"
+                        style="@style/MiLugar.Etiqueta"
+                        android:gravity="end"
+                        tools:text="@string/valor_faltante" />
+
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/trSalida"
+                    android:paddingTop="@dimen/espaciado_chico">
+
+                    <TextView
+                        android:id="@+id/tvEtiquetaSalida"
+                        style="@style/MiLugar.Subtitulo"
+                        android:text="@string/etiqueta_salida" />
+
+                    <TextView
+                        android:id="@+id/tvValorSalida"
+                        style="@style/MiLugar.Etiqueta"
+                        android:gravity="end"
+                        tools:text="@string/valor_faltante" />
+
+                </TableRow>
+
+            </TableLayout>
+
+            <!-- Regresa a SeleccionLugarActivity con la fecha, la hora y la duración -->
+            <Button
+                android:id="@+id/btnListo"
+                style="@style/MiLugar.BotonPrimario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_grande"
+                android:text="@string/accion_listo" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote 4.2 · Barra inferior reutilizable: BottomAppBar con FloatingActionButton anclado.
+    Se inserta con <include layout="@layout/barra_inferior" /> como hijo directo de un
+    CoordinatorLayout (D4.1): sin ese contenedor el FAB no se ancla. Usa <merge> para que la barra y
+    el FAB queden como hermanos dentro del CoordinatorLayout. El comportamiento está en
+    configurarNavegacionInferior() de NavegacionInferior.kt.
+
+    El FAB va al extremo derecho (fabAlignmentMode="end"): con cuatro destinos y el FAB al centro,
+    los iconos se enciman con él en pantallas angostas. Con el FAB al extremo, la barra coloca el
+    menú del lado izquierdo.
+-->
+<merge xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:parentTag="androidx.coordinatorlayout.widget.CoordinatorLayout">
+
+    <com.google.android.material.bottomappbar.BottomAppBar
+        android:id="@+id/babInferior"
+        style="@style/Widget.MaterialComponents.BottomAppBar.Colored"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:fabAlignmentMode="end"
+        app:menu="@menu/menu_bottom_app_bar" />
+
+    <!-- D4.2: anclado con layout_anchor y con contentDescription para los lectores de pantalla -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabApartar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/desc_fab_apartar"
+        app:backgroundTint="@color/blue_action"
+        app:layout_anchor="@id/babInferior"
+        app:srcCompat="@drawable/ic_agregar"
+        app:tint="@color/white" />
+
+</merge>
