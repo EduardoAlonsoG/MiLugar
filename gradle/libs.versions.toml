@@ -13,6 +13,8 @@ recyclerview = "1.3.2"
 # Fase 5 · Lección 10. Versiones comprobadas en Google Maven el 29/11/2026
 firebaseBom = "35.2.0"
 googleServices = "4.6.0"
+# D5.10: Kotlin más nuevo que el que trae AGP 9.4.1 (2.2.10); Firebase 35.x se compiló con Kotlin 2.4
+kotlin = "2.4.21"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -33,3 +35,4 @@ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-co
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }

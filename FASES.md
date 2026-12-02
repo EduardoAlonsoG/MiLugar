@@ -651,6 +651,25 @@ en el Lote 5.6.
 Firestore; con `document()` lo define la aplicación. Como el folio ya existe y aparece en el
 comprobante y en la notificación, conviene que el documento se llame igual.
 
+
+**D5.10 · Firebase 35.x necesita Kotlin 2.4.** AGP 9.4.1 trae su Kotlin integrado en la versión
+2.2.10, y las bibliotecas del BoM 35.x se compilaron con Kotlin 2.4. Sin corregirlo, la compilación
+falla con *«Module was compiled with an incompatible version of Kotlin. The binary version of its
+metadata is 2.4.0, expected version is 2.2.0»*. La corrección es poner un Kotlin más nuevo en el
+classpath del proyecto, en el `build.gradle.kts` de la raíz, **sin aplicarlo** en `app/` (AGP ya
+compila Kotlin por su cuenta y aplicar el plugin ahí da otro error):
+
+```kotlin
+// gradle/libs.versions.toml
+kotlin = "2.4.21"
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+
+// build.gradle.kts de la raíz
+alias(libs.plugins.kotlin.android) apply false
+```
+
+Verificado el 2 de diciembre de 2026: con esto `assembleDebug` y `lintDebug` terminan sin errores.
+
 ---
 
 ## 4. Fase 2 · Interacción

@@ -151,6 +151,7 @@ Las dependencias se declaran en el catálogo `gradle/libs.versions.toml` y se co
 | `androidx.recyclerview:recyclerview` | 1.3.2 (Fase 4) |
 | `com.google.firebase:firebase-bom` | 35.2.0 (Fase 5): `firebase-auth`, `firebase-database` y `firebase-firestore` sin versión |
 | Plugin `com.google.gms.google-services` | 4.6.0 (Fase 5): exige `app/google-services.json` |
+| Kotlin (`org.jetbrains.kotlin.android`) | 2.4.21 (Fase 5): sólo en el classpath de la raíz con `apply false`, ver `D5.10` |
 
 > **Consecuencia del tema `NoActionBar`:** la aplicación **no tiene ActionBar**. Toda pantalla que
 > necesite menú de opciones, `SearchView` o `ActionBarDrawerToggle` debe declarar una

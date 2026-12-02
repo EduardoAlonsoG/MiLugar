@@ -15,6 +15,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     tools:parentTag="androidx.coordinatorlayout.widget.CoordinatorLayout">
 
+    <!-- tools:ignore: lint sólo ve el <merge> y no sabe que este layout se incluye dentro de un
+         CoordinatorLayout en las seis pantallas que lo usan, así que marca un error que no existe -->
     <com.google.android.material.bottomappbar.BottomAppBar
         android:id="@+id/babInferior"
         style="@style/Widget.MaterialComponents.BottomAppBar.Colored"
@@ -22,7 +24,8 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         app:fabAlignmentMode="end"
-        app:menu="@menu/menu_bottom_app_bar" />
+        app:menu="@menu/menu_bottom_app_bar"
+        tools:ignore="BottomAppBar" />
 
     <!-- D4.2: anclado con layout_anchor y con contentDescription para los lectores de pantalla -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton
