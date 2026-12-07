@@ -29,6 +29,8 @@
 
     <!-- Menú principal -->
     <string name="saludo">Hola, bienvenido</string>
+    <!-- Lote C.2: con el primer nombre del perfil -->
+    <string name="formato_saludo">Hola, %1$s</string>
     <string name="pregunta_menu">¿Qué quieres hacer hoy?</string>
     <string name="mapa_estacionamiento">Mapa del estacionamiento</string>
     <string name="mis_vehiculos">Mis vehículos</string>
@@ -297,6 +299,27 @@
 
     <!-- Perfil (Lote 5.3) -->
     <string name="msg_error_perfil">No se pudo cargar tu perfil</string>
+
+    <!-- Editar perfil (Lote C.2). El correo no se edita: exige confirmarlo por correo -->
+    <string name="subtitulo_editar_perfil">Actualiza tus datos de la ESCOM</string>
+    <string name="nota_correo_no_editable">El correo de la cuenta no se puede cambiar desde la app</string>
+    <string name="accion_guardar_cambios">Guardar cambios</string>
+    <!-- Pendiente desde el Lote 2.1 -->
+    <string name="msg_cambios_guardados">Cambios guardados</string>
+    <string name="msg_error_guardar_perfil">No se pudieron guardar los cambios. Intenta de nuevo.</string>
+
+    <!-- Cambiar contraseña (Lote C.3). Sin correos: se pide la contraseña actual -->
+    <string name="subtitulo_cambiar_password">Escribe tu contraseña actual y la nueva</string>
+    <string name="etiqueta_password_actual">Contraseña actual</string>
+    <string name="etiqueta_password_nueva">Contraseña nueva</string>
+    <string name="etiqueta_password_confirmacion">Confirma la contraseña nueva</string>
+    <string name="msg_passwords_distintas">Las contraseñas nuevas no coinciden</string>
+    <string name="msg_password_igual">La contraseña nueva debe ser distinta de la actual</string>
+    <string name="msg_password_actual_incorrecta">La contraseña actual no es correcta</string>
+    <string name="msg_demasiados_intentos">Demasiados intentos. Espera unos minutos y vuelve a probar.</string>
+    <string name="msg_error_cambiar_password">No se pudo cambiar la contraseña. Intenta de nuevo.</string>
+    <string name="msg_password_cambiada">Contraseña cambiada</string>
+    <string name="msg_sin_conexion">Sin conexión. Revisa tu internet y vuelve a intentar.</string>
 
     <!-- Reservas en Firestore (Lotes 5.4 y 5.5) -->
     <string name="msg_reserva_error">No se pudo guardar la reserva. Intenta de nuevo.</string>

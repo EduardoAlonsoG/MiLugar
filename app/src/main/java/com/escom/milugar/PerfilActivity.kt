@@ -20,9 +20,13 @@ class PerfilActivity : AppCompatActivity() {
         configurarNavegacionInferior(binding.root, R.id.nav_perfil)
         cargarPerfil()
 
-        // Pantallas aún no diseñadas en Figma (sección 10)
-        binding.rlEditarPerfil.setOnClickListener { mostrarProximamente() }
-        binding.rlCambiarPassword.setOnClickListener { mostrarProximamente() }
+        // Lotes C.2 y C.3: al volver con RESULT_OK se confirma con un Snackbar
+        binding.rlEditarPerfil.setOnClickListener {
+            abrirParaResultado(EditarPerfilActivity::class.java, CODIGO_EDITAR_PERFIL)
+        }
+        binding.rlCambiarPassword.setOnClickListener {
+            abrirParaResultado(CambiarPasswordActivity::class.java, CODIGO_CAMBIAR_PASSWORD)
+        }
         // Fase 4: Mis reservaciones es la pestaña «Mis reservas» de la selección de lugar
         binding.rlReservaciones.setOnClickListener { abrirMisReservas() }
 
@@ -32,6 +36,26 @@ class PerfilActivity : AppCompatActivity() {
         }
 
         binding.rlCerrarSesion.setOnClickListener { confirmarCerrarSesion() }
+    }
+
+    private fun abrirParaResultado(pantalla: Class<*>, codigo: Int) {
+        @Suppress("DEPRECATION") // startActivityForResult es el mecanismo visto en clase
+        startActivityForResult(Intent(this, pantalla), codigo)
+    }
+
+    @Deprecated("Se conserva startActivityForResult, que es el mecanismo visto en clase")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (resultCode != RESULT_OK) return
+        when (requestCode) {
+            CODIGO_EDITAR_PERFIL -> {
+                // Pendiente desde el Lote 2.1
+                Snackbar.make(binding.root, R.string.msg_cambios_guardados, Snackbar.LENGTH_SHORT).show()
+                cargarPerfil() // El nombre nuevo
+            }
+            CODIGO_CAMBIAR_PASSWORD ->
+                Snackbar.make(binding.root, R.string.msg_password_cambiada, Snackbar.LENGTH_SHORT).show()
+        }
     }
 
     /**
@@ -60,5 +84,11 @@ class PerfilActivity : AppCompatActivity() {
                 ).show()
             }
         )
+    }
+
+    companion object {
+        /** Identifican las respuestas de Editar perfil y Cambiar contraseña en onActivityResult. */
+        private const val CODIGO_EDITAR_PERFIL = 3004
+        private const val CODIGO_CAMBIAR_PASSWORD = 3005
     }
 }

@@ -1692,8 +1692,11 @@ No empieces esta fase hasta tener el PDF de la lección.
 
 Pendientes que **no** quedan resueltos al terminar la Fase 5. Anotados para que no se pierdan:
 
-1. **Pantallas que no existen.** Agregar vehículo, Editar perfil, Cambiar contraseña,
-   Contáctanos y Notificaciones nunca se maquetaron en Figma y **tampoco están construidas**: sus
+1. **Pantallas que no existen.** *(Actualización: Agregar vehículo, Editar perfil y Cambiar
+   contraseña ya existen, Lotes C.2, C.3 y C.5 de `FASES2.md`, junto con el Snackbar «Cambios
+   guardados»; Contáctanos y Notificaciones llegan en los C.11 y C.12.)* Agregar vehículo, Editar
+   perfil, Cambiar contraseña, Contáctanos y Notificaciones nunca se maquetaron en Figma y
+   **tampoco están construidas**: sus
    accesos llaman a `mostrarProximamente()`. Ningún lote de este plan las construye. Por eso el
    Snackbar «Cambios guardados» del Lote 2.1 se queda pendiente. Mis reservaciones, que desde el
    menú y el perfil también es un «Próximamente», queda cubierta por `MisReservasFragment` en las

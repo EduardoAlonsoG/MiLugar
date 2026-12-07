@@ -61,6 +61,15 @@
         <activity
             android:name=".VehiculosActivity"
             android:exported="false" />
+        <!-- Lotes C.2 y C.3 -->
+        <activity
+            android:name=".EditarPerfilActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".CambiarPasswordActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <!-- Lote C.5 -->
         <activity
             android:name=".AgregarVehiculoActivity"

@@ -82,7 +82,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
 | 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
 | 2 · Vehículos | C.4 a C.6 | Escrito; falta probarlo en el teléfono |
-| 1 · Perfil | C.2, C.3 | Pendiente |
+| 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
 | 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
 | 5 · Cierre | C.15, C.16 | Pendiente |
 
@@ -151,6 +151,20 @@ C.6 se apoya en el flujo de apartar ya corregido.
   su lugar sale «Todavía no registras ningún vehículo» con el botón «Agregar vehículo», y «Apartar»
   pide registrar uno. La confirmación recibe la placa elegida, ya sin el respaldo `valor_placa`.
   Sale el `string-array` `vehiculos_demo`.
+- **7 dic 2026 · C.2:** escrito. `EditarPerfilActivity` prellena nombre, boleta y carrera con
+  `leerPerfil()`; el correo sólo se muestra, con una nota (sección 1.2). Guarda con
+  `AuthRepository.actualizarDatos()`, que usa `updateChildren()` y no `setValue()`, porque en
+  `usuarios/{uid}` también viven los vehículos (DC.5) y `setValue()` los borraría. El perfil la abre
+  con `startActivityForResult` y, con `RESULT_OK`, muestra «Cambios guardados» (pendiente del Lote
+  2.1) y recarga el nombre. El menú principal saluda «Hola, <primer nombre>» y lo vuelve a leer en
+  `onResume()`.
+- **7 dic 2026 · C.3:** escrito. `CambiarPasswordActivity` pide la actual, la nueva y su
+  confirmación; valida vacías, mínimo 6, que coincidan y que la nueva no sea igual a la actual.
+  `AuthRepository.cambiarPassword()` reautentica con `EmailAuthProvider.getCredential()` y llama
+  `updatePassword()`. **No manda ningún correo.** Mensajes propios para contraseña actual
+  incorrecta (llega como `FirebaseAuthInvalidCredentialsException`), contraseña débil, demasiados
+  intentos y sin conexión. Al terminar, el perfil muestra «Contraseña cambiada»; la sesión sigue
+  abierta.
 
 ---
 

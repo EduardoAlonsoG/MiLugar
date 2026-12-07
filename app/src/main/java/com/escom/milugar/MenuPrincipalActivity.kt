@@ -10,6 +10,7 @@ import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
+import com.escom.milugar.data.AuthRepository
 import com.escom.milugar.databinding.ActivityMenuPrincipalBinding
 
 class MenuPrincipalActivity : AppCompatActivity() {
@@ -57,6 +58,30 @@ class MenuPrincipalActivity : AppCompatActivity() {
         // Pantallas aún no diseñadas en Figma (sección 10)
         binding.rlNotificaciones.setOnClickListener { mostrarProximamente() }
         binding.rlContactanos.setOnClickListener { mostrarProximamente() }
+    }
+
+    /** Se lee en cada regreso, así el saludo cambia después de editar el perfil (Lote C.2). */
+    override fun onResume() {
+        super.onResume()
+        mostrarSaludo()
+    }
+
+    /**
+     * Lote C.2 · «Hola, <nombre>» con el primer nombre del perfil. Mientras llega, o si falla o no
+     * hay nombre, se queda el «Hola, bienvenido» del layout.
+     */
+    private fun mostrarSaludo() {
+        val uid = AuthRepository.uidActual() ?: return
+        AuthRepository.leerPerfil(
+            uid,
+            alRecibir = { perfil ->
+                val primerNombre = perfil.nombre.trim().substringBefore(' ')
+                if (primerNombre.isNotEmpty()) {
+                    binding.tvSaludo.text = getString(R.string.formato_saludo, primerNombre)
+                }
+            },
+            alFallar = { } // El saludo genérico basta; el menú no avisa errores del perfil
+        )
     }
 
     // ---------------------------------------------------------------- Lote 4.7 · Drawer
