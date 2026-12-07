@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote C.4 · Tarjeta de un vehículo en el RecyclerView de VehiculosActivity. Por dentro conserva el
+    RelativeLayout de la tarjeta fija de la Fase 1, que es la técnica que evidencia esta pantalla.
+    D4.5: altura en wrap_content.
+-->
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardVehiculo"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/espaciado_chico"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    app:cardCornerRadius="@dimen/radio_tarjeta"
+    app:cardElevation="@dimen/elevacion_tarjeta"
+    app:cardPreventCornerOverlap="true">
+
+    <RelativeLayout
+        android:id="@+id/rlTarjetaVehiculo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/espaciado_medio">
+
+        <ImageView
+            android:id="@+id/ivVehiculo"
+            android:layout_width="@dimen/tamano_icono_grande"
+            android:layout_height="@dimen/tamano_icono_grande"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_circulo"
+            android:contentDescription="@string/desc_vehiculo"
+            android:padding="@dimen/espaciado_chico"
+            android:src="@drawable/ic_vehiculo" />
+
+        <!-- Chip «Principal»: sólo se ve en el vehículo principal -->
+        <TextView
+            android:id="@+id/tvPrincipal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentEnd="true"
+            android:background="@drawable/bg_chip_en_curso"
+            android:paddingStart="@dimen/espaciado_chico"
+            android:paddingTop="@dimen/padding_chip"
+            android:paddingEnd="@dimen/espaciado_chico"
+            android:paddingBottom="@dimen/padding_chip"
+            android:text="@string/vehiculo_principal"
+            android:textColor="@color/white"
+            android:textStyle="bold"
+            android:visibility="gone"
+            tools:visibility="visible" />
+
+        <TextView
+            android:id="@+id/tvModelo"
+            style="@style/MiLugar.ItemLista"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_marginStart="@dimen/espaciado_medio"
+            android:layout_marginEnd="@dimen/espaciado_chico"
+            android:layout_toStartOf="@id/tvPrincipal"
+            android:layout_toEndOf="@id/ivVehiculo"
+            android:textStyle="bold"
+            tools:text="@string/valor_faltante" />
+
+        <TextView
+            android:id="@+id/tvPlacas"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvModelo"
+            android:layout_alignStart="@id/tvModelo"
+            tools:text="@string/valor_faltante" />
+
+        <TextView
+            android:id="@+id/tvColor"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvPlacas"
+            android:layout_alignStart="@id/tvModelo"
+            tools:text="@string/valor_faltante" />
+
+        <!-- Acción destructiva: texto en rojo destructive -->
+        <Button
+            android:id="@+id/btnEliminarVehiculo"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/tvColor"
+            android:layout_alignStart="@id/tvModelo"
+            android:text="@string/accion_eliminar_vehiculo"
+            android:textAllCaps="false"
+            android:textColor="@color/destructive" />
+
+    </RelativeLayout>
+
+</androidx.cardview.widget.CardView>

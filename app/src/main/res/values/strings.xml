@@ -73,9 +73,14 @@
 
     <!-- Vehículos -->
     <string name="titulo_vehiculos">Mis vehículos</string>
-    <string name="vehiculo_modelo">Toyota Corolla</string>
-    <string name="vehiculo_placas">Placas: ABC-123</string>
-    <string name="vehiculo_color">Color: Blanco</string>
+    <!-- Lote C.4: tarjeta de un vehículo de la cuenta -->
+    <string name="formato_placas">Placas: %1$s</string>
+    <string name="formato_color">Color: %1$s</string>
+    <string name="vehiculo_principal">Principal</string>
+    <string name="msg_sin_vehiculos">Todavía no registras ningún vehículo</string>
+    <string name="msg_error_vehiculos">No se pudieron cargar tus vehículos</string>
+    <string name="msg_vehiculo_principal">%1$s es ahora tu vehículo principal</string>
+    <string name="msg_error_vehiculo">No se pudo guardar el cambio. Intenta de nuevo.</string>
     <string name="agregar_vehiculo">Agregar vehículo</string>
     <string name="desc_vehiculo">Icono de vehículo</string>
 
@@ -110,7 +115,7 @@
     <string name="dlg_apartar_titulo">Confirmar apartado</string>
     <string name="dlg_apartar_mensaje">¿Quieres apartar el lugar %1$s?</string>
     <string name="dlg_eliminar_vehiculo_titulo">¿Eliminar este vehículo?</string>
-    <string name="dlg_eliminar_vehiculo_mensaje">El vehículo se quitará de tu lista.</string>
+    <string name="dlg_eliminar_vehiculo_mensaje">El vehículo con placas %1$s se quitará de tu lista.</string>
     <string name="dlg_cerrar_sesion_titulo">¿Cerrar sesión?</string>
     <string name="dlg_cerrar_sesion_mensaje">Tendrás que volver a ingresar con tu cuenta institucional.</string>
 

@@ -323,7 +323,7 @@ De la Fase 4 (ya existen):
 | Recurso | Qué es |
 |---|---|
 | `bg_chip_libre`, `bg_chip_ocupado` | Fondo redondeado del estado «Libre» u «Ocupado» en la tarjeta del cajón |
-| `bg_chip_en_curso`, `bg_chip_concluida` | Fondo del estado «En curso» (`seleccionado`) y «Concluida» (`text_muted`) en la tarjeta de la reserva (Lote C.10). «Activa» usa `bg_chip_libre` y «Cancelada» `bg_chip_ocupado` |
+| `bg_chip_en_curso`, `bg_chip_concluida` | Fondo del estado «En curso» (`seleccionado`) y «Concluida» (`text_muted`) en la tarjeta de la reserva (Lote C.10). «Activa» usa `bg_chip_libre` y «Cancelada» `bg_chip_ocupado`. El chip «Principal» de la tarjeta del vehículo (Lote C.4) reutiliza `bg_chip_en_curso` |
 | `ic_buscar` | Vector blanco, lupa del `SearchView` |
 | `ic_agregar` | Vector blanco, el más del FAB |
 

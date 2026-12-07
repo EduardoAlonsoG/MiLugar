@@ -81,7 +81,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 |---|---|---|
 | 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
 | 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
-| 2 · Vehículos | C.4 a C.6 | Pendiente |
+| 2 · Vehículos | C.4 a C.6 | C.4 escrito; C.5 y C.6 pendientes |
 | 1 · Perfil | C.2, C.3 | Pendiente |
 | 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
 | 5 · Cierre | C.15, C.16 | Pendiente |
@@ -128,6 +128,15 @@ C.6 se apoya en el flujo de apartar ya corregido.
   (`AvisoRepository.registrarDeReserva()`, que ahora usa también el C.9) y se recalculan las
   pestañas de nivel. Deudas #4 y #5 de `FASES.md` resueltas. **Ojo:** las reservas guardadas antes
   del C.9 no tienen bloque en `ocupaciones`; se cancelan igual, sólo no hay bloque que quitar.
+- **7 dic 2026 · C.4:** escrito. `VehiculosActivity` muestra un `RecyclerView` (`VehiculoAdapter`,
+  `card_vehiculo.xml`) con los vehículos de `usuarios/{uid}/vehiculos`, con `ProgressBar` y mensaje
+  si no hay ninguno; se recarga en `onResume()`. La tarjeta conserva por dentro el `RelativeLayout`
+  de la Fase 1. Eliminar mantiene el diálogo del Lote 2.4, ahora con la placa, y DESHACER vuelve a
+  guardar el vehículo tal como estaba. Tocar una tarjeta lo marca como principal (chip «Principal»,
+  que reutiliza `bg_chip_en_curso`). Salen las cadenas fijas `vehiculo_modelo`, `vehiculo_placas` y
+  `vehiculo_color`. **Para probarlo antes del C.5**, que es el que agrega vehículos, creen uno a mano
+  en la Realtime Database: `usuarios/{uid}/vehiculos/ABC-123` con `placa` «ABC-123», `modelo`,
+  `color` y `principal` true (el `uid` sale en Authentication → Usuarios).
 
 ---
 
