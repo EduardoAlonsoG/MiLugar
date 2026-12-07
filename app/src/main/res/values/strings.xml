@@ -13,7 +13,6 @@
     <string name="hint_usuario">usuario@alumno.ipn.mx</string>
     <string name="etiqueta_password">Contraseña</string>
     <string name="hint_password">••••••••</string>
-    <string name="recordar_datos">Recordar mis datos</string>
     <string name="olvidaste_password">¿Olvidaste tu contraseña?</string>
     <string name="ingresar">Ingresar</string>
     <string name="no_tienes_cuenta">¿No tienes cuenta?</string>

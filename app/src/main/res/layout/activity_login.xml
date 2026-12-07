@@ -88,21 +88,15 @@
             android:hint="@string/hint_password"
             android:inputType="textPassword" />
 
-        <!-- CheckBox de Lesson 5 -->
-        <CheckBox
-            android:id="@+id/cbRecordarme"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/espaciado_chico"
-            android:text="@string/recordar_datos"
-            android:textColor="@color/navy_primary" />
-
+        <!-- Lote C.15 (DC.3): sin la casilla «Recordar mis datos»; Firebase ya recuerda la sesión.
+             El CheckBox de Lesson 5 sigue en AgregarVehiculoActivity (cbPrincipal) -->
         <TextView
             android:id="@+id/tvOlvidastePassword"
             style="@style/MiLugar.Link"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
+            android:layout_marginTop="@dimen/espaciado_chico"
             android:text="@string/olvidaste_password" />
 
         <Button

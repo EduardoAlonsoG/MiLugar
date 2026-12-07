@@ -84,7 +84,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 2 · Vehículos | C.4 a C.6 | Escrito; falta probarlo en el teléfono |
 | 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
 | 4 · Pantallas que faltan | C.11 a C.14 | Escrito; falta probarlo en el teléfono |
-| 5 · Cierre | C.15, C.16 | Pendiente |
+| 5 · Cierre | C.15, C.16 | C.15 escrito; C.16 pendiente |
 
 **Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
 Bloque 3 va antes porque sin él las reservas se traslapan y nunca cambian de estado; el Spinner del
@@ -191,6 +191,9 @@ C.6 se apoya en el flujo de apartar ya corregido.
   borraron el punto azul, su entrada en la leyenda, `dot_seleccionado` y las cadenas `seleccionado`
   y `desc_lugar_seleccionado`; el color `seleccionado` sigue en uso por el chip «En curso». Resuelve
   el pendiente #4 de `CLAUDE.md`.
+- **7 dic 2026 · C.15:** escrito. Según DC.3, el Login pierde la casilla `cbRecordarme` y la cadena
+  `recordar_datos`; «¿Olvidaste tu contraseña?» toma el margen superior que daba la casilla. El
+  `CheckBox` de Lesson 5 sigue evidenciado en `AgregarVehiculoActivity` (`cbPrincipal`).
 
 ---
 

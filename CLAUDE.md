@@ -424,7 +424,7 @@ etUsuario, etPassword        EditText
 btnIngresar, btnCrearCuenta  Button
 ivLogo, ivAvatar             ImageView
 rgLugares, rbLugarA1         RadioGroup / RadioButton (Fase 1 a 3)
-cbRecordarme                 CheckBox
+cbPrincipal                  CheckBox (cbRecordarme se quitó en el Lote C.15)
 llContenedor, clRaiz         LinearLayout / ConstraintLayout
 tlMapa, trFila1              TableLayout / TableRow
 rvCajones                    RecyclerView        (Fase 4)
