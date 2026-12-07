@@ -60,30 +60,14 @@
 
         </FrameLayout>
 
-        <LinearLayout
-            android:id="@+id/llBotones"
+        <!-- Lote C.16: «Registrar placa» se quitó; la cámara se abre desde Agregar vehículo -->
+        <Button
+            android:id="@+id/btnAgregarVehiculo"
+            style="@style/MiLugar.BotonSecundario"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/espaciado_lateral">
-
-            <Button
-                android:id="@+id/btnAgregarVehiculo"
-                style="@style/MiLugar.BotonSecundario"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/agregar_vehiculo" />
-
-            <!-- Fase 3 (Lote 3.9): registro de placa con la cámara -->
-            <Button
-                android:id="@+id/btnRegistrarPlaca"
-                style="@style/MiLugar.BotonSecundario"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/espaciado_chico"
-                android:text="@string/titulo_placa" />
-
-        </LinearLayout>
+            android:layout_margin="@dimen/espaciado_lateral"
+            android:text="@string/agregar_vehiculo" />
 
     </LinearLayout>
 

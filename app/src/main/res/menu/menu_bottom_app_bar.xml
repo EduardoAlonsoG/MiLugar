@@ -3,8 +3,11 @@
     Lote 4.2 · Destinos de la BottomAppBar. Sustituye a bottom_nav.xml con los mismos cuatro
     destinos y los mismos iconos de la Fase 1 (D0.6). Sólo los accesos más frecuentes (tabla 6.4).
 -->
+<!-- Lote C.16: los cuatro destinos van siempre visibles en la barra, por eso "always" -->
 <menu xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="AlwaysShowAction">
     <item
         android:id="@+id/nav_inicio"
         android:icon="@drawable/ic_inicio"

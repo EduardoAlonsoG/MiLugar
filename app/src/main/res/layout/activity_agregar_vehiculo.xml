@@ -62,7 +62,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/espaciado_chico"
                 android:autofillHints=""
-                android:hint="@string/valor_placa"
+                android:hint="@string/hint_placa"
                 android:inputType="textCapCharacters" />
 
             <!-- Abre PlacaActivity y regresa con la placa escrita ahí -->

@@ -54,7 +54,7 @@
             android:name=".SeleccionLugarActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity" />
+            tools:ignore="LockedOrientationActivity,DiscouragedApi" />
         <activity
             android:name=".ConfirmacionActivity"
             android:exported="false" />
@@ -115,7 +115,7 @@
             android:name=".PlacaActivity"
             android:exported="false"
             android:screenOrientation="portrait"
-            tools:ignore="LockedOrientationActivity" />
+            tools:ignore="LockedOrientationActivity,DiscouragedApi" />
     </application>
 
 </manifest>

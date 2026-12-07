@@ -7,7 +7,9 @@
     android:layout_height="match_parent"
     android:background="@color/navy_primary"
     android:fitsSystemWindows="true"
-    tools:context=".SplashActivity">
+    tools:context=".SplashActivity"
+    tools:ignore="Overdraw">
+    <!-- Lote C.16: el fondo navy tapa el blanco del tema sólo en esta pantalla, que dura 3 s -->
 
     <!-- El bias vertical sube el logo un poco arriba del centro -->
     <ImageView

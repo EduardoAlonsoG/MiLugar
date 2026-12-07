@@ -393,7 +393,8 @@ MenuPrincipal ──> Mapa / Vehiculos / Perfil
               ──> drawer con todas las secciones (desde Fase 4)
 Mapa          ──> SeleccionLugar ──> Confirmacion
 SeleccionLugar ──> FechaHora  (ida y vuelta, desde Fase 3)
-Vehiculos     ──> Placa       (desde Fase 3)
+Vehiculos     ──> AgregarVehiculo ──> Placa   (Placa desde Fase 3; desde el Lote C.16 sólo por aquí)
+Perfil        ──> EditarPerfil / CambiarPassword (desde los Lotes C.2 y C.3)
 Perfil        ──> Calificacion (desde Fase 3)
 Perfil / menú / drawer ──> cerrar sesión ──> Login
 ```

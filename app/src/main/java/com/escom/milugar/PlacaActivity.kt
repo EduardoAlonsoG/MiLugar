@@ -131,16 +131,12 @@ class PlacaActivity : AppCompatActivity() {
             Snackbar.make(binding.root, R.string.msg_placa_vacia, Snackbar.LENGTH_SHORT).show()
             return
         }
-        // Lote C.5: si la abrió Agregar vehículo con startActivityForResult, regresa la placa
-        if (callingActivity != null) {
-            val datos = Intent()
-            datos.putExtra(Extras.PLACA, placa)
-            setResult(RESULT_OK, datos)
-            finish()
-            return
-        }
-        // Abierta desde «Registrar placa» de Mis vehículos: sólo confirma, como en la Fase 3
-        Snackbar.make(binding.root, getString(R.string.msg_placa_guardada, placa), Snackbar.LENGTH_LONG).show()
+        // Lote C.5: regresa la placa a Agregar vehículo, que la abrió con startActivityForResult.
+        // Lote C.16: es su único acceso, así que siempre regresa
+        val datos = Intent()
+        datos.putExtra(Extras.PLACA, placa)
+        setResult(RESULT_OK, datos)
+        finish()
     }
 
     override fun onSupportNavigateUp(): Boolean {

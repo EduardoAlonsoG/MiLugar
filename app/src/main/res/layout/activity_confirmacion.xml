@@ -143,7 +143,7 @@
                     android:id="@+id/tvValorPlaca"
                     style="@style/MiLugar.Etiqueta"
                     android:gravity="end"
-                    tools:text="@string/valor_placa" />
+                    tools:text="@string/valor_faltante" />
 
             </TableRow>
 

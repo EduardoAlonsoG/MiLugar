@@ -20,7 +20,8 @@ import com.google.android.material.snackbar.Snackbar
  * Mis vehículos.
  *
  * - Fase 2: diálogo para eliminar y Snackbar con DESHACER (Lote 2.4).
- * - Fase 3: acceso al registro de placa con la cámara (Lote 3.9).
+ * - Fase 3: acceso al registro de placa con la cámara (Lote 3.9). Desde el Lote C.16 la cámara se
+ *   abre desde Agregar vehículo («Usar cámara»), y el botón de aquí se quitó por repetido.
  * - Lote C.4: la tarjeta fija se vuelve un RecyclerView con los vehículos de la cuenta, guardados
  *   en la Realtime Database (DC.5). Tocar una tarjeta marca ese vehículo como principal.
  */
@@ -50,11 +51,6 @@ class VehiculosActivity : AppCompatActivity() {
         // Lote C.5: al volver, onResume() recarga la lista con el vehículo nuevo
         binding.btnAgregarVehiculo.setOnClickListener {
             startActivity(Intent(this, AgregarVehiculoActivity::class.java))
-        }
-
-        // Fase 3 (Lote 3.9)
-        binding.btnRegistrarPlaca.setOnClickListener {
-            startActivity(Intent(this, PlacaActivity::class.java))
         }
     }
 

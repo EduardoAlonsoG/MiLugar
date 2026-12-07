@@ -84,7 +84,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 2 · Vehículos | C.4 a C.6 | Escrito; falta probarlo en el teléfono |
 | 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
 | 4 · Pantallas que faltan | C.11 a C.14 | Escrito; falta probarlo en el teléfono |
-| 5 · Cierre | C.15, C.16 | C.15 escrito; C.16 pendiente |
+| 5 · Cierre | C.15, C.16 | Escrito; falta probarlo en el teléfono |
 
 **Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
 Bloque 3 va antes porque sin él las reservas se traslapan y nunca cambian de estado; el Spinner del
@@ -194,6 +194,18 @@ C.6 se apoya en el flujo de apartar ya corregido.
 - **7 dic 2026 · C.15:** escrito. Según DC.3, el Login pierde la casilla `cbRecordarme` y la cadena
   `recordar_datos`; «¿Olvidaste tu contraseña?» toma el margen superior que daba la casilla. El
   `CheckBox` de Lesson 5 sigue evidenciado en `AgregarVehiculoActivity` (`cbPrincipal`).
+- **7 dic 2026 · C.16:** escrito. Datos de prueba: salen `perfil_nombre` y `perfil_correo` (sólo
+  quedaban en `tools:text`) y `msg_placa_guardada`; `valor_placa` pasa a `hint_placa`, porque sólo
+  servía de ejemplo de formato en los campos de placa; `vehiculos_demo` ya había salido en el C.6.
+  «Registrar placa» de Mis vehículos se quitó por repetido: la cámara se abre desde «Usar cámara» de
+  Agregar vehículo, y `PlacaActivity` siempre regresa la placa. Lint de 17 a 9 avisos:
+  `mipmap-anydpi-v26` pasa a `mipmap-anydpi` (minSdk 27), y se suprimen con su razón escrita
+  `CustomSplashScreen` (Splash es la pantalla 1 del maquetado), `ObsoleteSdkInt` del canal (D2.6),
+  `DiscouragedApi` de las dos pantallas verticales fijas, `Overdraw` del Splash, `UnusedResources`
+  de `black` (paleta documentada) y `AlwaysShowAction` de la `BottomAppBar`. Quedan a propósito
+  siete avisos de versiones más nuevas (las versiones están fijadas en `CLAUDE.md`; subirlas a mitad
+  de semestre es un riesgo sin beneficio para la entrega) y dos `UseKtx` por `Uri.parse()`, que es
+  lo visto en clase. Tablas de `CLAUDE.md` al día: pantallas 17 a 21, recursos y navegación.
 
 ---
 
@@ -464,20 +476,26 @@ no.
 
 ## 7. Tareas manuales del equipo
 
-| Tarea | Cuándo |
-|---|---|
-| Publicar `firebase/firestore.rules` en la consola | Después del C.1 |
-| Abrir y cerrar la escritura de `cajones` para la carga | Durante el C.7 |
-| Definir el teléfono y el horario reales de contacto | Antes del C.12 |
-| Generar el icono de la app con Image Asset Studio (deuda #6) | Cuando quieran |
-| Poner el video en `app/src/main/res/raw/tutorial_milugar.mp4` y avisar para cambiar a `R.raw` | Cuando lo tengan |
-| Confirmar la fecha de fin de semestre (`FIN_SEMESTRE_*` en `FechaHoraActivity`) | Antes de entregar |
+| Tarea | Cuándo | Estado |
+|---|---|---|
+| Publicar `firebase/firestore.rules` en la consola | Después del C.1 | Hecho |
+| Abrir y cerrar la escritura de `cajones` para la carga | Durante el C.7 | Carga hecha; confirmar que la regla volvió a `if false` |
+| Definir el teléfono y el horario reales de contacto (`telefono_contacto`, `uri_telefono_contacto`, `horario_atencion`) | Antes de entregar | Pendiente: hoy son el conmutador del IPN y un horario provisional |
+| Generar el icono de la app con Image Asset Studio (deuda #6) | Cuando quieran | Pendiente |
+| Poner el video en `app/src/main/res/raw/tutorial_milugar.mp4` y avisar para cambiar a `R.raw` | Cuando lo tengan | Pendiente |
+| Confirmar la fecha de fin de semestre (`FIN_SEMESTRE_*` en `FechaHoraActivity`) | Antes de entregar | Pendiente |
+| Probar en el teléfono los lotes C.2 a C.16 y mandar la lista de errores (C.0) | Ahora | Pendiente |
 
 ---
 
 ## 8. Deuda que queda después de los lotes C
 
-1. Todo lo que depende de mandar correos (sección 1.2).
+1. Todo lo que depende de mandar correos (sección 1.2): recuperar contraseña, verificar el correo,
+   cambiar el correo y contacto por correo.
 2. Recordatorio antes de la reserva (sección 1.3).
 3. Reservas que cruzan la medianoche no se comparan con el día siguiente (DC.7).
 4. No hay pruebas automatizadas.
+5. El folio es aleatorio (1 a 9999 por año). Si choca con el de otra cuenta, las reglas rechazan la
+   escritura y la persona tiene que volver a intentar (bitácora del C.9).
+6. El mapa sólo representa A-01 a A-09 de los 100 cajones (C.14).
+7. Nueve avisos de lint que se dejan a propósito (bitácora del C.16).

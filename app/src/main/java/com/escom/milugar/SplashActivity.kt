@@ -1,5 +1,6 @@
 package com.escom.milugar
 
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
 import android.os.Handler
@@ -7,6 +8,9 @@ import android.os.Looper
 import androidx.appcompat.app.AppCompatActivity
 import com.escom.milugar.databinding.ActivitySplashBinding
 
+// Lote C.16: la pantalla de bienvenida es la 1 del maquetado y se califica; no se cambia por la
+// SplashScreen API de Android 12, que no se vio en clase
+@SuppressLint("CustomSplashScreen")
 class SplashActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivitySplashBinding

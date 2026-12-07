@@ -1,5 +1,6 @@
 package com.escom.milugar.util
 
+import android.annotation.SuppressLint
 import android.Manifest
 import android.app.Activity
 import android.app.NotificationChannel
@@ -52,6 +53,7 @@ object Notificaciones {
     }
 
     /** Registra el canal de reservas. Registrarlo varias veces no tiene efecto (D2.6). */
+    @SuppressLint("ObsoleteSdkInt") // Lote C.16: la condición se conserva a propósito, ver abajo
     fun crearCanal(context: Context) {
         // minSdk es 27, así que la condición siempre se cumple; se conserva porque el reporte la documenta
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

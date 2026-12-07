@@ -97,8 +97,6 @@
 
     <!-- Perfil -->
     <string name="titulo_perfil">Mi perfil</string>
-    <string name="perfil_nombre">Eduardo García Alonso</string>
-    <string name="perfil_correo">usuario@alumno.ipn.mx</string>
     <string name="desc_avatar">Foto de perfil</string>
     <string name="editar_perfil">Editar perfil</string>
     <string name="cambiar_password">Cambiar contraseña</string>
@@ -134,7 +132,8 @@
     <string name="etiqueta_placa">Placa</string>
     <string name="etiqueta_folio">Folio</string>
     <!-- Placa del vehículo principal: constante hasta el Spinner de la Fase 4 -->
-    <string name="valor_placa">ABC-123</string>
+    <!-- Lote C.16: ejemplo de formato en los campos de placa; antes era el dato fijo valor_placa -->
+    <string name="hint_placa" translatable="false">ABC-123</string>
     <!-- Se muestra cuando un extra llega nulo -->
     <string name="valor_faltante">—</string>
     <!-- MLG-AAAA-NNNN: año y consecutivo de cuatro dígitos -->
@@ -253,7 +252,6 @@
     <string name="msg_permiso_camara_negado">Sin permiso de cámara. Escribe la placa a mano.</string>
     <string name="accion_guardar_placa">Guardar placa</string>
     <string name="msg_placa_vacia">Escribe la placa de tu vehículo</string>
-    <string name="msg_placa_guardada">Placa %1$s guardada</string>
     <string name="msg_camara_no_disponible">No se pudo abrir la cámara. Escribe la placa a mano.</string>
 
     <!-- ============================================================ -->

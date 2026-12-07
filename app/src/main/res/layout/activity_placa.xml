@@ -69,7 +69,7 @@
         android:layout_marginEnd="@dimen/espaciado_lateral"
         android:layout_marginBottom="@dimen/espaciado_medio"
         android:autofillHints=""
-        android:hint="@string/valor_placa"
+        android:hint="@string/hint_placa"
         android:inputType="textCapCharacters"
         app:layout_constraintBottom_toTopOf="@id/btnGuardarPlaca"
         app:layout_constraintEnd_toEndOf="parent"
