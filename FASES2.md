@@ -83,7 +83,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
 | 2 · Vehículos | C.4 a C.6 | Escrito; falta probarlo en el teléfono |
 | 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
-| 4 · Pantallas que faltan | C.11 a C.14 | C.11 a C.13 escritos; C.14 (opcional) pendiente |
+| 4 · Pantallas que faltan | C.11 a C.14 | Escrito; falta probarlo en el teléfono |
 | 5 · Cierre | C.15, C.16 | Pendiente |
 
 **Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
@@ -184,6 +184,13 @@ C.6 se apoya en el flujo de apartar ya corregido.
   y guarda con `CalificacionRepository` en `calificaciones/{uid}`, una por cuenta: volver a enviar
   la reemplaza. Al entrar muestra las estrellas y el comentario anteriores; mientras llegan, el
   botón está desactivado. El Snackbar de agradecimiento con OK del Lote 3.5 sale sólo si se guardó.
+- **7 dic 2026 · C.14:** escrito. Los nueve puntos de `MapaActivity` son los cajones A-01 a A-09.
+  `pintarLugares()` los pinta libres, lee las ocupaciones de hoy y pinta ocupado cada cajón con un
+  bloque que cubra el minuto actual; si la lectura falla, avisa y se quedan libres. `onRestart()`
+  del Lote 2.2 sigue repintando. La descripción de cada punto incluye la clave del cajón. Se
+  borraron el punto azul, su entrada en la leyenda, `dot_seleccionado` y las cadenas `seleccionado`
+  y `desc_lugar_seleccionado`; el color `seleccionado` sigue en uso por el chip «En curso». Resuelve
+  el pendiente #4 de `CLAUDE.md`.
 
 ---
 

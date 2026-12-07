@@ -209,15 +209,19 @@ fragments con pestañas y gana el `Spinner` de vehículo, y en la Fase 5 escribe
 `MapaActivity` NO usa Google Maps. Es una cuadrícula de 3 filas por 2 columnas hecha con
 `TableLayout` y `TableRow`,
 con `Edificio A` y `Edificio C` como `TextView` con fondo, y los lugares como `View` circulares de
-16dp coloreados con `@drawable/dot_disponible`, `dot_ocupado` y `dot_seleccionado`.
+16dp coloreados con `@drawable/dot_disponible` y `dot_ocupado`.
 
 - Cuadrante superior izquierdo: Edificio A
-- Cuadrante central izquierdo: 6 lugares (verde, verde, rojo / azul, verde, verde)
-- Cuadrante central derecho: 3 lugares (verde, rojo / verde)
+- Cuadrante central izquierdo: 6 lugares, los cajones A-01 a A-06
+- Cuadrante central derecho: 3 lugares, los cajones A-07 a A-09
 - Cuadrante inferior derecho: Edificio C
 
-Debajo, una leyenda horizontal y el botón `Seleccionar lugar`. El mapa es informativo: la
-interacción real ocurre en `SeleccionLugarActivity`.
+Hasta la Fase 5 los colores eran fijos (verde, verde, rojo / azul, verde, verde y verde, rojo /
+verde). Desde el Lote C.14 de `FASES2.md` cada punto se pinta con la ocupación real de hoy a la
+hora actual, y el punto azul («seleccionado») y `dot_seleccionado` se borraron.
+
+Debajo, una leyenda horizontal (Disponible, Ocupado) y el botón `Seleccionar lugar`. El mapa es
+informativo: la interacción real ocurre en `SeleccionLugarActivity`.
 
 ---
 
@@ -308,8 +312,8 @@ una nueva.
 De la Fase 1, shapes en XML:
 
 `bg_boton_primario`, `bg_boton_outline`, `bg_input`, `bg_header_navy`, `bg_card`,
-`dot_disponible`, `dot_ocupado`, `dot_seleccionado`, `bg_avatar` (fondo del avatar del perfil) y
-`bg_circulo` (fondo circular del icono del vehículo en `VehiculosActivity`).
+`dot_disponible`, `dot_ocupado`, `bg_avatar` (fondo del avatar del perfil) y
+`bg_circulo` (fondo circular del icono del vehículo en `VehiculosActivity`). `dot_seleccionado` se borró en el Lote C.14.
 
 Vectores que ya existen desde la Fase 1. **Reutilízalos, no crees otros con otro nombre:**
 
@@ -467,7 +471,7 @@ Los cuatro huecos del maquetado detectados en la Fase 1 ya tienen destino:
 | 1 | Falta el paso de fecha y hora | **Fase 3** (`FechaHoraActivity`) |
 | 2 | La reserva no referencia un vehículo | **Fase 4** (`Spinner`) |
 | 3 | Menú lista y bottom bar se traslapan | **Fase 4** (sección 6.4 de `FASES.md`) |
-| 4 | El punto azul vive en el mapa pero se selecciona en otra pantalla | Sin resolver, el mapa sigue informativo |
+| 4 | El punto azul vive en el mapa pero se selecciona en otra pantalla | **Lote C.14**: el punto azul se quitó y el mapa muestra la ocupación real |
 
 **Pantallas que nunca se maquetaron en Figma:** Agregar vehículo, Editar perfil, Cambiar
 contraseña, Mis reservaciones, Notificaciones, Contáctanos. Mis reservaciones llega como

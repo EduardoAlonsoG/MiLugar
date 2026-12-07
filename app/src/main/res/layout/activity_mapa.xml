@@ -99,7 +99,7 @@
                         <View
                             android:id="@+id/vLugar4"
                             style="@style/MiLugar.Lugar"
-                            tools:background="@drawable/dot_seleccionado" />
+                            tools:background="@drawable/dot_disponible" />
                         <View
                             android:id="@+id/vLugar5"
                             style="@style/MiLugar.Lugar"
@@ -161,7 +161,7 @@
 
         </TableLayout>
 
-        <!-- Leyenda de colores -->
+        <!-- Leyenda de colores. Lote C.14: sin «Seleccionado», el mapa ya no lo usa -->
         <LinearLayout
             android:id="@+id/llLeyenda"
             android:layout_width="wrap_content"
@@ -194,19 +194,7 @@
                 style="@style/MiLugar.Subtitulo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="@dimen/espaciado_chico"
                 android:text="@string/ocupado" />
-
-            <View
-                style="@style/MiLugar.Lugar"
-                android:background="@drawable/dot_seleccionado" />
-
-            <TextView
-                android:id="@+id/tvLeyendaSeleccionado"
-                style="@style/MiLugar.Subtitulo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/seleccionado" />
 
         </LinearLayout>
 

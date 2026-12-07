@@ -54,11 +54,10 @@
     <string name="edificio_c">Edificio C</string>
     <string name="disponible">Disponible</string>
     <string name="ocupado">Ocupado</string>
-    <string name="seleccionado">Seleccionado</string>
     <string name="seleccionar_lugar">Seleccionar lugar</string>
-    <string name="desc_lugar_disponible">Lugar disponible</string>
-    <string name="desc_lugar_ocupado">Lugar ocupado</string>
-    <string name="desc_lugar_seleccionado">Lugar seleccionado</string>
+    <!-- Lote C.14: con la clave del cajón que representa cada punto -->
+    <string name="desc_lugar_disponible">Cajón %1$s disponible</string>
+    <string name="desc_lugar_ocupado">Cajón %1$s ocupado</string>
 
     <!-- Selección de lugar -->
     <string name="titulo_seleccion">Selecciona tu lugar</string>
@@ -380,6 +379,8 @@
     <!-- Cajones en Firestore (Lote C.7) -->
     <string name="msg_sin_cajones">Todavía no hay cajones cargados</string>
     <string name="msg_error_cajones">No se pudieron cargar los cajones</string>
+    <!-- Lote C.14 -->
+    <string name="msg_error_mapa">No se pudo cargar la ocupación del mapa</string>
     <!-- Lote C.8: la disponibilidad depende de la fecha y el horario -->
     <string name="msg_elige_fecha_primero">Elige primero la fecha y la hora para ver qué lugares están libres</string>
 
