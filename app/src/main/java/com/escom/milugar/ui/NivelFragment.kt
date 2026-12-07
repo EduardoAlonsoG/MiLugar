@@ -10,10 +10,12 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.escom.milugar.R
 import com.escom.milugar.SeleccionLugarActivity
 import com.escom.milugar.data.CajonAdapter
-import com.escom.milugar.data.CajonesDemo
+import com.escom.milugar.data.CajonRepository
 import com.escom.milugar.databinding.FragmentNivelBinding
 import com.escom.milugar.model.Cajon
+import com.escom.milugar.util.mensajeDeError
 import com.escom.milugar.util.normalizar
+import com.google.android.material.snackbar.Snackbar
 
 /**
  * Lote 4.5 · Lista de cajones de un nivel (pestañas Nivel 1 y Nivel 2).
@@ -42,19 +44,46 @@ class NivelFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        val nivel = requireArguments().getInt(ARG_NIVEL)
-
-        completa.clear()
-        completa.addAll(CajonesDemo.generar(requireContext()).filter { it.nivel == nivel })
-
         // El fragment vive dentro de SeleccionLugarActivity: tocar una tarjeta la marca como
         // elegida en esa pantalla, no abre otra (Lote 4.3)
         adaptador = CajonAdapter(visible) { cajon -> actividad()?.elegirCajon(cajon) }
         binding.rvCajones.layoutManager = LinearLayoutManager(requireContext())
         binding.rvCajones.adapter = adaptador
 
-        // Si ya había texto en el SearchView cuando se creó esta pestaña, se aplica de una vez
-        filtrar(actividad()?.textoBusqueda.orEmpty())
+        cargarCajones()
+    }
+
+    /**
+     * Lote C.7 · Lee los cajones del nivel desde Firestore. D5.7: llegan después, a una de las dos
+     * funciones; mientras tanto se ve el progreso, que se oculta en los dos caminos.
+     */
+    fun cargarCajones() {
+        if (_binding == null) return
+        val nivel = requireArguments().getInt(ARG_NIVEL)
+        binding.pbCargando.visibility = View.VISIBLE
+        binding.tvSinCajones.visibility = View.GONE
+
+        CajonRepository.delNivel(
+            nivel,
+            alRecibir = { cajones ->
+                if (_binding == null) return@delNivel // La pestaña ya no se ve
+                binding.pbCargando.visibility = View.GONE
+                completa.clear()
+                completa.addAll(cajones)
+                binding.tvSinCajones.visibility = if (cajones.isEmpty()) View.VISIBLE else View.GONE
+                // Si ya había texto en el SearchView, se aplica sobre la lista recién llegada
+                filtrar(actividad()?.textoBusqueda.orEmpty())
+            },
+            alFallar = { error ->
+                if (_binding == null) return@delNivel
+                binding.pbCargando.visibility = View.GONE
+                binding.tvSinCajones.visibility = View.VISIBLE
+                // Sin red o con permiso denegado se avisa; la app no se cierra (Lote 5.6)
+                Snackbar.make(
+                    binding.root, mensajeDeError(error, R.string.msg_error_cajones), Snackbar.LENGTH_LONG
+                ).show()
+            }
+        )
     }
 
     /**

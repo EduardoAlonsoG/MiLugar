@@ -20,12 +20,39 @@
         android:layout_marginBottom="@dimen/espaciado_chico"
         tools:text="@string/valor_faltante" />
 
-    <!-- Lote 4.3 · Lista de cajones. Sustituye al RadioGroup de las fases anteriores -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/rvCajones"
+    <!-- Lote C.7: la lista, el progreso mientras llegan los cajones de Firestore y el mensaje
+         cuando no hay ninguno, apilados en el mismo espacio -->
+    <FrameLayout
+        android:id="@+id/flLista"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        tools:listitem="@layout/card_layout" />
+        android:layout_weight="1">
+
+        <!-- Lote 4.3 · Lista de cajones. Sustituye al RadioGroup de las fases anteriores -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvCajones"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            tools:listitem="@layout/card_layout" />
+
+        <ProgressBar
+            android:id="@+id/pbCargando"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvSinCajones"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="@string/msg_sin_cajones"
+            android:visibility="gone" />
+
+    </FrameLayout>
 
 </LinearLayout>

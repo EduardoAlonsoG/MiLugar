@@ -246,9 +246,18 @@ class SeleccionLugarActivity : AppCompatActivity() {
                 binding.pbBusqueda.visibility = View.INVISIBLE
                 binding.tvPorcentaje.visibility = View.INVISIBLE
                 binding.vpNiveles.visibility = View.VISIBLE
+                // Lote C.7: al terminar la búsqueda se vuelven a leer los cajones de Firestore
+                recargarCajones()
                 binding.btnBuscarCajones.isEnabled = true
             }
         }).start()
+    }
+
+    /** Lote C.7 · Vuelve a leer de Firestore los cajones de las pestañas de nivel que ya existen. */
+    private fun recargarCajones() {
+        for (fragment in supportFragmentManager.fragments) {
+            if (fragment is NivelFragment) fragment.cargarCajones()
+        }
     }
 
     /** ProgressBar circular. GONE la quita y libera su espacio (D3.2). */

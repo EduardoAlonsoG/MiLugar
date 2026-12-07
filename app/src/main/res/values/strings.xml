@@ -206,21 +206,10 @@
     <!-- Fase 4 · Lección 9                                           -->
     <!-- ============================================================ -->
 
-    <!-- Datos de prueba de CajonesDemo (Lote 4.0). Formato de clave del Lote 0: A-01 -->
-    <string name="serie_nivel_1" translatable="false">A</string>
-    <string name="serie_nivel_2" translatable="false">B</string>
-    <string name="formato_clave_cajon" translatable="false">%1$s-%2$02d</string>
-    <!-- Con acento a propósito, para probar la búsqueda sin acentos (D4.4) -->
     <!-- Menú de opciones de la selección de lugar (Lote 4.1): acciones, no destinos -->
     <string name="menu_actualizar_lista">Actualizar lista</string>
     <string name="menu_elegir_fecha_hora">Elegir fecha y hora</string>
     <string name="menu_limpiar_seleccion">Limpiar selección</string>
-
-    <string-array name="zonas_demo">
-        <item>Área de alumnos</item>
-        <item>Área de docentes</item>
-        <item>Área de visitas</item>
-    </string-array>
 
     <!-- Tarjeta del cajón (Lote 4.3) -->
     <string name="estado_libre">Libre</string>
@@ -302,6 +291,10 @@
     <string name="msg_error_reservas">No se pudieron cargar tus reservas</string>
     <string name="estado_activa">Activa</string>
     <string name="formato_reserva_cajon">Cajón %1$s · Nivel %2$d</string>
+
+    <!-- Cajones en Firestore (Lote C.7) -->
+    <string name="msg_sin_cajones">Todavía no hay cajones cargados</string>
+    <string name="msg_error_cajones">No se pudieron cargar los cajones</string>
 
     <!-- Reglas de seguridad (Lote 5.6) -->
     <string name="msg_permiso_denegado">No tienes permiso para ver esa información</string>

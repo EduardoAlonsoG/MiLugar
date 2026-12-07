@@ -80,7 +80,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | Bloque | Lotes | Estado |
 |---|---|---|
 | 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
-| 3 · Cajones y reservas reales | C.7 a C.10 | Pendiente |
+| 3 · Cajones y reservas reales | C.7 a C.10 | C.7 hecho; C.8 a C.10 pendientes |
 | 2 · Vehículos | C.4 a C.6 | Pendiente |
 | 1 · Perfil | C.2, C.3 | Pendiente |
 | 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
@@ -95,7 +95,14 @@ C.6 se apoya en el flujo de apartar ya corregido.
 - **7 dic 2026 · C.0:** sin lista de errores todavía; se hará cuando el equipo termine las pruebas
   de la página «Pruebas de MiLugar».
 - **7 dic 2026 · C.1:** escrito. Modelos, repositorios y reglas en `firebase/`. Compila y pasa lint.
-  **Falta publicar las reglas nuevas en la consola** (sección 5).
+  Las reglas nuevas ya están publicadas en la consola.
+- **7 dic 2026 · C.7:** hecho. `CajonRepository` lee los cajones de Firestore y `NivelFragment` ya
+  no usa `CajonesDemo`; «Buscar cajones» vuelve a leerlos al terminar. La carga única (DC.2) escribió
+  los 100 cajones, `A-01` a `B-50`, desde un elemento temporal del menú, sólo en debug. Después se
+  borraron `CajonesDemo`, el elemento temporal, la función de carga y sus cadenas (incluidas
+  `zonas_demo`, `serie_nivel_1`, `serie_nivel_2` y `formato_clave_cajon`). La regla de escritura de
+  `cajones` vuelve a `if false`. Mientras no llegue el C.8, todos los cajones salen «Libre»: la
+  ocupación ya no viene de `CajonesDemo` (A-03 deja de salir ocupado).
 
 ---
 

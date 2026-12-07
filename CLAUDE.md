@@ -445,7 +445,7 @@ entregar.
 com.escom.milugar/          Activities y NavegacionInferior.kt     (Fase 1)
 com.escom.milugar.util/     Extras, Notificaciones                 (Fase 2, Lote 2.0)
 com.escom.milugar.model/    clases de datos                        (Fase 4)
-com.escom.milugar.data/     adaptadores, CajonesDemo, repositorios (Fase 4)
+com.escom.milugar.data/     adaptadores y repositorios (Fases 4 y 5)
 com.escom.milugar.ui/       fragments                              (Fase 4)
 ```
 

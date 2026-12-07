@@ -1700,8 +1700,8 @@ Pendientes que **no** quedan resueltos al terminar la Fase 5. Anotados para que 
    Fases 4 y 5.
 2. **`RecuperarPasswordActivity` no hace nada.** Firebase ofrece
    `sendPasswordResetEmail()`, que son unas pocas líneas, pero no se vio en clase.
-3. **Los cajones siguen siendo datos generados.** La colección `cajones` de Firestore existe en
-   las reglas pero la aplicación todavía lee la lista de `CajonesDemo`. Falta migrarla.
+3. ~~**Los cajones siguen siendo datos generados.**~~ Resuelta en el Lote C.7 de `FASES2.md`: la
+   aplicación lee la colección `cajones` de Firestore y `CajonesDemo` se borró.
 4. **No hay validación de traslapes.** Dos alumnos pueden apartar el mismo cajón en el mismo
    horario, porque nada lo revisa antes de escribir.
 5. **El estado de la reserva no cambia solo.** Una reserva queda «activa» para siempre; nada la
