@@ -159,6 +159,29 @@
     <string name="msg_error_avisos">No se pudieron cargar tus avisos</string>
     <string name="desc_aviso">Icono del aviso</string>
 
+    <!-- Contáctanos (Lote C.12). Sin correos: teléfono y formulario guardado en Firestore -->
+    <string name="subtitulo_contactanos">¿Dudas sobre el estacionamiento? Llámanos o escríbenos.</string>
+    <string name="etiqueta_telefono">Teléfono</string>
+    <string name="etiqueta_ubicacion">Ubicación</string>
+    <string name="etiqueta_horario">Horario de atención</string>
+    <!-- PROVISIONAL: conmutador general del IPN. El equipo define el teléfono y el horario reales
+         (Lote C.12); al cambiar el teléfono, cambien también uri_telefono_contacto -->
+    <string name="telefono_contacto" translatable="false">55 5729 6000</string>
+    <string name="uri_telefono_contacto" translatable="false">tel:5557296000</string>
+    <string name="horario_atencion">Lunes a viernes, de 7:00 a 21:00 (provisional)</string>
+    <string name="ubicacion_escom">Av. Juan de Dios Bátiz s/n, esq. Miguel Othón de Mendizábal, Col. Lindavista, Gustavo A. Madero, CDMX</string>
+    <string name="accion_llamar">Llamar</string>
+    <string name="msg_sin_marcador">Este dispositivo no puede hacer llamadas</string>
+    <string name="titulo_escribenos">Escríbenos</string>
+    <string name="etiqueta_asunto">Asunto</string>
+    <string name="hint_asunto">Por ejemplo, Problema con mi reserva</string>
+    <string name="etiqueta_mensaje">Mensaje</string>
+    <string name="hint_mensaje">Cuéntanos qué pasó</string>
+    <string name="accion_enviar_mensaje">Enviar mensaje</string>
+    <string name="msg_completa_mensaje">Escribe el asunto y el mensaje</string>
+    <string name="msg_mensaje_enviado">Mensaje recibido. El equipo lo revisará.</string>
+    <string name="msg_error_mensaje">No se pudo enviar el mensaje. Intenta de nuevo.</string>
+
     <!-- ============================================================ -->
     <!-- Fase 3 · Lección 8                                           -->
     <!-- ============================================================ -->

@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote C.12 · Contáctanos. Pantalla sin maquetado previo en Figma (sección 10).
+    Secundaria, como FechaHoraActivity: flecha de regreso y sin barra inferior. No manda correos:
+    «Llamar» abre el marcador (DC.4) y el formulario se guarda en Firestore (sección 1.2 de FASES2.md).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".ContactanosActivity">
+
+    <!-- El tema es NoActionBar: esta Toolbar hace de barra superior (D0.5) -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tbContactanos"
+        style="@style/MiLugar.BarraSuperior"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/contactanos" />
+
+    <ScrollView
+        android:id="@+id/svContenido"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbContactanos">
+
+        <LinearLayout
+            android:id="@+id/llContenido"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espaciado_lateral">
+
+            <TextView
+                android:id="@+id/tvSubtitulo"
+                style="@style/MiLugar.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/subtitulo_contactanos" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaTelefono"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_grande"
+                android:text="@string/etiqueta_telefono" />
+
+            <TextView
+                android:id="@+id/tvTelefono"
+                style="@style/MiLugar.ItemLista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/telefono_contacto" />
+
+            <!-- DC.4: intent implícito ACTION_DIAL, abre el marcador sin pedir permisos -->
+            <Button
+                android:id="@+id/btnLlamar"
+                style="@style/MiLugar.BotonSecundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/accion_llamar" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaUbicacion"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_ubicacion" />
+
+            <TextView
+                android:id="@+id/tvUbicacion"
+                style="@style/MiLugar.ItemLista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/ubicacion_escom" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaHorario"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_horario" />
+
+            <TextView
+                android:id="@+id/tvHorario"
+                style="@style/MiLugar.ItemLista"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/horario_atencion" />
+
+            <!-- Formulario: se guarda en la colección mensajes; el equipo lo lee en la consola -->
+            <TextView
+                android:id="@+id/tvTituloFormulario"
+                style="@style/MiLugar.Titulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_grande"
+                android:text="@string/titulo_escribenos" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaAsunto"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_asunto" />
+
+            <EditText
+                android:id="@+id/etAsunto"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints=""
+                android:hint="@string/hint_asunto"
+                android:inputType="textCapSentences" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaMensaje"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_mensaje" />
+
+            <EditText
+                android:id="@+id/etMensaje"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints=""
+                android:gravity="top|start"
+                android:hint="@string/hint_mensaje"
+                android:inputType="textMultiLine|textCapSentences"
+                android:minLines="4" />
+
+            <Button
+                android:id="@+id/btnEnviarMensaje"
+                style="@style/MiLugar.BotonPrimario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_grande"
+                android:text="@string/accion_enviar_mensaje" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

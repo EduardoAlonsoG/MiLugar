@@ -83,7 +83,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
 | 2 · Vehículos | C.4 a C.6 | Escrito; falta probarlo en el teléfono |
 | 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
-| 4 · Pantallas que faltan | C.11 a C.14 | C.11 escrito; C.12 a C.14 pendientes |
+| 4 · Pantallas que faltan | C.11 a C.14 | C.11 y C.12 escritos; C.13 y C.14 pendientes |
 | 5 · Cierre | C.15, C.16 | Pendiente |
 
 **Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
@@ -172,6 +172,14 @@ C.6 se apoya en el flujo de apartar ya corregido.
   teñido de `ocupado`. La fecha del aviso usa los formatos de `FechaHoraActivity`. Se abre desde el
   renglón Notificaciones del menú principal y desde la campana del menú de opciones. La notificación
   del sistema del Lote 2.5 no cambia.
+- **7 dic 2026 · C.12:** escrito. `ContactanosActivity` (secundaria) muestra teléfono, ubicación y
+  horario desde `strings.xml`; «Llamar» abre el marcador con `ACTION_DIAL` (DC.4) y avisa si el
+  dispositivo no tiene marcador. El formulario (asunto y mensaje) se guarda con `MensajeRepository`
+  junto con el UID, el nombre del perfil y el correo de la sesión. **No manda correos.** Se abre
+  desde el renglón del menú principal y desde el drawer. **Pendiente del equipo:** el teléfono
+  (`telefono_contacto` y `uri_telefono_contacto`) es el conmutador general del IPN y el horario es
+  provisional; hay que poner los reales. Lint: un `UseKtx` nuevo por `Uri.parse()`, que se deja
+  igual que en `TutorialActivity` porque es lo visto en clase.
 
 ---
 

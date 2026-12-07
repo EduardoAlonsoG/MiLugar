@@ -58,7 +58,10 @@ class MenuPrincipalActivity : AppCompatActivity() {
         // Pantallas aún no diseñadas en Figma (sección 10)
         // Lote C.11
         binding.rlNotificaciones.setOnClickListener { abrirNotificaciones() }
-        binding.rlContactanos.setOnClickListener { mostrarProximamente() }
+        // Lote C.12
+        binding.rlContactanos.setOnClickListener {
+            startActivity(Intent(this, ContactanosActivity::class.java))
+        }
     }
 
     private fun abrirNotificaciones() {
@@ -119,7 +122,7 @@ class MenuPrincipalActivity : AppCompatActivity() {
                 R.id.drawer_reservaciones -> abrirMisReservas()
                 R.id.drawer_reglamento -> startActivity(Intent(this, ReglamentoActivity::class.java))
                 R.id.drawer_tutorial -> startActivity(Intent(this, TutorialActivity::class.java))
-                R.id.drawer_contactanos -> mostrarProximamente() // Sin pantalla (sección 10)
+                R.id.drawer_contactanos -> startActivity(Intent(this, ContactanosActivity::class.java))
                 R.id.drawer_cerrar_sesion -> confirmarCerrarSesion() // Diálogo del Lote 2.4
             }
             // D4.9: el panel se cierra solo después de elegir
