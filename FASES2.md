@@ -81,7 +81,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 |---|---|---|
 | 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
 | 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
-| 2 · Vehículos | C.4 a C.6 | C.4 escrito; C.5 y C.6 pendientes |
+| 2 · Vehículos | C.4 a C.6 | C.4 y C.5 escritos; C.6 pendiente |
 | 1 · Perfil | C.2, C.3 | Pendiente |
 | 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
 | 5 · Cierre | C.15, C.16 | Pendiente |
@@ -137,6 +137,15 @@ C.6 se apoya en el flujo de apartar ya corregido.
   `vehiculo_color`. **Para probarlo antes del C.5**, que es el que agrega vehículos, creen uno a mano
   en la Realtime Database: `usuarios/{uid}/vehiculos/ABC-123` con `placa` «ABC-123», `modelo`,
   `color` y `principal` true (el `uid` sale en Authentication → Usuarios).
+- **7 dic 2026 · C.5:** escrito. `AgregarVehiculoActivity` (`ConstraintLayout`, sin barra inferior,
+  con flecha de regreso) pide placa, modelo, color y la casilla «Es mi vehículo principal». La placa
+  no puede ir vacía ni repetirse en la cuenta; modelo y color también se piden. «Usar cámara» abre
+  `PlacaActivity` con `startActivityForResult`, que regresa la placa en `Extras.PLACA`; abierta
+  desde «Registrar placa» de Mis vehículos sigue igual que en la Fase 3. El primer vehículo de la
+  cuenta queda como principal aunque no se marque la casilla; si se marca y ya había otros, se
+  desmarcan. Sale `VehiculoRepository.existe()`: la placa se revisa contra la lista, que también se
+  necesita para el principal. **Pendiente para el C.16:** «Registrar placa» de Mis vehículos quedó
+  redundante con «Usar cámara».
 
 ---
 

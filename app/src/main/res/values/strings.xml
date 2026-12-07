@@ -81,6 +81,17 @@
     <string name="msg_error_vehiculos">No se pudieron cargar tus vehículos</string>
     <string name="msg_vehiculo_principal">%1$s es ahora tu vehículo principal</string>
     <string name="msg_error_vehiculo">No se pudo guardar el cambio. Intenta de nuevo.</string>
+    <!-- Agregar vehículo (Lote C.5) -->
+    <string name="subtitulo_agregar_vehiculo">Registra un vehículo para apartar lugares con él</string>
+    <string name="etiqueta_modelo">Modelo</string>
+    <string name="hint_modelo">Por ejemplo, Nissan Versa</string>
+    <string name="etiqueta_color">Color</string>
+    <string name="hint_color">Por ejemplo, Gris</string>
+    <string name="etiqueta_vehiculo_principal">Es mi vehículo principal</string>
+    <string name="accion_usar_camara">Usar cámara</string>
+    <string name="accion_guardar_vehiculo">Guardar vehículo</string>
+    <string name="msg_completa_vehiculo">Escribe el modelo y el color</string>
+    <string name="msg_placa_repetida">Ya tienes un vehículo con la placa %1$s</string>
     <string name="agregar_vehiculo">Agregar vehículo</string>
     <string name="desc_vehiculo">Icono de vehículo</string>
 

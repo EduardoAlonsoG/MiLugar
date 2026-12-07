@@ -47,8 +47,10 @@ class VehiculosActivity : AppCompatActivity() {
         binding.rvVehiculos.layoutManager = LinearLayoutManager(this)
         binding.rvVehiculos.adapter = adaptador
 
-        // Pantalla Agregar vehículo: Lote C.5
-        binding.btnAgregarVehiculo.setOnClickListener { mostrarProximamente() }
+        // Lote C.5: al volver, onResume() recarga la lista con el vehículo nuevo
+        binding.btnAgregarVehiculo.setOnClickListener {
+            startActivity(Intent(this, AgregarVehiculoActivity::class.java))
+        }
 
         // Fase 3 (Lote 3.9)
         binding.btnRegistrarPlaca.setOnClickListener {

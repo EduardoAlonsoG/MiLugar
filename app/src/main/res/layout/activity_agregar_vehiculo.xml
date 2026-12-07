@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote C.5 · Agregar vehículo. Pantalla sin maquetado previo en Figma (sección 10).
+    Pantalla secundaria, como FechaHoraActivity: flecha de regreso y sin barra inferior. El formulario
+    va en un ScrollView para que el teclado no lo tape.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".AgregarVehiculoActivity">
+
+    <!-- El tema es NoActionBar: esta Toolbar hace de barra superior (D0.5) -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tbAgregarVehiculo"
+        style="@style/MiLugar.BarraSuperior"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/agregar_vehiculo" />
+
+    <ScrollView
+        android:id="@+id/svFormulario"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbAgregarVehiculo">
+
+        <LinearLayout
+            android:id="@+id/llFormulario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/espaciado_lateral">
+
+            <TextView
+                android:id="@+id/tvSubtitulo"
+                style="@style/MiLugar.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/subtitulo_agregar_vehiculo" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaPlaca"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_grande"
+                android:text="@string/etiqueta_placa" />
+
+            <EditText
+                android:id="@+id/etPlaca"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints=""
+                android:hint="@string/valor_placa"
+                android:inputType="textCapCharacters" />
+
+            <!-- Abre PlacaActivity y regresa con la placa escrita ahí -->
+            <Button
+                android:id="@+id/btnUsarCamara"
+                style="@style/MiLugar.BotonSecundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/accion_usar_camara" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaModelo"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_modelo" />
+
+            <EditText
+                android:id="@+id/etModelo"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints=""
+                android:hint="@string/hint_modelo"
+                android:inputType="textCapWords" />
+
+            <TextView
+                android:id="@+id/tvEtiquetaColor"
+                style="@style/MiLugar.Etiqueta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_color" />
+
+            <EditText
+                android:id="@+id/etColor"
+                style="@style/MiLugar.CampoTexto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:autofillHints=""
+                android:hint="@string/hint_color"
+                android:inputType="textCapSentences" />
+
+            <!-- CheckBox de Lesson 5 -->
+            <CheckBox
+                android:id="@+id/cbPrincipal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_medio"
+                android:text="@string/etiqueta_vehiculo_principal"
+                android:textColor="@color/navy_primary" />
+
+            <Button
+                android:id="@+id/btnGuardarVehiculo"
+                style="@style/MiLugar.BotonPrimario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_grande"
+                android:text="@string/accion_guardar_vehiculo" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -3,6 +3,7 @@
 package com.escom.milugar
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.SurfaceTexture
 import android.hardware.Camera
@@ -13,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import com.escom.milugar.databinding.ActivityPlacaBinding
+import com.escom.milugar.util.Extras
 import com.google.android.material.snackbar.Snackbar
 
 /**
@@ -129,7 +131,15 @@ class PlacaActivity : AppCompatActivity() {
             Snackbar.make(binding.root, R.string.msg_placa_vacia, Snackbar.LENGTH_SHORT).show()
             return
         }
-        // Fase 3: la placa no se guarda en ningún lado (datos estáticos hasta la Fase 5)
+        // Lote C.5: si la abrió Agregar vehículo con startActivityForResult, regresa la placa
+        if (callingActivity != null) {
+            val datos = Intent()
+            datos.putExtra(Extras.PLACA, placa)
+            setResult(RESULT_OK, datos)
+            finish()
+            return
+        }
+        // Abierta desde «Registrar placa» de Mis vehículos: sólo confirma, como en la Fase 3
         Snackbar.make(binding.root, getString(R.string.msg_placa_guardada, placa), Snackbar.LENGTH_LONG).show()
     }
 

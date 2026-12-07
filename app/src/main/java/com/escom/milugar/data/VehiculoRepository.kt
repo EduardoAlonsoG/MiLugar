@@ -36,13 +36,6 @@ object VehiculoRepository {
             .addOnFailureListener { error -> alFallar(error) }
     }
 
-    /** Si la cuenta ya tiene un vehículo con esa placa (Lote C.5). */
-    fun existe(uid: String, placa: String, alRecibir: (Boolean) -> Unit, alFallar: (Exception) -> Unit) {
-        vehiculos(uid).child(claveDe(placa)).get()
-            .addOnSuccessListener { nodo -> alRecibir(nodo.exists()) }
-            .addOnFailureListener { error -> alFallar(error) }
-    }
-
     /** Guarda o reemplaza el vehículo, con la placa como clave del nodo. */
     fun guardar(uid: String, vehiculo: Vehiculo, alTerminar: (Boolean) -> Unit) {
         val placa = claveDe(vehiculo.placa)
