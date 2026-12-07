@@ -24,6 +24,9 @@ golpe: cada uno se compila y se corre en el emulador antes de pasar al siguiente
 hacen referencia a las decisiones técnicas por su identificador (`D0.1`, `D3.4`, etc.); búscalas
 en la sección 3 antes de escribir código.
 
+**Continuación:** lo que quedó pendiente después de la Fase 5 se planea en **`FASES2.md`** (lotes
+C.0 a C.16). Las decisiones `D0.1` a `D5.10` de este archivo también aplican ahí.
+
 **Regla que no cambia nunca:** sólo se usa lo visto en clase. Lo que entra al temario entra al
 proyecto, y no antes. La sección 2 dice qué estaba prohibido en cada momento y en qué fase deja
 de estarlo.

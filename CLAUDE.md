@@ -3,7 +3,8 @@
 Contexto permanente del proyecto. Léelo completo antes de generar o modificar código.
 
 **Este archivo describe lo que no cambia:** identidad, configuración, recursos, pantallas y
-convenciones. Lo que cambia fase por fase está en **`FASES.md`**, que vive junto a este archivo.
+convenciones. Lo que cambia fase por fase está en **`FASES.md`** (Fases 1 a 6), que vive junto a
+este archivo, y su continuación, **`FASES2.md`** (lotes C.0 a C.16, cierre funcional).
 
 > **Precedencia.** En cuestiones de alcance (qué se puede usar y desde cuándo) y en decisiones
 > técnicas correctivas, manda **`FASES.md`**. En identidad, paleta, estilos, nombres de recursos

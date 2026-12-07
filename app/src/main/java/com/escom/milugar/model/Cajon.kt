@@ -1,16 +1,19 @@
 package com.escom.milugar.model
 
 /**
- * Un cajón de estacionamiento.
+ * Un cajón de estacionamiento. Desde el Lote C.7 vive en Firestore, en cajones/{clave}.
+ *
+ * D5.5: `var` y valores predeterminados, para que toObject() pueda reconstruirlo al leer.
  *
  * @property clave formato A-01: letra de serie, guion y dos dígitos (decisión del Lote 0)
  * @property nivel 1 para la serie A, 2 para la serie B
  * @property zona área a la que pertenece, por ejemplo «Área de docentes»
- * @property disponible false si ya está apartado
+ * @property disponible si está libre en el horario que se consulta. No se guarda en Firestore
+ *           con ese sentido: desde el Lote C.8 se calcula con las ocupaciones (DC.6).
  */
 data class Cajon(
-    val clave: String,
-    val nivel: Int,
-    val zona: String,
-    val disponible: Boolean
+    var clave: String = "",
+    var nivel: Int = 0,
+    var zona: String = "",
+    var disponible: Boolean = true
 )

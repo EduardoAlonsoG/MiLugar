@@ -1,0 +1,48 @@
+// Reglas de Cloud Firestore de MiLugar.
+// Se publican A MANO: consola de Firebase → Firestore Database → Reglas → pegar todo → Publicar.
+// Este archivo es la versión vigente (DC.9 de FASES2.md). Última actualización: Lote C.1.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Lote 5.6, con la corrección de create (FASES.md)
+    match /reservas/{folio} {
+      allow read, update, delete: if request.auth != null
+                                  && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.uid;
+    }
+
+    // Catálogo de cajones. Para la carga única del Lote C.7 se cambia un momento
+    // `if false` por `if request.auth != null` y después se regresa a `if false`.
+    match /cajones/{cajon} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Lotes C.8 a C.10. Cualquier cuenta con sesión las lee y escribe: para saber si un
+    // cajón está libre hay que ver lo apartado por los demás. Los bloques no guardan el UID.
+    match /ocupaciones/{id} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Lotes C.9 a C.11. Cada cuenta sólo ve y crea sus avisos.
+    match /avisos/{aviso} {
+      allow read, update, delete: if request.auth != null
+                                  && request.auth.uid == resource.data.uid;
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.uid;
+    }
+
+    // Lote C.13. Una calificación por cuenta, con el UID como id del documento.
+    match /calificaciones/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Lote C.12. La app sólo crea mensajes; el equipo los lee en la consola.
+    match /mensajes/{mensaje} {
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.uid;
+    }
+  }
+}

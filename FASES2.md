@@ -1,0 +1,385 @@
+# FASES2.md · MiLugar · Cierre funcional
+
+> Proyecto final de **Desarrollo de Aplicaciones Móviles Nativas** · 7CV1
+> Eduardo García Alonso y Edgar Iván Pérez Hernández
+> Plan creado el 7 de diciembre de 2026
+
+---
+
+## 0. Cómo usar este archivo
+
+`FASES.md` cubre las Fases 1 a 5, que ya están escritas. Este archivo es la **continuación**: lleva
+la app de «funciona con datos de prueba» a «funciona de verdad», con todo lo que quedó pendiente.
+
+- **`CLAUDE.md`** sigue mandando en identidad, recursos y convenciones.
+- **`FASES.md`** sigue mandando en el alcance (tabla 2.1) y en las decisiones técnicas `D0.1` a
+  `D5.10`, que también aplican aquí.
+- **Este archivo** manda en el alcance de los lotes C y en sus decisiones propias (`DC.1` en
+  adelante).
+
+Los lotes se llaman **C.0 a C.16** («cierre funcional») para no chocar con la Fase 6 de `FASES.md`,
+que sigue reservada para GPS y mapas. Igual que en `FASES.md`: cada lote es un prompt para una
+sesión propia, se compila y se prueba antes de pasar al siguiente, y nunca se empieza un lote sin
+pedirlo.
+
+**La regla de oro no cambia:** sólo se usa lo visto en clase. Todo lo de este plan usa Firebase
+(Lección 10) y las herramientas de las fases anteriores. Lo que podría no haberse visto está
+marcado como decisión en la sección 3.
+
+---
+
+## 1. Alcance
+
+### 1.1 Lo que entra
+
+| Pendiente | Hoy | Lote |
+|---|---|---|
+| Errores encontrados al probar las Fases 2 a 5 | Por reportar | C.0 |
+| Modelo de datos y reglas para lo nuevo | No existe | C.1 |
+| Editar perfil y saludo con nombre | «Próximamente» y saludo fijo | C.2 |
+| Cambiar contraseña | «Próximamente» | C.3 |
+| Vehículos de la cuenta | Una tarjeta fija en el XML | C.4 |
+| Agregar vehículo | «Próximamente» | C.5 |
+| Spinner con vehículos reales | Tres placas fijas | C.6 |
+| Cajones en Firestore | `CajonesDemo` (deuda #3) | C.7 |
+| Disponibilidad por fecha y horario | Libre/Ocupado fijo | C.8 |
+| Apartar sin traslapes | Nada lo impide (deuda #4) | C.9 |
+| Estado y cancelación de reservas | Siempre «Activa» (deuda #5) | C.10 |
+| Pantalla de Notificaciones | «Próximamente» | C.11 |
+| Contáctanos | «Próximamente» | C.12 |
+| Calificación guardada | No se guarda | C.13 |
+| Mapa con ocupación real (opcional) | Puntos fijos | C.14 |
+| «Recordar mis datos» | Casilla sin efecto | C.15 |
+| Quitar datos de prueba y cerrar | — | C.16 |
+
+### 1.2 Lo que queda fuera: todo lo que depende de mandar un correo
+
+Por decisión del equipo, esto se deja para después y **no se contempla en ningún lote**:
+
+- **Recuperar contraseña real** (`sendPasswordResetEmail`). `RecuperarPasswordActivity` sigue
+  simulando el envío.
+- **Verificar el correo institucional** al crear la cuenta (`sendEmailVerification`).
+- **Cambiar el correo de la cuenta**: Firebase exige confirmarlo por correo.
+- **Contacto por correo** desde Contáctanos: se hace por teléfono o por un formulario que se guarda
+  en Firebase.
+
+**Cambiar contraseña sí entra** (C.3): Firebase la cambia pidiendo la contraseña actual, sin correo.
+
+### 1.3 Lo que no se contempla por otras razones
+
+- **Recordatorio antes de que empiece la reserva:** necesitaría `AlarmManager`, que no se vio, y
+  `WorkManager` está prohibido (tabla 2.1 de `FASES.md`).
+- **Leer la placa de la foto (OCR):** la cámara de `PlacaActivity` sólo muestra la vista previa; la
+  placa se escribe a mano.
+- **GPS y Google Maps:** son la Fase 6 de `FASES.md`, cuando haya lección.
+
+---
+
+## 2. Estado de los lotes
+
+| Bloque | Lotes | Estado |
+|---|---|---|
+| 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
+| 3 · Cajones y reservas reales | C.7 a C.10 | Pendiente |
+| 2 · Vehículos | C.4 a C.6 | Pendiente |
+| 1 · Perfil | C.2, C.3 | Pendiente |
+| 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
+| 5 · Cierre | C.15, C.16 | Pendiente |
+
+**Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
+Bloque 3 va antes porque sin él las reservas se traslapan y nunca cambian de estado; el Spinner del
+C.6 se apoya en el flujo de apartar ya corregido.
+
+### 2.1 Bitácora
+
+- **7 dic 2026 · C.0:** sin lista de errores todavía; se hará cuando el equipo termine las pruebas
+  de la página «Pruebas de MiLugar».
+- **7 dic 2026 · C.1:** escrito. Modelos, repositorios y reglas en `firebase/`. Compila y pasa lint.
+  **Falta publicar las reglas nuevas en la consola** (sección 5).
+
+---
+
+## 3. Decisiones
+
+### 3.1 Decisiones pendientes del equipo
+
+Mientras el equipo no diga otra cosa, los lotes siguen la opción **recomendada**.
+
+| # | Tema | Recomendada | Alternativa |
+|---|---|---|---|
+| DC.1 | Evitar que dos personas aparten el mismo cajón | **Transacción de Firestore** (`runTransaction`): revisa y guarda en un solo paso | Revisar y luego guardar en dos pasos, con un riesgo pequeño de choque, si las transacciones no se vieron en clase |
+| DC.2 | Cargar los 100 cajones a Firestore | **Abrir la escritura de `cajones` un momento, cargarlos una vez desde la app y cerrarla** | Dejar el catálogo en el código, porque los cajones no cambian, y guardar en Firebase sólo las ocupaciones |
+| DC.3 | Casilla «Recordar mis datos» | **Quitarla**, porque Firebase ya recuerda la sesión y para otra cosa haría falta `SharedPreferences`, que no está en los temas vistos | Usar `SharedPreferences` para prellenar el correo, si se vio |
+| DC.4 | Botón «Llamar» en Contáctanos | **Intent implícito `ACTION_DIAL`** (Lección 7): abre el marcador con el número escrito, sin permisos | Mostrar sólo el número como texto |
+
+### 3.2 Decisiones técnicas
+
+**DC.5 · Vehículos dentro del perfil.** Se guardan en la Realtime Database, en
+`usuarios/{uid}/vehiculos/{placa}`. Las reglas que ya protegen `usuarios/{uid}` los cubren sin
+cambios. La clave es la placa en mayúsculas, así que una cuenta no puede registrar dos veces la
+misma.
+
+**DC.6 · Una ocupación por cajón y por día.** La disponibilidad no es una propiedad fija del cajón:
+depende de la fecha y del horario. Se guarda en Firestore, en `ocupaciones/{cajón}_{yyyyMMdd}`, con
+la lista de bloques apartados ese día (folio, minuto de entrada y minuto de salida). Así, saber si
+un cajón está libre de 10:00 a 12:00 es leer un solo documento y revisar si algún bloque se cruza.
+El bloque **no guarda el UID**, porque cualquier cuenta con sesión puede leer las ocupaciones.
+
+**DC.7 · Reservas que pasan de medianoche.** Si una reserva de las 22:00 dura 3 horas, su bloque
+termina en el minuto 1500 del mismo día (más de 1440). Se revisa contra las reservas de ese día,
+pero no contra las del día siguiente. Es una limitación conocida; el estacionamiento de la ESCOM no
+opera de madrugada.
+
+**DC.8 · El estado de la reserva se calcula al mostrarla.** En Firestore sólo se guarda `activa` o
+`cancelada`. «En curso» y «Concluida» se calculan en la app comparando la fecha y el horario con la
+hora del teléfono, así nadie tiene que actualizar el documento cuando pasa el tiempo.
+
+**DC.9 · Las reglas viven también en el repositorio.** Las reglas de seguridad se publican a mano en
+la consola, pero su texto vigente se guarda en `firebase/firestore.rules` y
+`firebase/database.rules.json`, para que el equipo copie siempre la misma versión.
+
+---
+
+## 4. Modelo de datos
+
+### 4.1 Realtime Database
+
+```
+usuarios/
+  {uid}/                   Usuario: nombre, boleta, correo, carrera
+    vehiculos/
+      {placa}/             Vehiculo: placa, modelo, color, principal
+```
+
+### 4.2 Cloud Firestore
+
+| Colección | Documento | Contenido | Quién lo usa |
+|---|---|---|---|
+| `reservas` | `{folio}` | `Reserva` (ya existe) | C.9, C.10 |
+| `cajones` | `{clave}` | `Cajon`: clave, nivel, zona | C.7, C.8 |
+| `ocupaciones` | `{clave}_{yyyyMMdd}` | `Ocupacion`: cajon, fecha y lista de `Bloque` (folio, inicio, fin) | C.8, C.9, C.10 |
+| `avisos` | id automático | `Aviso`: uid, tipo, folio, cajon, texto, creado | C.9, C.10, C.11 |
+| `calificaciones` | `{uid}` | `Calificacion`: uid, estrellas, comentario, fecha | C.13 |
+| `mensajes` | id automático | `Mensaje`: uid, nombre, correo, asunto, texto, enviado | C.12 |
+
+Todos los modelos usan `var` y valores predeterminados (`D5.5`).
+
+---
+
+## 5. Reglas de seguridad
+
+**Manual: se publican en la consola de Firebase.** El texto vigente está en `firebase/` (DC.9).
+
+- **Realtime Database:** no cambia. Los vehículos quedan dentro de `usuarios/{uid}`.
+- **Firestore:** se agregan `ocupaciones`, `avisos`, `calificaciones` y `mensajes`. Copien el
+  contenido completo de `firebase/firestore.rules` en la pestaña **Reglas** de Firestore y pulsen
+  **Publicar**.
+
+Puntos a tener en cuenta:
+
+- `ocupaciones` la puede leer y escribir cualquier cuenta con sesión, porque para saber si un cajón
+  está libre hay que ver las reservas de los demás. Por eso los bloques no guardan el UID (DC.6).
+- `mensajes` sólo se puede crear, nunca leer desde la app: los lee el equipo en la consola.
+- `cajones` sigue con la escritura cerrada. En el C.7 se abre unos minutos para la carga (DC.2) y se
+  vuelve a cerrar; el lote dice cómo.
+
+---
+
+## 6. Lotes
+
+### Bloque 0 · Estabilizar
+
+#### Lote C.0 · Corrección de errores
+
+> Lee `CLAUDE.md`, `FASES.md` y `FASES2.md`. Corrige los errores de la lista que te paso, uno por
+> uno, sin agregar funciones nuevas. Para cada uno, di la causa y el archivo que cambiaste.
+> Compila con `assembleDebug` y corre `lintDebug` al terminar.
+
+**Verificar:** cada error de la lista ya no ocurre en el teléfono.
+
+#### Lote C.1 · Modelo de datos y reglas
+
+> Crea los modelos `Vehiculo`, `Ocupacion` (con su `Bloque`), `Aviso`, `Calificacion` y `Mensaje`
+> en `model/`, con `var` y valores predeterminados (`D5.5`). Pasa `Cajon` al mismo formato. Crea en
+> `data/` los repositorios `VehiculoRepository` (Realtime Database, DC.5), `OcupacionRepository`,
+> `AvisoRepository`, `CalificacionRepository` y `MensajeRepository` (Firestore), con las
+> operaciones que usarán los lotes siguientes, todas asíncronas con funciones de respuesta (`D5.7`).
+> **No conectes nada a las pantallas.** Escribe las reglas en `firebase/firestore.rules` y
+> `firebase/database.rules.json` (DC.9).
+
+**Verificar:** compila y la app funciona exactamente igual que antes. Las reglas nuevas quedan
+publicadas en la consola.
+
+### Bloque 3 · Cajones y reservas reales
+
+#### Lote C.7 · Cajones en Firestore
+
+> Agrega a `CajonRepository` (nuevo) la lectura de la colección `cajones` y una función de carga
+> única que escriba los 100 cajones que hoy genera `CajonesDemo`, con la clave como id del
+> documento. Para ejecutarla, agrega temporalmente un elemento «Cargar cajones» al menú de opciones
+> de `SeleccionLugarActivity`, sólo en la versión `debug`. `NivelFragment` deja de leer
+> `CajonesDemo` y lee de Firestore, con el `ProgressBar` mientras llega la respuesta. Cuando la
+> carga funcione, borra `CajonesDemo`, el elemento temporal y sus cadenas.
+>
+> **Pasos manuales:** antes de cargar, cambia en la consola `allow write: if false` de `cajones` por
+> `allow write: if request.auth != null`, publica, carga desde la app y regresa la regla a
+> `if false`.
+
+**Verificar:** la colección `cajones` tiene 100 documentos; las pestañas muestran los mismos cajones
+que antes; con la regla otra vez cerrada, la app sigue leyéndolos.
+
+#### Lote C.8 · Disponibilidad por fecha y horario
+
+> En `SeleccionLugarActivity`, la fecha y la hora se eligen **antes** que el cajón. Mientras no haya
+> fecha y hora, las pestañas de nivel muestran un mensaje que pide elegirlas. Con fecha y horario
+> elegidos, `NivelFragment` lee las ocupaciones de ese día (`OcupacionRepository`) y marca como
+> «Ocupado» cada cajón con un bloque que se cruce con el horario elegido (DC.6). Al cambiar la fecha
+> o el horario, se recalcula. La búsqueda del Lote 4.4 sigue funcionando sobre el resultado.
+
+**Verificar:** después de apartar A-02 de 10:00 a 12:00, A-02 sale ocupado de 11:00 a 13:00 y libre
+de 12:00 a 14:00 el mismo día, y libre cualquier horario de otro día.
+
+#### Lote C.9 · Apartar sin traslapes
+
+> Al confirmar el apartado, usa una transacción de Firestore (DC.1) que lea el documento de
+> ocupación del cajón y el día, revise que ningún bloque se cruce con el nuevo, y si está libre
+> escriba en un solo paso el bloque nuevo y el documento de la reserva. Si alguien más ganó el
+> cajón, no se escribe nada y se muestra «Ese lugar se acaba de ocupar. Elige otro.», y la lista se
+> recalcula. Al guardarse, registra un aviso de tipo «reserva confirmada» (`AvisoRepository`). El
+> resto del flujo (notificación y confirmación) no cambia.
+
+**Verificar:** con dos teléfonos o dos cuentas, apartar el mismo cajón y horario casi al mismo
+tiempo: sólo una reserva queda guardada y la otra recibe el aviso.
+
+#### Lote C.10 · Estado y cancelación de reservas
+
+> En `MisReservasFragment`, cada tarjeta muestra uno de cuatro estados calculados al mostrarla
+> (DC.8): Activa, En curso, Concluida o Cancelada, con su color de chip desde recursos. Al tocar una
+> reserva Activa se abre un `AlertDialog` «¿Cancelar esta reserva?» (`D2.7`); al aceptar, en una
+> transacción se cambia `estado` a `cancelada` y se quita su bloque de la ocupación, y se registra
+> un aviso de tipo «reserva cancelada». Las reservas En curso, Concluidas o Canceladas no se pueden
+> cancelar.
+
+**Verificar:** una reserva cancelada sale como Cancelada y su cajón vuelve a aparecer libre en ese
+horario; una reserva de ayer sale Concluida.
+
+### Bloque 2 · Vehículos
+
+#### Lote C.4 · Mis vehículos real
+
+> `VehiculosActivity` sustituye la tarjeta fija por un `RecyclerView` con los vehículos de la cuenta
+> (`VehiculoRepository`), con un `VehiculoAdapter` y su `card_vehiculo.xml`. Muestra el `ProgressBar`
+> mientras cargan y un mensaje si no hay ninguno. Eliminar conserva el diálogo del Lote 2.4 y el
+> Snackbar con DESHACER, que ahora vuelve a guardar el vehículo. Tocar una tarjeta lo marca como
+> principal.
+
+**Verificar:** los vehículos sobreviven a cerrar la app; DESHACER los restaura en la base.
+
+#### Lote C.5 · Agregar vehículo
+
+> Crea `AgregarVehiculoActivity` (`ConstraintLayout`) con placa, modelo, color y la casilla
+> «Vehículo principal». Valida que la placa no esté vacía ni repetida en la cuenta. El botón «Usar
+> cámara» abre `PlacaActivity` con `startActivityForResult` y regresa con la placa escrita ahí, en
+> `Extras.PLACA`. Enlázala desde «Agregar vehículo» de Mis vehículos.
+
+**Verificar:** un vehículo nuevo aparece en Mis vehículos; una placa repetida muestra un mensaje.
+
+#### Lote C.6 · Spinner con vehículos reales
+
+> El `Spinner` de `SeleccionLugarActivity` se llena con las placas de la cuenta, con la principal
+> primero. Si no hay vehículos, se muestra un mensaje con el botón «Agregar vehículo» y no se puede
+> apartar. Borra el `string-array` `vehiculos_demo`.
+
+**Verificar:** la confirmación muestra la placa elegida; sin vehículos, la app pide registrar uno.
+
+### Bloque 1 · Perfil
+
+#### Lote C.2 · Editar perfil
+
+> Crea `EditarPerfilActivity` (`ConstraintLayout`) con nombre, boleta y carrera, prellenados con
+> `AuthRepository.leerPerfil()`. El correo se muestra pero no se edita (sección 1.2). Al guardar,
+> valida campos vacíos, guarda y regresa al perfil con el Snackbar «Cambios guardados», pendiente
+> desde el Lote 2.1. El saludo del menú principal pasa de «Hola, bienvenido» a «Hola, <nombre>».
+
+**Verificar:** el nombre nuevo aparece en el perfil, en el menú y en la Realtime Database.
+
+#### Lote C.3 · Cambiar contraseña
+
+> Crea `CambiarPasswordActivity` (`ConstraintLayout`) con contraseña actual, nueva y confirmación.
+> Valida que no estén vacías, que la nueva tenga al menos 6 caracteres y que las dos nuevas
+> coincidan. Reautentica con `EmailAuthProvider.getCredential(correo, actual)` y luego llama
+> `updatePassword(nueva)`. Mensajes concretos para contraseña actual incorrecta y contraseña débil.
+
+**Verificar:** después de cambiarla, cerrar sesión y entrar con la nueva funciona y con la anterior
+no.
+
+### Bloque 4 · Pantallas que faltan
+
+#### Lote C.11 · Notificaciones
+
+> Crea `NotificacionesActivity` con un `RecyclerView` de los avisos de la cuenta
+> (`AvisoRepository`), del más reciente al más antiguo, con icono y texto según el tipo. Enlázala
+> desde el renglón Notificaciones del menú principal y desde el elemento del menú de opciones.
+
+**Verificar:** apartar y cancelar una reserva deja dos avisos, en ese orden inverso.
+
+#### Lote C.12 · Contáctanos
+
+> Crea `ContactanosActivity` con el teléfono, la ubicación y el horario de atención de la ESCOM en
+> `strings.xml`, un botón «Llamar» con `ACTION_DIAL` (DC.4) y un formulario (asunto y mensaje) que
+> se guarda con `MensajeRepository`. Enlázala desde el menú principal y el drawer.
+>
+> **El equipo define el teléfono y el horario reales.**
+
+**Verificar:** «Llamar» abre el marcador con el número; el mensaje aparece en la colección
+`mensajes`.
+
+#### Lote C.13 · Calificación guardada
+
+> `CalificacionActivity` gana un campo de comentario opcional y guarda con
+> `CalificacionRepository`, una calificación por cuenta. Al entrar, muestra la anterior si existe.
+
+**Verificar:** cerrar y volver a entrar muestra las mismas estrellas y el comentario.
+
+#### Lote C.14 · Mapa con ocupación real (opcional)
+
+> Los 9 puntos de `MapaActivity` representan los cajones A-01 a A-09. En lugar del arreglo fijo,
+> `pintarLugares()` lee las ocupaciones de hoy y pinta cada punto ocupado si tiene un bloque que
+> cubra la hora actual. Conserva `onRestart()` del Lote 2.2. El punto azul («seleccionado») deja de
+> usarse.
+
+**Verificar:** apartar A-01 para esta hora lo pinta de rojo al volver al mapa.
+
+### Bloque 5 · Cierre
+
+#### Lote C.15 · «Recordar mis datos»
+
+> Según DC.3: quita la casilla `cbRecordarme` del Login y su cadena.
+
+#### Lote C.16 · Limpieza y cierre
+
+> Quita los datos de prueba que ya no se usan (`valor_placa`, perfil fijo, `vehiculos_demo` si
+> quedó). Corre `lintDebug` y corrige lo que salga. Actualiza la deuda de la sección 7, la tabla de
+> estado de este archivo, y las tablas de pantallas, recursos y navegación de `CLAUDE.md`.
+
+---
+
+## 7. Tareas manuales del equipo
+
+| Tarea | Cuándo |
+|---|---|
+| Publicar `firebase/firestore.rules` en la consola | Después del C.1 |
+| Abrir y cerrar la escritura de `cajones` para la carga | Durante el C.7 |
+| Definir el teléfono y el horario reales de contacto | Antes del C.12 |
+| Generar el icono de la app con Image Asset Studio (deuda #6) | Cuando quieran |
+| Poner el video en `app/src/main/res/raw/tutorial_milugar.mp4` y avisar para cambiar a `R.raw` | Cuando lo tengan |
+| Confirmar la fecha de fin de semestre (`FIN_SEMESTRE_*` en `FechaHoraActivity`) | Antes de entregar |
+
+---
+
+## 8. Deuda que queda después de los lotes C
+
+1. Todo lo que depende de mandar correos (sección 1.2).
+2. Recordatorio antes de la reserva (sección 1.3).
+3. Reservas que cruzan la medianoche no se comparan con el día siguiente (DC.7).
+4. No hay pruebas automatizadas.

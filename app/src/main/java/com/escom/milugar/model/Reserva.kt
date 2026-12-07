@@ -24,5 +24,11 @@ data class Reserva(
     companion object {
         /** Valor guardado en Firestore, no texto de la interfaz: en pantalla se usa R.string.estado_activa. */
         const val ESTADO_ACTIVA = "activa"
+
+        /**
+         * Lote C.10. Sólo se guardan «activa» y «cancelada»; «En curso» y «Concluida» se calculan
+         * al mostrar la reserva (DC.8).
+         */
+        const val ESTADO_CANCELADA = "cancelada"
     }
 }
