@@ -292,6 +292,16 @@
     <string name="msg_lugar_recien_ocupado">Ese lugar se acaba de ocupar. Elige otro.</string>
     <string name="msg_error_reservas">No se pudieron cargar tus reservas</string>
     <string name="estado_activa">Activa</string>
+    <!-- Estados calculados al mostrar la reserva (Lote C.10, DC.8) -->
+    <string name="estado_en_curso">En curso</string>
+    <string name="estado_concluida">Concluida</string>
+    <string name="estado_cancelada">Cancelada</string>
+    <!-- Cancelar una reserva (Lote C.10) -->
+    <string name="dlg_cancelar_reserva_titulo">¿Cancelar esta reserva?</string>
+    <string name="dlg_cancelar_reserva_mensaje">Se liberará el cajón %1$s del %2$s a las %3$s.</string>
+    <string name="msg_reserva_cancelada">Reserva cancelada. El cajón %1$s quedó libre.</string>
+    <string name="msg_error_cancelar">No se pudo cancelar la reserva. Intenta de nuevo.</string>
+    <string name="msg_no_se_puede_cancelar">Sólo se pueden cancelar las reservas activas</string>
     <string name="formato_reserva_cajon">Cajón %1$s · Nivel %2$d</string>
 
     <!-- Cajones en Firestore (Lote C.7) -->

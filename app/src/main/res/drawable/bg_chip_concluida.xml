@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fondo redondeado del estado «Concluida» en la tarjeta de la reserva (Lote C.10) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/text_muted" />
+    <corners android:radius="@dimen/radio_tarjeta" />
+</shape>

@@ -1,6 +1,7 @@
 package com.escom.milugar.data
 
 import com.escom.milugar.model.Aviso
+import com.escom.milugar.model.Reserva
 import com.google.firebase.firestore.FirebaseFirestore
 
 /**
@@ -20,6 +21,25 @@ object AvisoRepository {
         db.collection(COLECCION_AVISOS).add(aviso)
             .addOnSuccessListener { alTerminar(true) }
             .addOnFailureListener { alTerminar(false) }
+    }
+
+    /**
+     * Lotes C.9 y C.10 · Deja en el historial que una reserva se confirmó o se canceló. Si no se
+     * guarda, la reserva ya cambió, así que no se avisa ni se reintenta.
+     *
+     * @param tipo [Aviso.TIPO_RESERVA_CONFIRMADA] o [Aviso.TIPO_RESERVA_CANCELADA]
+     */
+    fun registrarDeReserva(reserva: Reserva, tipo: String) {
+        val aviso = Aviso(
+            uid = reserva.uid,
+            tipo = tipo,
+            folio = reserva.folio,
+            cajon = reserva.cajon,
+            fecha = reserva.fecha,
+            horaInicio = reserva.horaInicio,
+            creado = System.currentTimeMillis()
+        )
+        registrar(aviso) { }
     }
 
     /**

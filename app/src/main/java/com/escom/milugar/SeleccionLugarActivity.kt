@@ -34,7 +34,8 @@ import java.util.Calendar
  * - Fase 4: menú de opciones (4.1), lista con RecyclerView en fragments (4.3), SearchView (4.4),
  *   pestañas con ViewPager2 (4.5) y Spinner de vehículo (4.6).
  * - Lotes C: cajones de Firestore (C.7), disponibilidad según la fecha y el horario (C.8) y
- *   apartado sin traslapes con una transacción (C.9).
+ *   apartado sin traslapes con una transacción (C.9). La cancelación (C.10) vive en
+ *   MisReservasFragment.
  */
 class SeleccionLugarActivity : AppCompatActivity() {
 
@@ -269,8 +270,9 @@ class SeleccionLugarActivity : AppCompatActivity() {
     /**
      * Lote C.7 · Vuelve a leer de Firestore los cajones de las pestañas de nivel que ya existen.
      * Lote C.8: también sus ocupaciones, con la fecha y el horario elegidos en ese momento.
+     * Lote C.10: la llama MisReservasFragment al cancelar, porque el cajón vuelve a quedar libre.
      */
-    private fun recargarCajones() {
+    fun recargarCajones() {
         for (fragment in supportFragmentManager.fragments) {
             if (fragment is NivelFragment) fragment.cargarCajones()
         }
@@ -381,7 +383,7 @@ class SeleccionLugarActivity : AppCompatActivity() {
             // D5.7: la respuesta llega aquí, después; la app no se cierra si falla
             when (resultado) {
                 ReservaRepository.Resultado.GUARDADA -> {
-                    registrarAviso(reserva)
+                    AvisoRepository.registrarDeReserva(reserva, Aviso.TIPO_RESERVA_CONFIRMADA)
                     Notificaciones.notificarReserva(this, reserva.cajon, reserva.horaInicio, reserva.folio, intent)
                     reservaEnviada = true
                     startActivity(intent)
@@ -396,23 +398,6 @@ class SeleccionLugarActivity : AppCompatActivity() {
                 }
             }
         }
-    }
-
-    /**
-     * Lote C.9 · Deja la reserva en el historial de avisos (pantalla del Lote C.11). Si no se
-     * guarda, la reserva ya quedó hecha, así que no se avisa ni se reintenta.
-     */
-    private fun registrarAviso(reserva: Reserva) {
-        val aviso = Aviso(
-            uid = reserva.uid,
-            tipo = Aviso.TIPO_RESERVA_CONFIRMADA,
-            folio = reserva.folio,
-            cajon = reserva.cajon,
-            fecha = reserva.fecha,
-            horaInicio = reserva.horaInicio,
-            creado = System.currentTimeMillis()
-        )
-        AvisoRepository.registrar(aviso) { }
     }
 
     private fun crearIntentConfirmacion(cajon: Cajon): Intent {

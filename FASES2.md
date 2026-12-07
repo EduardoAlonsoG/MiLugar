@@ -80,7 +80,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | Bloque | Lotes | Estado |
 |---|---|---|
 | 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
-| 3 · Cajones y reservas reales | C.7 a C.10 | C.7 a C.9 hechos; C.10 pendiente |
+| 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
 | 2 · Vehículos | C.4 a C.6 | Pendiente |
 | 1 · Perfil | C.2, C.3 | Pendiente |
 | 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
@@ -119,6 +119,15 @@ C.6 se apoya en el flujo de apartar ya corregido.
   de `db` (quita el aviso StaticFieldLeak). Desde aquí ya se puede verificar el C.8 sin crear
   documentos a mano. **Limitación:** el folio sigue siendo aleatorio (1 a 9999 por año); si choca
   con el de otra cuenta, las reglas rechazan la escritura y sale «No se pudo guardar la reserva».
+- **7 dic 2026 · C.10:** escrito. `Reserva.estadoAl()` calcula Activa, En curso o Concluida con la
+  hora del teléfono (DC.8); Cancelada sale del documento. Chips desde recursos: Activa
+  `bg_chip_libre`, En curso `bg_chip_en_curso` (`seleccionado`, nuevo), Concluida
+  `bg_chip_concluida` (`text_muted`, nuevo) y Cancelada `bg_chip_ocupado`. Tocar una reserva Activa
+  abre «¿Cancelar esta reserva?» (`D2.7`); al aceptar, `ReservaRepository.cancelar()` cambia el
+  estado y quita su bloque en una transacción, se registra el aviso `reserva_cancelada`
+  (`AvisoRepository.registrarDeReserva()`, que ahora usa también el C.9) y se recalculan las
+  pestañas de nivel. Deudas #4 y #5 de `FASES.md` resueltas. **Ojo:** las reservas guardadas antes
+  del C.9 no tienen bloque en `ocupaciones`; se cancelan igual, sólo no hay bloque que quitar.
 
 ---
 

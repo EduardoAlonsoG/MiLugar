@@ -1702,10 +1702,10 @@ Pendientes que **no** quedan resueltos al terminar la Fase 5. Anotados para que 
    `sendPasswordResetEmail()`, que son unas pocas líneas, pero no se vio en clase.
 3. ~~**Los cajones siguen siendo datos generados.**~~ Resuelta en el Lote C.7 de `FASES2.md`: la
    aplicación lee la colección `cajones` de Firestore y `CajonesDemo` se borró.
-4. **No hay validación de traslapes.** Dos alumnos pueden apartar el mismo cajón en el mismo
-   horario, porque nada lo revisa antes de escribir.
-5. **El estado de la reserva no cambia solo.** Una reserva queda «activa» para siempre; nada la
-   marca como concluida cuando pasa su horario.
+4. ~~**No hay validación de traslapes.**~~ Resuelta en el Lote C.9 de `FASES2.md`: se aparta con
+   una transacción que revisa la ocupación del cajón antes de escribir.
+5. ~~**El estado de la reserva no cambia solo.**~~ Resuelta en el Lote C.10 de `FASES2.md`: Activa,
+   En curso y Concluida se calculan al mostrarla, y una reserva activa se puede cancelar.
 6. **El icono de la aplicación sigue siendo el predeterminado** de Android Studio en todas las
    densidades, incluido el adaptativo. Hay que generarlo con Image Asset Studio, que es un paso
    manual.

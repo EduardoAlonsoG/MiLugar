@@ -14,6 +14,7 @@ object ReservaRepository {
 
     private const val COLECCION_RESERVAS = "reservas"
     private const val CAMPO_UID = "uid"
+    private const val CAMPO_ESTADO = "estado"
 
     // Getter y no una instancia guardada: así no queda un Context en un campo estático (lint)
     private val db: FirebaseFirestore get() = FirebaseFirestore.getInstance()
@@ -69,6 +70,40 @@ object ReservaRepository {
                 alTerminar(if (guardada) Resultado.GUARDADA else Resultado.OCUPADO)
             }
             .addOnFailureListener { alTerminar(Resultado.ERROR) }
+    }
+
+    /**
+     * Lote C.10 · Cancela una reserva activa. En una transacción, para que no quede a medias:
+     *
+     * 1. Lee la reserva y la ocupación de su cajón y día (todas las lecturas van primero).
+     * 2. Si la reserva ya no está activa, termina sin escribir nada.
+     * 3. Cambia el estado a cancelada y quita su bloque (por el folio), así el cajón vuelve a
+     *    quedar libre en ese horario.
+     *
+     * @param alTerminar true si quedó cancelada
+     */
+    fun cancelar(reserva: Reserva, alTerminar: (Boolean) -> Unit) {
+        val refReserva = db.collection(COLECCION_RESERVAS).document(reserva.folio)
+        val refOcupacion = db.collection(OcupacionRepository.COLECCION_OCUPACIONES)
+            .document(OcupacionRepository.idDe(reserva.cajon, reserva.fecha))
+
+        db.runTransaction { transaccion ->
+            val guardada = transaccion.get(refReserva).toObject(Reserva::class.java)
+            val ocupacion = transaccion.get(refOcupacion).toObject(Ocupacion::class.java)
+
+            if (guardada == null || guardada.estado != Reserva.ESTADO_ACTIVA) {
+                false
+            } else {
+                transaccion.update(refReserva, CAMPO_ESTADO, Reserva.ESTADO_CANCELADA)
+                if (ocupacion != null) {
+                    ocupacion.bloques = ocupacion.bloques.filter { it.folio != reserva.folio }
+                    transaccion.set(refOcupacion, ocupacion)
+                }
+                true
+            }
+        }
+            .addOnSuccessListener { cancelada -> alTerminar(cancelada) }
+            .addOnFailureListener { alTerminar(false) }
     }
 
     /**

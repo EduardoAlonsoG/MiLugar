@@ -5,13 +5,17 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.escom.milugar.R
+import com.escom.milugar.SeleccionLugarActivity
 import com.escom.milugar.data.AuthRepository
+import com.escom.milugar.data.AvisoRepository
 import com.escom.milugar.data.ReservaAdapter
 import com.escom.milugar.data.ReservaRepository
 import com.escom.milugar.databinding.FragmentMisReservasBinding
+import com.escom.milugar.model.Aviso
 import com.escom.milugar.model.Reserva
 import com.escom.milugar.util.mensajeDeError
 import com.google.android.material.snackbar.Snackbar
@@ -21,6 +25,9 @@ import com.google.android.material.snackbar.Snackbar
  *
  * Lote 5.5: muestra el ProgressBar de la Fase 3 mientras llega la respuesta de Firestore, llena el
  * RecyclerView de la Fase 4 y oculta el progreso en los dos caminos, el de éxito y el de error.
+ *
+ * Lote C.10: cada tarjeta muestra su estado calculado (DC.8), y tocar una reserva Activa permite
+ * cancelarla.
  */
 class MisReservasFragment : Fragment() {
 
@@ -41,7 +48,7 @@ class MisReservasFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        adaptador = ReservaAdapter(reservas)
+        adaptador = ReservaAdapter(reservas) { reserva -> preguntarCancelacion(reserva) }
         binding.rvReservas.layoutManager = LinearLayoutManager(requireContext())
         binding.rvReservas.adapter = adaptador
     }
@@ -85,6 +92,46 @@ class MisReservasFragment : Fragment() {
                 ).show()
             }
         )
+    }
+
+    // ---------------------------------------------------------------- Lote C.10 · Cancelar
+
+    /** Sólo una reserva Activa se puede cancelar; las En curso, Concluidas y Canceladas no. */
+    private fun preguntarCancelacion(reserva: Reserva) {
+        if (reserva.estadoAl(System.currentTimeMillis()) != Reserva.ESTADO_ACTIVA) {
+            Snackbar.make(binding.root, R.string.msg_no_se_puede_cancelar, Snackbar.LENGTH_SHORT).show()
+            return
+        }
+
+        // D2.7: AlertDialog de AppCompat, con un botón positivo y uno negativo
+        AlertDialog.Builder(requireContext())
+            .setTitle(R.string.dlg_cancelar_reserva_titulo)
+            .setMessage(
+                getString(R.string.dlg_cancelar_reserva_mensaje, reserva.cajon, reserva.fecha, reserva.horaInicio)
+            )
+            .setPositiveButton(R.string.accion_si) { _, _ -> cancelar(reserva) }
+            .setNegativeButton(R.string.accion_no, null) // null: sólo cierra el diálogo
+            .show()
+    }
+
+    private fun cancelar(reserva: Reserva) {
+        binding.pbCargando.visibility = View.VISIBLE
+        // D5.7: la respuesta llega después
+        ReservaRepository.cancelar(reserva) { cancelada ->
+            if (_binding == null) return@cancelar
+            binding.pbCargando.visibility = View.GONE
+            if (!cancelada) {
+                Snackbar.make(binding.root, R.string.msg_error_cancelar, Snackbar.LENGTH_LONG).show()
+                return@cancelar
+            }
+            AvisoRepository.registrarDeReserva(reserva, Aviso.TIPO_RESERVA_CANCELADA)
+            Snackbar.make(
+                binding.root, getString(R.string.msg_reserva_cancelada, reserva.cajon), Snackbar.LENGTH_LONG
+            ).show()
+            cargarReservas()
+            // El cajón vuelve a quedar libre en ese horario: se recalculan las pestañas de nivel
+            (activity as? SeleccionLugarActivity)?.recargarCajones()
+        }
     }
 
     override fun onDestroyView() {
