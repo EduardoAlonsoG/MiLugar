@@ -81,7 +81,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 |---|---|---|
 | 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
 | 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
-| 2 · Vehículos | C.4 a C.6 | C.4 y C.5 escritos; C.6 pendiente |
+| 2 · Vehículos | C.4 a C.6 | Escrito; falta probarlo en el teléfono |
 | 1 · Perfil | C.2, C.3 | Pendiente |
 | 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
 | 5 · Cierre | C.15, C.16 | Pendiente |
@@ -146,6 +146,11 @@ C.6 se apoya en el flujo de apartar ya corregido.
   desmarcan. Sale `VehiculoRepository.existe()`: la placa se revisa contra la lista, que también se
   necesita para el principal. **Pendiente para el C.16:** «Registrar placa» de Mis vehículos quedó
   redundante con «Usar cámara».
+- **7 dic 2026 · C.6:** escrito. El `Spinner` de la selección se llena en `onResume()` con las
+  placas de la cuenta, la principal primero, y conserva la que ya estaba elegida. Sin vehículos, en
+  su lugar sale «Todavía no registras ningún vehículo» con el botón «Agregar vehículo», y «Apartar»
+  pide registrar uno. La confirmación recibe la placa elegida, ya sin el respaldo `valor_placa`.
+  Sale el `string-array` `vehiculos_demo`.
 
 ---
 

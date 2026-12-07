@@ -252,13 +252,9 @@
     <string name="tab_mis_reservas">Mis reservas</string>
     <string name="msg_sin_reservas">Todavía no tienes reservas</string>
 
-    <!-- Spinner de vehículo (Lote 4.6). Datos estáticos hasta la Fase 5; el primero es el principal -->
+    <!-- Spinner de vehículo (Lote 4.6). Desde el Lote C.6, las placas de la cuenta -->
     <string name="etiqueta_vehiculo">Vehículo</string>
-    <string-array name="vehiculos_demo">
-        <item>@string/valor_placa</item>
-        <item>XYZ-987</item>
-        <item>MLG-2026</item>
-    </string-array>
+    <string name="msg_registra_vehiculo">Registra un vehículo para poder apartar un lugar</string>
 
     <!-- Navigation Drawer (Lote 4.7): lo anuncian los lectores de pantalla al abrir y cerrar -->
     <string name="drawer_abrir">Abrir el menú de secciones</string>

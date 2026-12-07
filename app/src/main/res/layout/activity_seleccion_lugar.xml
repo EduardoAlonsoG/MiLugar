@@ -107,6 +107,34 @@
 
             </LinearLayout>
 
+            <!-- Lote C.6: en lugar del Spinner cuando la cuenta no tiene vehículos -->
+            <LinearLayout
+                android:id="@+id/llSinVehiculos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvSinVehiculos"
+                    style="@style/MiLugar.Subtitulo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/msg_sin_vehiculos" />
+
+                <Button
+                    android:id="@+id/btnAgregarVehiculo"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/agregar_vehiculo"
+                    android:textAllCaps="false"
+                    android:textColor="@color/blue_action" />
+
+            </LinearLayout>
+
             <!-- Lote 3.3: ida y vuelta a FechaHoraActivity -->
             <Button
                 android:id="@+id/btnElegirFechaHora"

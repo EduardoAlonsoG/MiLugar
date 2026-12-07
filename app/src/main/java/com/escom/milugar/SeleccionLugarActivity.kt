@@ -14,6 +14,7 @@ import com.escom.milugar.data.AuthRepository
 import com.escom.milugar.data.AvisoRepository
 import com.escom.milugar.data.NivelPagerAdapter
 import com.escom.milugar.data.ReservaRepository
+import com.escom.milugar.data.VehiculoRepository
 import com.escom.milugar.databinding.ActivitySeleccionLugarBinding
 import com.escom.milugar.model.Aviso
 import com.escom.milugar.model.Cajon
@@ -22,6 +23,7 @@ import com.escom.milugar.model.Reserva
 import com.escom.milugar.ui.NivelFragment
 import com.escom.milugar.util.Extras
 import com.escom.milugar.util.Notificaciones
+import com.escom.milugar.util.mensajeDeError
 import com.google.android.material.snackbar.Snackbar
 import com.google.android.material.tabs.TabLayoutMediator
 import java.util.Calendar
@@ -34,7 +36,7 @@ import java.util.Calendar
  * - Fase 4: menú de opciones (4.1), lista con RecyclerView en fragments (4.3), SearchView (4.4),
  *   pestañas con ViewPager2 (4.5) y Spinner de vehículo (4.6).
  * - Lotes C: cajones de Firestore (C.7), disponibilidad según la fecha y el horario (C.8) y
- *   apartado sin traslapes con una transacción (C.9). La cancelación (C.10) vive en
+ *   apartado sin traslapes con una transacción (C.9). El Spinner usa los vehículos de la cuenta (C.6). La cancelación (C.10) vive en
  *   MisReservasFragment.
  */
 class SeleccionLugarActivity : AppCompatActivity() {
@@ -103,14 +105,9 @@ class SeleccionLugarActivity : AppCompatActivity() {
     // ---------------------------------------------------------------- Lote 4.6 · Spinner
 
     private fun configurarVehiculos() {
-        val vehiculos = resources.getStringArray(R.array.vehiculos_demo)
-        val adaptador = ArrayAdapter(this, android.R.layout.simple_spinner_item, vehiculos)
-        adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        binding.spVehiculo.adapter = adaptador
-
         binding.spVehiculo.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            // D4.8: se dispara solo al crear la pantalla con la posición 0, así que el primer
-            // vehículo queda elegido aunque el usuario no toque el Spinner
+            // D4.8: se dispara solo al poner el adaptador, con la posición elegida, así que el
+            // vehículo principal queda elegido aunque el usuario no toque el Spinner
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 vehiculoElegido = parent?.getItemAtPosition(position).toString()
             }
@@ -119,6 +116,54 @@ class SeleccionLugarActivity : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {
             }
         }
+
+        // Lote C.6: sin vehículos se ofrece registrar uno; al volver, onResume() recarga el Spinner
+        binding.btnAgregarVehiculo.setOnClickListener {
+            startActivity(Intent(this, AgregarVehiculoActivity::class.java))
+        }
+    }
+
+    /**
+     * Lote C.6 · Llena el Spinner con las placas de la cuenta (Realtime Database, DC.5), la
+     * principal primero porque así las ordena VehiculoRepository. Se llama en onResume(), así que
+     * también recoge el vehículo recién agregado. Conserva el vehículo que ya estaba elegido.
+     */
+    private fun cargarVehiculos() {
+        val uid = AuthRepository.uidActual() ?: return
+
+        VehiculoRepository.listar(
+            uid,
+            alRecibir = { lista ->
+                val placas = lista.map { it.placa }
+                if (placas.isEmpty()) {
+                    // Sin vehículos no se puede apartar: apartarLugar() revisa vehiculoElegido
+                    vehiculoElegido = null
+                    binding.llVehiculo.visibility = View.GONE
+                    binding.llSinVehiculos.visibility = View.VISIBLE
+                    return@listar
+                }
+                binding.llSinVehiculos.visibility = View.GONE
+                binding.llVehiculo.visibility = View.VISIBLE
+
+                val anterior = placas.indexOf(vehiculoElegido)
+                val adaptador = ArrayAdapter(this, android.R.layout.simple_spinner_item, placas)
+                adaptador.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+                binding.spVehiculo.adapter = adaptador
+                binding.spVehiculo.setSelection(if (anterior >= 0) anterior else 0, false)
+                // Se fija aquí también: el listener sólo avisa si la posición cambió
+                vehiculoElegido = placas[binding.spVehiculo.selectedItemPosition]
+            },
+            alFallar = { error ->
+                Snackbar.make(
+                    binding.root, mensajeDeError(error, R.string.msg_error_vehiculos), Snackbar.LENGTH_LONG
+                ).show()
+            }
+        )
+    }
+
+    override fun onResume() {
+        super.onResume()
+        cargarVehiculos()
     }
 
     // ---------------------------------------------------------------- Lote 4.3 · Cajón elegido
@@ -299,6 +344,12 @@ class SeleccionLugarActivity : AppCompatActivity() {
             return
         }
 
+        // Lote C.6: la reserva siempre referencia un vehículo de la cuenta
+        if (vehiculoElegido == null) {
+            Snackbar.make(binding.root, R.string.msg_registra_vehiculo, Snackbar.LENGTH_LONG).show()
+            return
+        }
+
         // D2.7: AlertDialog de AppCompat, para que respete Theme.MiLugar.
         // Un solo botón de cada tipo: positivo, negativo y neutral.
         AlertDialog.Builder(this)
@@ -407,8 +458,8 @@ class SeleccionLugarActivity : AppCompatActivity() {
         // Lote 4.3: nivel y zona llegan con el modelo Cajon
         intent.putExtra(Extras.NIVEL, cajon.nivel)
         intent.putExtra(Extras.ZONA, cajon.zona)
-        // Lote 4.6: la placa del vehículo elegido en el Spinner, ya no siempre la principal
-        intent.putExtra(Extras.PLACA, vehiculoElegido ?: getString(R.string.valor_placa))
+        // Lote 4.6: la placa del vehículo elegido en el Spinner. Lote C.6: ya es uno de la cuenta
+        intent.putExtra(Extras.PLACA, vehiculoElegido.orEmpty())
         // Lote 3.3: elegidas en FechaHoraActivity
         intent.putExtra(Extras.FECHA, fecha)
         intent.putExtra(Extras.HORA, hora)
