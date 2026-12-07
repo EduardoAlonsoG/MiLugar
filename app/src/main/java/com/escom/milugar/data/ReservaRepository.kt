@@ -1,5 +1,7 @@
 package com.escom.milugar.data
 
+import com.escom.milugar.model.Bloque
+import com.escom.milugar.model.Ocupacion
 import com.escom.milugar.model.Reserva
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -13,16 +15,60 @@ object ReservaRepository {
     private const val COLECCION_RESERVAS = "reservas"
     private const val CAMPO_UID = "uid"
 
-    private val db = FirebaseFirestore.getInstance()
+    // Getter y no una instancia guardada: así no queda un Context en un campo estático (lint)
+    private val db: FirebaseFirestore get() = FirebaseFirestore.getInstance()
+
+    /** Lote C.9 · Cómo terminó un intento de apartar. */
+    enum class Resultado {
+        /** La reserva y su bloque quedaron guardados. */
+        GUARDADA,
+
+        /** Otra reserva ya tiene un horario que se cruza con éste; no se escribió nada. */
+        OCUPADO,
+
+        /** Sin red, permiso denegado u otro problema; no se escribió nada. */
+        ERROR
+    }
 
     /**
-     * Lote 5.4 · D5.9: el documento se llama igual que el folio, que ya aparece en la confirmación
-     * y en la notificación. Con add() el identificador lo inventaría Firestore.
+     * Lote C.9 · Aparta un cajón sin traslapes (DC.1). En una transacción de Firestore:
+     *
+     * 1. Lee la ocupación del cajón en ese día (DC.6); si no existe, el cajón no tiene bloques.
+     * 2. Si algún bloque se cruza con [inicio, fin), termina sin escribir nada.
+     * 3. Si está libre, escribe en un solo paso el bloque nuevo y el documento de la reserva.
+     *
+     * Si otra persona escribe la misma ocupación mientras tanto, Firestore repite la transacción
+     * con el dato nuevo, así que de dos apartados al mismo tiempo sólo uno queda guardado.
+     *
+     * D5.9: el documento de la reserva se llama igual que el folio. D5.7: el resultado llega
+     * después, a [alTerminar].
+     *
+     * @param inicio minuto de entrada desde la medianoche
+     * @param fin minuto de salida; puede pasar de 1440 (DC.7)
      */
-    fun guardar(reserva: Reserva, alTerminar: (Boolean) -> Unit) {
-        db.collection(COLECCION_RESERVAS).document(reserva.folio).set(reserva)
-            .addOnSuccessListener { alTerminar(true) }
-            .addOnFailureListener { alTerminar(false) }
+    fun apartar(reserva: Reserva, inicio: Int, fin: Int, alTerminar: (Resultado) -> Unit) {
+        val refOcupacion = db.collection(OcupacionRepository.COLECCION_OCUPACIONES)
+            .document(OcupacionRepository.idDe(reserva.cajon, reserva.fecha))
+        val refReserva = db.collection(COLECCION_RESERVAS).document(reserva.folio)
+
+        db.runTransaction { transaccion ->
+            // En una transacción, todas las lecturas van antes que las escrituras
+            val ocupacion = transaccion.get(refOcupacion).toObject(Ocupacion::class.java)
+                ?: Ocupacion(cajon = reserva.cajon, fecha = reserva.fecha)
+
+            if (!ocupacion.estaLibre(inicio, fin)) {
+                false // Alguien ganó el cajón: no se escribe nada
+            } else {
+                ocupacion.bloques = ocupacion.bloques + Bloque(reserva.folio, inicio, fin)
+                transaccion.set(refOcupacion, ocupacion)
+                transaccion.set(refReserva, reserva)
+                true
+            }
+        }
+            .addOnSuccessListener { guardada ->
+                alTerminar(if (guardada) Resultado.GUARDADA else Resultado.OCUPADO)
+            }
+            .addOnFailureListener { alTerminar(Resultado.ERROR) }
     }
 
     /**

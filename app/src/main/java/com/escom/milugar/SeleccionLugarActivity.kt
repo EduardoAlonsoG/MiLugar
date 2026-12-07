@@ -11,10 +11,13 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import com.escom.milugar.data.AuthRepository
+import com.escom.milugar.data.AvisoRepository
 import com.escom.milugar.data.NivelPagerAdapter
 import com.escom.milugar.data.ReservaRepository
 import com.escom.milugar.databinding.ActivitySeleccionLugarBinding
+import com.escom.milugar.model.Aviso
 import com.escom.milugar.model.Cajon
+import com.escom.milugar.model.Ocupacion
 import com.escom.milugar.model.Reserva
 import com.escom.milugar.ui.NivelFragment
 import com.escom.milugar.util.Extras
@@ -30,7 +33,8 @@ import java.util.Calendar
  * - Fase 3: ProgressBar de búsqueda y sincronización, e ida y vuelta a FechaHoraActivity.
  * - Fase 4: menú de opciones (4.1), lista con RecyclerView en fragments (4.3), SearchView (4.4),
  *   pestañas con ViewPager2 (4.5) y Spinner de vehículo (4.6).
- * - Lotes C: cajones de Firestore (C.7) y disponibilidad según la fecha y el horario (C.8).
+ * - Lotes C: cajones de Firestore (C.7), disponibilidad según la fecha y el horario (C.8) y
+ *   apartado sin traslapes con una transacción (C.9).
  */
 class SeleccionLugarActivity : AppCompatActivity() {
 
@@ -336,6 +340,9 @@ class SeleccionLugarActivity : AppCompatActivity() {
     /**
      * Lote 5.4 · Guarda la reserva en Firestore y, sólo si se guardó, lanza la notificación (si
      * hay permiso) y abre la confirmación con los mismos datos.
+     *
+     * Lote C.9: se guarda con una transacción que revisa antes que nadie más tenga ese cajón en un
+     * horario que se cruce (DC.1). Si alguien lo ganó, no se guarda nada y la lista se recalcula.
      */
     private fun terminarApartado() {
         val intent = reservaPendiente ?: return
@@ -360,18 +367,52 @@ class SeleccionLugarActivity : AppCompatActivity() {
             estado = Reserva.ESTADO_ACTIVA
         )
 
-        binding.btnApartarLugar.isEnabled = false // Evita guardar dos veces mientras responde
-        ReservaRepository.guardar(reserva) { guardada ->
-            binding.btnApartarLugar.isEnabled = true
-            if (!guardada) {
-                // D5.7: la respuesta llega aquí, después; la app no se cierra si falla
-                Snackbar.make(binding.root, R.string.msg_reserva_error, Snackbar.LENGTH_LONG).show()
-                return@guardar
-            }
-            Notificaciones.notificarReserva(this, reserva.cajon, reserva.horaInicio, reserva.folio, intent)
-            reservaEnviada = true
-            startActivity(intent)
+        // Lote C.9: el horario en minutos, igual que los bloques de la ocupación (DC.6)
+        val inicio = Ocupacion.minutosDe(reserva.horaInicio)
+        if (inicio < 0) {
+            Snackbar.make(binding.root, R.string.msg_reserva_error, Snackbar.LENGTH_LONG).show()
+            return
         }
+        val fin = Ocupacion.finDe(inicio, reserva.horas)
+
+        binding.btnApartarLugar.isEnabled = false // Evita guardar dos veces mientras responde
+        ReservaRepository.apartar(reserva, inicio, fin) { resultado ->
+            binding.btnApartarLugar.isEnabled = true
+            // D5.7: la respuesta llega aquí, después; la app no se cierra si falla
+            when (resultado) {
+                ReservaRepository.Resultado.GUARDADA -> {
+                    registrarAviso(reserva)
+                    Notificaciones.notificarReserva(this, reserva.cajon, reserva.horaInicio, reserva.folio, intent)
+                    reservaEnviada = true
+                    startActivity(intent)
+                }
+                ReservaRepository.Resultado.OCUPADO -> {
+                    Snackbar.make(binding.root, R.string.msg_lugar_recien_ocupado, Snackbar.LENGTH_LONG).show()
+                    limpiarSeleccion()
+                    recargarCajones()
+                }
+                ReservaRepository.Resultado.ERROR -> {
+                    Snackbar.make(binding.root, R.string.msg_reserva_error, Snackbar.LENGTH_LONG).show()
+                }
+            }
+        }
+    }
+
+    /**
+     * Lote C.9 · Deja la reserva en el historial de avisos (pantalla del Lote C.11). Si no se
+     * guarda, la reserva ya quedó hecha, así que no se avisa ni se reintenta.
+     */
+    private fun registrarAviso(reserva: Reserva) {
+        val aviso = Aviso(
+            uid = reserva.uid,
+            tipo = Aviso.TIPO_RESERVA_CONFIRMADA,
+            folio = reserva.folio,
+            cajon = reserva.cajon,
+            fecha = reserva.fecha,
+            horaInicio = reserva.horaInicio,
+            creado = System.currentTimeMillis()
+        )
+        AvisoRepository.registrar(aviso) { }
     }
 
     private fun crearIntentConfirmacion(cajon: Cajon): Intent {

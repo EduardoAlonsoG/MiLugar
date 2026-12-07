@@ -80,7 +80,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | Bloque | Lotes | Estado |
 |---|---|---|
 | 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
-| 3 · Cajones y reservas reales | C.7 a C.10 | C.7 y C.8 hechos; C.9 y C.10 pendientes |
+| 3 · Cajones y reservas reales | C.7 a C.10 | C.7 a C.9 hechos; C.10 pendiente |
 | 2 · Vehículos | C.4 a C.6 | Pendiente |
 | 1 · Perfil | C.2, C.3 | Pendiente |
 | 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
@@ -111,6 +111,14 @@ C.6 se apoya en el flujo de apartar ya corregido.
   hasta el C.9, así que todo sale «Libre». Para probarlo antes, creen a mano en la consola un
   documento `ocupaciones/A-02_20261208` con `cajon` «A-02», `fecha` «08/12/2026» y `bloques`, un
   arreglo con un mapa `{folio, inicio: 600, fin: 720}` (de 10:00 a 12:00).
+- **7 dic 2026 · C.9:** escrito. `ReservaRepository.apartar()` usa `runTransaction` (DC.1): lee la
+  ocupación del cajón y el día, y sólo si ningún bloque se cruza escribe el bloque y la reserva en un
+  paso. Si alguien ganó el cajón: «Ese lugar se acaba de ocupar. Elige otro.», se limpia la
+  selección y se recalcula la lista. Con la reserva guardada se registra un aviso
+  `reserva_confirmada`. Sale `guardar()`, que ya nadie usaba, y `ReservaRepository` toma el getter
+  de `db` (quita el aviso StaticFieldLeak). Desde aquí ya se puede verificar el C.8 sin crear
+  documentos a mano. **Limitación:** el folio sigue siendo aleatorio (1 a 9999 por año); si choca
+  con el de otra cuenta, las reglas rechazan la escritura y sale «No se pudo guardar la reserva».
 
 ---
 
