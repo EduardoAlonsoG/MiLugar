@@ -80,7 +80,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | Bloque | Lotes | Estado |
 |---|---|---|
 | 0 · Estabilizar | C.0, C.1 | C.0 espera la lista de errores; C.1 escrito (ver 2.1) |
-| 3 · Cajones y reservas reales | C.7 a C.10 | C.7 hecho; C.8 a C.10 pendientes |
+| 3 · Cajones y reservas reales | C.7 a C.10 | C.7 y C.8 hechos; C.9 y C.10 pendientes |
 | 2 · Vehículos | C.4 a C.6 | Pendiente |
 | 1 · Perfil | C.2, C.3 | Pendiente |
 | 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
@@ -103,6 +103,14 @@ C.6 se apoya en el flujo de apartar ya corregido.
   `zonas_demo`, `serie_nivel_1`, `serie_nivel_2` y `formato_clave_cajon`). La regla de escritura de
   `cajones` vuelve a `if false`. Mientras no llegue el C.8, todos los cajones salen «Libre»: la
   ocupación ya no viene de `CajonesDemo` (A-03 deja de salir ocupado).
+- **7 dic 2026 · C.8:** escrito. Sin fecha ni hora, las pestañas de nivel piden elegirlas. Con
+  ellas, `NivelFragment` lee los cajones y luego las ocupaciones del día (`OcupacionRepository`), y
+  marca «Ocupado» cada cajón con un bloque que se cruza con el horario. Al volver de
+  `FechaHoraActivity` se limpia el cajón elegido y se recalcula; un número de consulta descarta
+  respuestas viejas. **Todavía no se puede verificar desde la app:** nadie escribe en `ocupaciones`
+  hasta el C.9, así que todo sale «Libre». Para probarlo antes, creen a mano en la consola un
+  documento `ocupaciones/A-02_20261208` con `cajon` «A-02», `fecha` «08/12/2026» y `bloques`, un
+  arreglo con un mapa `{folio, inicio: 600, fin: 720}` (de 10:00 a 12:00).
 
 ---
 

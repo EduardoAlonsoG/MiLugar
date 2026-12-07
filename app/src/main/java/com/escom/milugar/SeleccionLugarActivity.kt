@@ -30,6 +30,7 @@ import java.util.Calendar
  * - Fase 3: ProgressBar de búsqueda y sincronización, e ida y vuelta a FechaHoraActivity.
  * - Fase 4: menú de opciones (4.1), lista con RecyclerView en fragments (4.3), SearchView (4.4),
  *   pestañas con ViewPager2 (4.5) y Spinner de vehículo (4.6).
+ * - Lotes C: cajones de Firestore (C.7) y disponibilidad según la fecha y el horario (C.8).
  */
 class SeleccionLugarActivity : AppCompatActivity() {
 
@@ -38,10 +39,14 @@ class SeleccionLugarActivity : AppCompatActivity() {
     /** Reserva aceptada en el diálogo que espera la respuesta del permiso de notificaciones. */
     private var reservaPendiente: Intent? = null
 
-    // Lote 3.3: fecha, hora de entrada y duración que regresa FechaHoraActivity
-    private var fecha: String? = null
-    private var hora: String? = null
-    private var horas = 0
+    // Lote 3.3: fecha, hora de entrada y duración que regresa FechaHoraActivity.
+    // Lote C.8: los fragments de nivel las leen para saber qué cajones están ocupados.
+    var fecha: String? = null
+        private set
+    var hora: String? = null
+        private set
+    var horas = 0
+        private set
 
     /** Lote 4.3: el cajón que se tocó en la lista de algún nivel. */
     private var cajonElegido: Cajon? = null
@@ -196,6 +201,10 @@ class SeleccionLugarActivity : AppCompatActivity() {
             hora = data.getStringExtra(Extras.HORA)
             horas = data.getIntExtra(Extras.HORAS, 0)
             mostrarFechaHora()
+            // Lote C.8: con otro horario cambia qué cajones están libres, así que el cajón
+            // elegido antes puede ya no estarlo; se elige de nuevo sobre la lista recalculada
+            limpiarSeleccion()
+            recargarCajones()
         }
     }
 
@@ -253,7 +262,10 @@ class SeleccionLugarActivity : AppCompatActivity() {
         }).start()
     }
 
-    /** Lote C.7 · Vuelve a leer de Firestore los cajones de las pestañas de nivel que ya existen. */
+    /**
+     * Lote C.7 · Vuelve a leer de Firestore los cajones de las pestañas de nivel que ya existen.
+     * Lote C.8: también sus ocupaciones, con la fecha y el horario elegidos en ese momento.
+     */
     private fun recargarCajones() {
         for (fragment in supportFragmentManager.fragments) {
             if (fragment is NivelFragment) fragment.cargarCajones()
@@ -392,7 +404,7 @@ class SeleccionLugarActivity : AppCompatActivity() {
     override fun onRestart() {
         super.onRestart()
         // Al volver con atrás desde la confirmación, no dejar elegido un cajón que ya se apartó.
-        // Al volver de FechaHoraActivity la selección se conserva.
+        // Al volver de FechaHoraActivity la limpia onActivityResult() sólo si cambió el horario.
         if (reservaEnviada) {
             reservaEnviada = false
             limpiarSeleccion()

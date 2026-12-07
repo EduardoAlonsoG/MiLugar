@@ -220,7 +220,7 @@
     <string name="formato_lugar_ubicacion">%1$s\n%2$s</string>
     <string name="sin_cajon">Toca un cajón disponible de la lista</string>
     <string name="formato_cajon_elegido">Cajón elegido: %1$s</string>
-    <string name="msg_lugar_apartado">Ese lugar ya está apartado</string>
+    <string name="msg_lugar_apartado">Ese lugar ya está apartado en el horario que elegiste</string>
 
     <!-- SearchView (Lote 4.4) -->
     <string name="menu_buscar">Buscar</string>
@@ -295,6 +295,8 @@
     <!-- Cajones en Firestore (Lote C.7) -->
     <string name="msg_sin_cajones">Todavía no hay cajones cargados</string>
     <string name="msg_error_cajones">No se pudieron cargar los cajones</string>
+    <!-- Lote C.8: la disponibilidad depende de la fecha y el horario -->
+    <string name="msg_elige_fecha_primero">Elige primero la fecha y la hora para ver qué lugares están libres</string>
 
     <!-- Reglas de seguridad (Lote 5.6) -->
     <string name="msg_permiso_denegado">No tienes permiso para ver esa información</string>
