@@ -83,7 +83,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
 | 2 · Vehículos | C.4 a C.6 | Escrito; falta probarlo en el teléfono |
 | 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
-| 4 · Pantallas que faltan | C.11 a C.14 | C.11 y C.12 escritos; C.13 y C.14 pendientes |
+| 4 · Pantallas que faltan | C.11 a C.14 | C.11 a C.13 escritos; C.14 (opcional) pendiente |
 | 5 · Cierre | C.15, C.16 | Pendiente |
 
 **Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
@@ -180,6 +180,10 @@ C.6 se apoya en el flujo de apartar ya corregido.
   (`telefono_contacto` y `uri_telefono_contacto`) es el conmutador general del IPN y el horario es
   provisional; hay que poner los reales. Lint: un `UseKtx` nuevo por `Uri.parse()`, que se deja
   igual que en `TutorialActivity` porque es lo visto en clase.
+- **7 dic 2026 · C.13:** escrito. `CalificacionActivity` gana el comentario opcional `etComentario`
+  y guarda con `CalificacionRepository` en `calificaciones/{uid}`, una por cuenta: volver a enviar
+  la reemplaza. Al entrar muestra las estrellas y el comentario anteriores; mientras llegan, el
+  botón está desactivado. El Snackbar de agradecimiento con OK del Lote 3.5 sale sólo si se guardó.
 
 ---
 

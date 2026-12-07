@@ -45,6 +45,24 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvSubtitulo" />
 
+    <!-- Lote C.13 · Comentario opcional -->
+    <EditText
+        android:id="@+id/etComentario"
+        style="@style/MiLugar.CampoTexto"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginTop="@dimen/espaciado_grande"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:autofillHints=""
+        android:gravity="top|start"
+        android:hint="@string/hint_comentario"
+        android:inputType="textMultiLine|textCapSentences"
+        android:minLines="3"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/rtbCalificacion" />
+
     <Button
         android:id="@+id/btnEnviarCalificacion"
         style="@style/MiLugar.BotonPrimario"
@@ -56,6 +74,6 @@
         android:text="@string/accion_enviar_calificacion"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/rtbCalificacion" />
+        app:layout_constraintTop_toBottomOf="@id/etComentario" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

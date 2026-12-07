@@ -237,6 +237,10 @@
     <string name="accion_enviar_calificacion">Enviar calificación</string>
     <string name="msg_falta_calificacion">Elige al menos media estrella</string>
     <string name="msg_calificacion_enviada">¡Gracias por tu calificación!</string>
+    <!-- Calificación guardada (Lote C.13) -->
+    <string name="hint_comentario">Comentario (opcional)</string>
+    <string name="msg_error_calificacion">No se pudo cargar tu calificación anterior</string>
+    <string name="msg_error_guardar_calificacion">No se pudo guardar tu calificación. Intenta de nuevo.</string>
 
     <!-- WebView (Lote 3.6). La ESCOM no publica un reglamento de estacionamiento en línea;
          se usa la normatividad interna oficial del IPN, comprobada por https el 29/11/2026 -->
