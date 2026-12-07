@@ -83,7 +83,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 3 · Cajones y reservas reales | C.7 a C.10 | Escrito; falta probarlo en el teléfono |
 | 2 · Vehículos | C.4 a C.6 | Escrito; falta probarlo en el teléfono |
 | 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
-| 4 · Pantallas que faltan | C.11 a C.14 | Pendiente |
+| 4 · Pantallas que faltan | C.11 a C.14 | C.11 escrito; C.12 a C.14 pendientes |
 | 5 · Cierre | C.15, C.16 | Pendiente |
 
 **Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
@@ -165,6 +165,13 @@ C.6 se apoya en el flujo de apartar ya corregido.
   incorrecta (llega como `FirebaseAuthInvalidCredentialsException`), contraseña débil, demasiados
   intentos y sin conexión. Al terminar, el perfil muestra «Contraseña cambiada»; la sesión sigue
   abierta.
+- **7 dic 2026 · C.11:** escrito. `NotificacionesActivity` (secundaria, con flecha de regreso)
+  muestra en un `RecyclerView` (`AvisoAdapter`, `card_aviso.xml`) los avisos de la cuenta, del más
+  reciente al más antiguo, con `ProgressBar` y mensaje si no hay ninguno. Título, detalle e icono
+  salen de recursos según el tipo: confirmada con `ic_confirmado`, cancelada con `ic_reservaciones`
+  teñido de `ocupado`. La fecha del aviso usa los formatos de `FechaHoraActivity`. Se abre desde el
+  renglón Notificaciones del menú principal y desde la campana del menú de opciones. La notificación
+  del sistema del Lote 2.5 no cambia.
 
 ---
 

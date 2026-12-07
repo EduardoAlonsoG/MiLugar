@@ -190,6 +190,7 @@ construye conforme las lecciones dan las herramientas. El estado real está en l
 | 17 | `AgregarVehiculoActivity` | `ConstraintLayout` | Formulario, CheckBox | Lote C.5 de `FASES2.md` |
 | 18 | `EditarPerfilActivity` | `ConstraintLayout` | Formulario, Spinner | Lote C.2 de `FASES2.md` |
 | 19 | `CambiarPasswordActivity` | `ConstraintLayout` | Formulario | Lote C.3 de `FASES2.md` |
+| 20 | `NotificacionesActivity` | `ConstraintLayout` | RecyclerView | Lote C.11 de `FASES2.md` |
 
 > La asignación de layouts de las nueve primeras no es arbitraria: está hecha para que **cada uno
 > de los cinco layouts de Lesson 6 aparezca al menos una vez** y quede evidenciado en el reporte.
@@ -382,7 +383,8 @@ Login  ──> MenuPrincipal        (btnIngresar)
 MenuPrincipal ──> Mapa / Vehiculos / Perfil
               ──> Reglamento / Tutorial            (desde Fase 3)
               ──> Mis reservaciones ──> SeleccionLugar en la pestaña «Mis reservas» (desde Fase 4)
-              ──> Contáctanos, Notificaciones: «Próximamente»
+              ──> Notificaciones                    (desde el Lote C.11 de FASES2.md)
+              ──> Contáctanos: «Próximamente»
               ──> drawer con todas las secciones (desde Fase 4)
 Mapa          ──> SeleccionLugar ──> Confirmacion
 SeleccionLugar ──> FechaHora  (ida y vuelta, desde Fase 3)
@@ -470,7 +472,7 @@ Los cuatro huecos del maquetado detectados en la Fase 1 ya tienen destino:
 contraseña, Mis reservaciones, Notificaciones, Contáctanos. Mis reservaciones llega como
 `MisReservasFragment` en las Fases 4 y 5, y Crear cuenta se construye en la Fase 5, sin diseño
 previo. Las demás se construyen en los lotes C de `FASES2.md`: Agregar vehículo (C.5), Editar
-perfil (C.2) y Cambiar contraseña (C.3) ya existen, y las que faltan siguen mostrando «Próximamente».
+perfil (C.2), Cambiar contraseña (C.3) y Notificaciones (C.11) ya existen, y las que faltan siguen mostrando «Próximamente».
 
 La lista completa y actualizada de deuda está en la sección 10 de `FASES.md`. No inventes en
 silencio la pieza faltante: si una tarea toca un pendiente, señálalo antes de codificar.

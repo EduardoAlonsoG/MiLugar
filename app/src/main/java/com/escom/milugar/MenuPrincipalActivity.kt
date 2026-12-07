@@ -56,8 +56,13 @@ class MenuPrincipalActivity : AppCompatActivity() {
         // Fase 4: Mis reservaciones es la pestaña «Mis reservas» de la selección de lugar
         binding.rlReservaciones.setOnClickListener { abrirMisReservas() }
         // Pantallas aún no diseñadas en Figma (sección 10)
-        binding.rlNotificaciones.setOnClickListener { mostrarProximamente() }
+        // Lote C.11
+        binding.rlNotificaciones.setOnClickListener { abrirNotificaciones() }
         binding.rlContactanos.setOnClickListener { mostrarProximamente() }
+    }
+
+    private fun abrirNotificaciones() {
+        startActivity(Intent(this, NotificacionesActivity::class.java))
     }
 
     /** Se lee en cada regreso, así el saludo cambia después de editar el perfil (Lote C.2). */
@@ -133,8 +138,7 @@ class MenuPrincipalActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_notificaciones -> {
-                // Pantalla Notificaciones aún no diseñada (sección 10)
-                mostrarProximamente()
+                abrirNotificaciones() // Lote C.11
                 true
             }
             R.id.action_cerrar_sesion -> {

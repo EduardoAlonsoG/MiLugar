@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote C.11 · Tarjeta de un aviso en NotificacionesActivity. Mismo estilo que card_reserva.xml.
+    D4.5: altura en wrap_content.
+-->
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/cardAviso"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/espaciado_chico"
+    app:cardCornerRadius="@dimen/radio_tarjeta"
+    app:cardElevation="@dimen/elevacion_tarjeta"
+    app:cardPreventCornerOverlap="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/clTarjetaAviso"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/espaciado_medio">
+
+        <!-- El icono cambia según el tipo de aviso -->
+        <ImageView
+            android:id="@+id/ivAviso"
+            android:layout_width="@dimen/tamano_icono_grande"
+            android:layout_height="@dimen/tamano_icono_grande"
+            android:background="@drawable/bg_circulo"
+            android:contentDescription="@string/desc_aviso"
+            android:padding="@dimen/espaciado_chico"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:src="@drawable/ic_confirmado" />
+
+        <TextView
+            android:id="@+id/tvTituloAviso"
+            style="@style/MiLugar.ItemLista"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/espaciado_medio"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivAviso"
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="@string/aviso_reserva_confirmada" />
+
+        <TextView
+            android:id="@+id/tvDetalleAviso"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/tvTituloAviso"
+            app:layout_constraintTop_toBottomOf="@id/tvTituloAviso"
+            tools:text="@string/valor_faltante" />
+
+        <TextView
+            android:id="@+id/tvFechaAviso"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/tvTituloAviso"
+            app:layout_constraintTop_toBottomOf="@id/tvDetalleAviso"
+            tools:text="@string/valor_faltante" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.cardview.widget.CardView>

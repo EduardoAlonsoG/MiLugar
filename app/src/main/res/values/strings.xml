@@ -148,6 +148,17 @@
     <string name="notif_reserva_titulo">Lugar apartado</string>
     <string name="notif_reserva_texto">Lugar %1$s · %2$s · Folio %3$s</string>
 
+    <!-- Historial de avisos (Lote C.11). El aviso no guarda texto: se arma aquí según el tipo -->
+    <string name="aviso_reserva_confirmada">Reserva confirmada</string>
+    <string name="aviso_reserva_cancelada">Reserva cancelada</string>
+    <!-- Cajón · fecha · hora de entrada · folio -->
+    <string name="formato_detalle_aviso">Cajón %1$s · %2$s · %3$s · Folio %4$s</string>
+    <!-- Cuándo se registró: fecha · hora -->
+    <string name="formato_fecha_aviso">%1$s · %2$s</string>
+    <string name="msg_sin_avisos">Todavía no tienes avisos</string>
+    <string name="msg_error_avisos">No se pudieron cargar tus avisos</string>
+    <string name="desc_aviso">Icono del aviso</string>
+
     <!-- ============================================================ -->
     <!-- Fase 3 · Lección 8                                           -->
     <!-- ============================================================ -->

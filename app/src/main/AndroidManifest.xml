@@ -70,6 +70,10 @@
             android:name=".CambiarPasswordActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Lote C.11 -->
+        <activity
+            android:name=".NotificacionesActivity"
+            android:exported="false" />
         <!-- Lote C.5 -->
         <activity
             android:name=".AgregarVehiculoActivity"
