@@ -90,23 +90,7 @@
         <item name="popupTheme">@style/ThemeOverlay.MaterialComponents.Light</item>
     </style>
 
-    <!-- Mapa: cada celda del TableLayout ocupa el mismo ancho -->
-    <style name="MiLugar.CeldaMapa">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">@dimen/alto_celda_mapa</item>
-        <item name="android:layout_weight">1</item>
-        <item name="android:layout_margin">@dimen/margen_celda</item>
-        <item name="android:background">@color/surface_light</item>
-        <item name="android:gravity">center</item>
-    </style>
-
-    <style name="MiLugar.CeldaMapa.Edificio">
-        <item name="android:background">@color/navy_primary</item>
-        <item name="android:textColor">@color/white</item>
-        <item name="android:textStyle">bold</item>
-    </style>
-
-    <!-- Círculo de 16dp que representa un lugar; el color lo da el drawable dot_* -->
+    <!-- Muestra de 16dp de la leyenda del detalle del estacionamiento; el color lo da su fondo -->
     <style name="MiLugar.Lugar">
         <item name="android:layout_width">@dimen/tamano_lugar</item>
         <item name="android:layout_height">@dimen/tamano_lugar</item>

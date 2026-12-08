@@ -35,6 +35,7 @@
             android:layout_height="wrap_content"
             android:background="@color/navy_primary"
             app:tabIndicatorColor="@color/white"
+            app:tabMode="scrollable"
             app:tabSelectedTextColor="@color/white"
             app:tabTextColor="@color/text_muted" />
 

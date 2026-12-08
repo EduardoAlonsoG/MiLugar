@@ -13,10 +13,8 @@
     <dimen name="tamano_logo_chico">72dp</dimen>
     <dimen name="tamano_avatar">96dp</dimen>
     <dimen name="alto_header">160dp</dimen>
-    <dimen name="tamano_lugar">16dp</dimen>   <!-- círculos del mapa -->
+    <dimen name="tamano_lugar">16dp</dimen>   <!-- muestras de la leyenda del detalle -->
     <dimen name="margen_lugar">6dp</dimen>
-    <dimen name="margen_celda">4dp</dimen>
-    <dimen name="alto_celda_mapa">96dp</dimen>
     <dimen name="tamano_icono_grande">48dp</dimen>
     <dimen name="alto_fondo_header">112dp</dimen>
     <dimen name="grosor_borde_avatar">4dp</dimen>

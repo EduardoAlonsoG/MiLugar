@@ -98,7 +98,7 @@ Al cierre del Lote 0 sólo existen las nueve de la Fase 1 (ver sección 2.3).
 | 2 | Iniciar sesión | `LoginActivity` | Fase 1, real en Fase 5 |
 | 3 | Recuperar contraseña | `RecuperarPasswordActivity` | Fase 1 |
 | 4 | Menú principal | `MenuPrincipalActivity` | Fase 1, gana el drawer en Fase 4 |
-| 5 | Mapa de cajones | `MapaActivity` | Fase 1, sigue siendo la cuadrícula `TableLayout` |
+| 5 | Mapa de cajones | `MapaActivity` | Fase 1; desde el Lote C.17 de `FASES2.md` es la vista previa del campus |
 | 6 | Selección y reserva | `SeleccionLugarActivity` | Fase 1, evoluciona en 3, 4 y 5 |
 | 7 | Lista de cajones | `NivelFragment` | Fase 4, sustituye al `RadioGroup` |
 | 8 | Confirmación | `ConfirmacionActivity` | Fase 1, recibe datos reales en Fase 2 |
@@ -122,7 +122,7 @@ LoginActivity  ──> CrearCuentaActivity ──> BienvenidaActivity ──> Me
                ──> MenuPrincipalActivity        (si auth.currentUser != null, Fase 5)
 
 MenuPrincipalActivity   (Drawer + BottomAppBar + FAB desde la Fase 4)
-  ├── Mapa ──> MapaActivity (cuadrícula TableLayout, informativa)
+  ├── Mapa ──> MapaActivity (vista previa del campus desde el C.17, informativa)
   │              └── "Seleccionar lugar" ──> SeleccionLugarActivity
   ├── Mis vehículos ──> VehiculosActivity ──> PlacaActivity (TextureView)
   ├── Perfil ──> PerfilActivity ──> CalificacionActivity (RatingBar)

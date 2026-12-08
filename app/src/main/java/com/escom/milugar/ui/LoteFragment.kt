@@ -13,7 +13,7 @@ import com.escom.milugar.SeleccionLugarActivity
 import com.escom.milugar.data.CajonAdapter
 import com.escom.milugar.data.CajonRepository
 import com.escom.milugar.data.OcupacionRepository
-import com.escom.milugar.databinding.FragmentNivelBinding
+import com.escom.milugar.databinding.FragmentLoteBinding
 import com.escom.milugar.model.Cajon
 import com.escom.milugar.model.Ocupacion
 import com.escom.milugar.util.mensajeDeError
@@ -21,17 +21,21 @@ import com.escom.milugar.util.normalizar
 import com.google.android.material.snackbar.Snackbar
 
 /**
- * Lote 4.5 · Lista de cajones de un nivel (pestañas Nivel 1 y Nivel 2).
+ * Lote 4.5 · Lista de cajones de una pestaña de la selección de lugar.
  *
- * D4.7: el nivel llega por Bundle, nunca por el constructor, porque el sistema vuelve a crear el
- * fragment por su cuenta. Se crea siempre con [nuevo].
+ * Después del C.17 hay una pestaña por estacionamiento (Oriente, Sur, Poniente 1 y Poniente 2) en
+ * lugar de Nivel 1 y Nivel 2: el fragment lista los cajones cuyo campo `lote` es el de su pestaña
+ * (DC.10). Antes se llamaba NivelFragment.
+ *
+ * D4.7: el estacionamiento llega por Bundle, nunca por el constructor, porque el sistema vuelve a
+ * crear el fragment por su cuenta. Se crea siempre con [nuevo].
  *
  * Lote C.8: un cajón está libre u ocupado según la fecha y el horario elegidos en
  * SeleccionLugarActivity (DC.6). Sin fecha ni hora no se muestra ninguno.
  */
-class NivelFragment : Fragment() {
+class LoteFragment : Fragment() {
 
-    private var _binding: FragmentNivelBinding? = null
+    private var _binding: FragmentLoteBinding? = null
     private val binding get() = _binding!!
 
     // Lote 4.4: la lista completa del nivel y la visible, que es la que ve el adaptador
@@ -50,7 +54,7 @@ class NivelFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        _binding = FragmentNivelBinding.inflate(inflater, container, false)
+        _binding = FragmentLoteBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -88,9 +92,9 @@ class NivelFragment : Fragment() {
         binding.pbCargando.visibility = View.VISIBLE
         binding.tvSinCajones.visibility = View.GONE
 
-        val nivel = requireArguments().getInt(ARG_NIVEL)
-        CajonRepository.delNivel(
-            nivel,
+        val lote = requireArguments().getString(ARG_LOTE).orEmpty()
+        CajonRepository.delLote(
+            lote,
             alRecibir = { cajones ->
                 if (esVigente(numero)) {
                     marcarOcupados(numero, cajones, fecha, inicio, fin)
@@ -176,13 +180,13 @@ class NivelFragment : Fragment() {
     }
 
     companion object {
-        private const val ARG_NIVEL = "arg_nivel"
+        private const val ARG_LOTE = "arg_lote"
 
-        /** D4.7: los datos van en arguments, no en el constructor. */
-        fun nuevo(nivel: Int): NivelFragment {
-            val fragment = NivelFragment()
+        /** D4.7: los datos van en arguments, no en el constructor. [lote] es un id de GeometriaCampus. */
+        fun nuevo(lote: String): LoteFragment {
+            val fragment = LoteFragment()
             val argumentos = Bundle()
-            argumentos.putInt(ARG_NIVEL, nivel)
+            argumentos.putString(ARG_LOTE, lote)
             fragment.arguments = argumentos
             return fragment
         }

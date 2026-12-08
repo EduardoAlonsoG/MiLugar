@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote C.17 · El mapa del campus, reutilizable con <include>: lo usan MapaActivity (vista previa
+    informativa, en la barra inferior) y MapaCampusActivity (para elegir estacionamiento).
+    Lo maneja ui/DibujoCampus.kt.
+
+    El dibujo es un VectorDrawable (mapa_campus); los estacionamientos y los textos se agregan
+    encima, dentro de flMapa, con las coordenadas de GeometriaCampus. Zoom con los botones + y −
+    y desplazamiento con ScrollView + HorizontalScrollView (DC.11). Encima de todo, el progreso o
+    el mensaje de error, en el mismo espacio.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/flVistaMapa"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MapaCampusActivity"
+    tools:ignore="MergeRootFrame">
+
+    <ScrollView
+        android:id="@+id/svMapa"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <HorizontalScrollView
+            android:id="@+id/hsvMapa"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <!-- Tamaño y posiciones en código: dependen del ancho de la pantalla y del zoom.
+                 Invisible hasta acomodarse. El ImageView empieza en 0: con wrap_content tomaría
+                 el tamaño propio del vector (1242 × 1955 dp), un bitmap demasiado grande -->
+            <FrameLayout
+                android:id="@+id/flMapa"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="invisible">
+
+                <ImageView
+                    android:id="@+id/ivCampus"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/mapa_campus" />
+
+            </FrameLayout>
+
+        </HorizontalScrollView>
+
+    </ScrollView>
+
+    <!-- Zoom: flota en la esquina, sobre el mapa -->
+    <LinearLayout
+        android:id="@+id/llZoom"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="@dimen/espaciado_chico"
+        android:background="@drawable/bg_card"
+        android:orientation="horizontal"
+        android:padding="@dimen/padding_chip">
+
+        <Button
+            android:id="@+id/btnAlejar"
+            style="@style/MiLugar.BotonSecundario"
+            android:layout_width="@dimen/tamano_boton_zoom"
+            android:layout_height="@dimen/tamano_boton_zoom"
+            android:contentDescription="@string/desc_alejar"
+            android:padding="0dp"
+            android:text="@string/simbolo_alejar" />
+
+        <Button
+            android:id="@+id/btnAcercar"
+            style="@style/MiLugar.BotonSecundario"
+            android:layout_width="@dimen/tamano_boton_zoom"
+            android:layout_height="@dimen/tamano_boton_zoom"
+            android:layout_marginStart="@dimen/espaciado_chico"
+            android:contentDescription="@string/desc_acercar"
+            android:padding="0dp"
+            android:text="@string/simbolo_acercar" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/llEstado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/bg_card"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/espaciado_medio"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/pbCargando"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:indeterminate="true" />
+
+        <TextView
+            android:id="@+id/tvEstado"
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_chico"
+            android:gravity="center"
+            android:text="@string/msg_cargando_disponibilidad" />
+
+        <Button
+            android:id="@+id/btnReintentar"
+            style="@style/MiLugar.BotonSecundario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_chico"
+            android:text="@string/accion_reintentar"
+            android:visibility="gone" />
+
+    </LinearLayout>
+
+</FrameLayout>

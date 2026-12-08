@@ -1,6 +1,7 @@
 package com.escom.milugar.data
 
 import com.escom.milugar.model.Cajon
+import com.escom.milugar.model.GeometriaCampus
 import com.escom.milugar.model.Ocupacion
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -42,7 +43,7 @@ object OcupacionRepository {
 
     /**
      * Lote C.17 · La única regla de disponibilidad de la app: la usan la lista de cada nivel
-     * (NivelFragment) y el mapa (MapaCampusActivity y DetalleLoteActivity). Lee las ocupaciones
+     * (LoteFragment) y el mapa (MapaCampusActivity y DetalleLoteActivity). Lee las ocupaciones
      * del día y marca cada cajón como libre si ningún bloque se cruza con [inicio, fin) (DC.6).
      * Los cajones que no tienen ocupación ese día quedan libres.
      */
@@ -63,6 +64,37 @@ object OcupacionRepository {
                     cajon.disponible = porCajon[cajon.clave]?.estaLibre(inicio, fin) ?: true
                 }
                 alTerminar(cajones)
+            },
+            alFallar = alFallar
+        )
+    }
+
+    /**
+     * Lote C.17 · Cuántos cajones libres tiene cada estacionamiento en [inicio, fin) de ese día,
+     * con la misma regla de [marcarDisponibles]. Lo usan los dos mapas del campus.
+     *
+     * @param alTerminar los libres por id de estacionamiento, y true si hay cajones pero ninguno
+     *        dice en qué estacionamiento está (falta asignar `lote`, DC.10)
+     */
+    fun libresPorLote(
+        fecha: String,
+        inicio: Int,
+        fin: Int,
+        alTerminar: (libres: Map<String, Int>, sinAsignar: Boolean) -> Unit,
+        alFallar: (Exception) -> Unit
+    ) {
+        CajonRepository.todos(
+            alRecibir = { cajones ->
+                marcarDisponibles(
+                    cajones, fecha, inicio, fin,
+                    alTerminar = { marcados ->
+                        val libres = marcados.filter { it.disponible }.groupingBy { it.lote }.eachCount()
+                        val sinAsignar = marcados.isNotEmpty() &&
+                            marcados.none { GeometriaCampus.lote(it.lote) != null }
+                        alTerminar(libres, sinAsignar)
+                    },
+                    alFallar = alFallar
+                )
             },
             alFallar = alFallar
         )

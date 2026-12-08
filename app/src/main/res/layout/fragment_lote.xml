@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lote 4.5 · Contenido de las pestañas Nivel 1 y Nivel 2: el mismo fragment con distinto nivel -->
+<!-- Lote 4.5 · Contenido de cada pestaña de cajones: el mismo fragment con distinto argumento.
+     Después del C.17 hay una pestaña por estacionamiento en lugar de Nivel 1 y Nivel 2 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/llNivel"
+    android:id="@+id/llLote"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:paddingStart="@dimen/espaciado_lateral"
     android:paddingEnd="@dimen/espaciado_lateral"
-    tools:context=".ui.NivelFragment">
+    tools:context=".ui.LoteFragment">
 
     <!-- Lote 4.4: cuántos cajones quedaron después de filtrar -->
     <TextView

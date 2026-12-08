@@ -28,6 +28,9 @@ import com.google.android.material.snackbar.Snackbar
  *
  * Lote C.10: cada tarjeta muestra su estado calculado (DC.8), y tocar una reserva Activa permite
  * cancelarla.
+ *
+ * Después del C.17: la lista se agrupa por estado, En curso, Activa, Cancelada y Concluida. Dentro
+ * de cada grupo se conserva el orden del repositorio, de la fecha más reciente a la más antigua.
  */
 class MisReservasFragment : Fragment() {
 
@@ -78,7 +81,9 @@ class MisReservasFragment : Fragment() {
                 if (_binding == null) return@misReservas // La pestaña ya no se ve
                 binding.pbCargando.visibility = View.GONE
                 reservas.clear()
-                reservas.addAll(lista)
+                // sortedBy es estable: dentro de cada estado queda el orden por fecha que ya traía
+                val ahora = System.currentTimeMillis()
+                reservas.addAll(lista.sortedBy { Reserva.ordenDe(it.estadoAl(ahora)) })
                 adaptador.notifyDataSetChanged()
                 binding.tvSinReservas.visibility = if (lista.isEmpty()) View.VISIBLE else View.GONE
             },

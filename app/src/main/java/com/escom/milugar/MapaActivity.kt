@@ -3,19 +3,20 @@ package com.escom.milugar
 import android.content.Intent
 import android.os.Bundle
 import android.util.Log
-import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import com.escom.milugar.data.OcupacionRepository
 import com.escom.milugar.databinding.ActivityMapaBinding
+import com.escom.milugar.ui.DibujoCampus
 import com.escom.milugar.util.mensajeDeError
-import com.google.android.material.snackbar.Snackbar
 import java.util.Calendar
 
 /**
- * Mapa del estacionamiento (cuadrícula TableLayout, sin Google Maps).
+ * Mapa del estacionamiento (sin Google Maps).
  *
- * Lote C.14: los nueve puntos son los cajones A-01 a A-09 y se pintan con la ocupación real de hoy
- * a la hora actual. Sigue siendo informativo: se aparta en la selección de lugar.
+ * Desde el Lote C.17 es una vista previa del campus: el mismo dibujo de MapaCampusActivity, armado
+ * por DibujoCampus en modo informativo (sin acción al tocar). Cada estacionamiento muestra cuántos
+ * cajones tiene libres hoy a la hora actual. Se aparta con «Seleccionar lugar».
+ * Sustituye a la cuadrícula TableLayout de la Fase 1, que mostraba sólo A-01 a A-09 (Lote C.14).
  *
  * Fase 2 · Lote 2.2: está instrumentada con los callbacks del ciclo de vida. Cada uno escribe
  * una línea en Logcat con la etiqueta CicloVida. Ningún callback se llama a mano (D2.1).
@@ -23,6 +24,7 @@ import java.util.Calendar
 class MapaActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityMapaBinding
+    private lateinit var dibujo: DibujoCampus
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -33,9 +35,12 @@ class MapaActivity : AppCompatActivity() {
         setSupportActionBar(binding.tbMapa)
         configurarNavegacionInferior(binding.root, R.id.nav_mapa)
 
-        pintarLugares()
+        // Sin acción al tocar: aquí el mapa sólo informa
+        dibujo = DibujoCampus(binding.mapa, null)
+        dibujo.alReintentar = { cargarDisponibilidad() }
+        cargarDisponibilidad()
 
-        // El mapa es informativo; la selección real ocurre en la siguiente pantalla
+        // La selección real ocurre en la siguiente pantalla
         binding.btnSeleccionarLugar.setOnClickListener {
             startActivity(Intent(this, SeleccionLugarActivity::class.java))
         }
@@ -65,8 +70,8 @@ class MapaActivity : AppCompatActivity() {
     override fun onRestart() {
         super.onRestart()
         Log.d(TAG, "onRestart")
-        // Al volver a la pantalla se repintan los estados, por si cambiaron mientras no se veía
-        pintarLugares()
+        // Al volver a la pantalla se vuelven a contar los libres, por si cambiaron mientras no se veía
+        cargarDisponibilidad()
     }
 
     override fun onDestroy() {
@@ -75,19 +80,11 @@ class MapaActivity : AppCompatActivity() {
     }
 
     /**
-     * Lote C.14 · Los nueve puntos son los cajones A-01 a A-09. Primero se pintan todos libres y
-     * luego, cuando llegan las ocupaciones de hoy (D5.7), se pinta ocupado cada cajón con un bloque
-     * que cubra la hora actual (DC.6). Cada punto lleva una descripción con su clave, para que los
-     * lectores de pantalla anuncien qué cajón es y si está libre u ocupado.
+     * Cuenta los libres de cada estacionamiento hoy en el minuto actual, [minuto, minuto + 1), con la
+     * misma regla que la lista y el mapa interactivo (OcupacionRepository, una sola fuente de
+     * verdad). D5.7: la respuesta llega después; mientras, se ve el progreso.
      */
-    private fun pintarLugares() {
-        val lugares = listOf(
-            binding.vLugar1, binding.vLugar2, binding.vLugar3,
-            binding.vLugar4, binding.vLugar5, binding.vLugar6,
-            binding.vLugar7, binding.vLugar8, binding.vLugar9
-        )
-        for (i in lugares.indices) pintar(lugares[i], CAJONES_DEL_MAPA[i], ocupado = false)
-
+    private fun cargarDisponibilidad() {
         val ahora = Calendar.getInstance()
         val hoy = getString(
             R.string.formato_fecha,
@@ -97,50 +94,20 @@ class MapaActivity : AppCompatActivity() {
         )
         val minuto = ahora.get(Calendar.HOUR_OF_DAY) * MINUTOS_POR_HORA + ahora.get(Calendar.MINUTE)
 
-        OcupacionRepository.delDia(
-            hoy,
-            alRecibir = { ocupaciones ->
-                val porCajon = ocupaciones.associateBy { it.cajon }
-                for (i in lugares.indices) {
-                    val clave = CAJONES_DEL_MAPA[i]
-                    // Ocupado si algún bloque se cruza con este minuto: [minuto, minuto + 1)
-                    val ocupado = porCajon[clave]?.estaLibre(minuto, minuto + 1) == false
-                    pintar(lugares[i], clave, ocupado)
-                }
+        dibujo.mostrarCargando()
+        OcupacionRepository.libresPorLote(
+            hoy, minuto, minuto + 1,
+            alTerminar = { libres, sinAsignar ->
+                dibujo.mostrarLibres(libres)
+                if (sinAsignar) dibujo.mostrarMensaje(R.string.msg_lotes_sin_asignar) else dibujo.ocultarEstado()
             },
-            alFallar = { error ->
-                // Se quedan libres; se avisa sin cerrar la app (Lote 5.6)
-                Snackbar.make(
-                    binding.root, mensajeDeError(error, R.string.msg_error_mapa), Snackbar.LENGTH_LONG
-                ).show()
-            }
+            // Se avisa sin cerrar la app (Lote 5.6) y se ofrece reintentar
+            alFallar = { error -> dibujo.mostrarError(mensajeDeError(error, R.string.msg_error_mapa)) }
         )
-    }
-
-    private fun pintar(lugar: View, clave: String, ocupado: Boolean) {
-        if (ocupado) {
-            lugar.setBackgroundResource(R.drawable.dot_ocupado)
-            lugar.contentDescription = getString(R.string.desc_lugar_ocupado, clave)
-        } else {
-            lugar.setBackgroundResource(R.drawable.dot_disponible)
-            lugar.contentDescription = getString(R.string.desc_lugar_disponible, clave)
-        }
     }
 
     companion object {
         private const val TAG = "CicloVida"
         private const val MINUTOS_POR_HORA = 60
-
-        /**
-         * Lote C.14 · El cajón que representa cada punto, en el orden de vLugar1 a vLugar9:
-         * cuadrante izquierdo (A-01 a A-06) y cuadrante derecho (A-07 a A-09). Son claves de
-         * Firestore, no texto de la interfaz.
-         */
-        private val CAJONES_DEL_MAPA = listOf(
-            "A-01", "A-02", "A-03",
-            "A-04", "A-05", "A-06",
-            "A-07", "A-08",
-            "A-09"
-        )
     }
 }

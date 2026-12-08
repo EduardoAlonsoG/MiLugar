@@ -175,7 +175,7 @@ construye conforme las lecciones dan las herramientas. El estado real está en l
 | 2 | `LoginActivity` | `ConstraintLayout` + `LinearLayout` | EditText, Button | Fase 5 (auth real) |
 | 3 | `RecuperarPasswordActivity` | `LinearLayout` | Formulario simple | No cambia |
 | 4 | `MenuPrincipalActivity` | `LinearLayout` + `RelativeLayout` | RelativeLayout | Fase 4 (drawer) |
-| 5 | `MapaActivity` | `ConstraintLayout` + **`TableLayout`** | **TableLayout = cuadrícula** | No cambia |
+| 5 | `MapaActivity` | `ConstraintLayout` + **`TableLayout`** | **TableLayout = cuadrícula** | Lote C.17: vista previa del campus |
 | 6 | `SeleccionLugarActivity` | `LinearLayout` + `RadioGroup` | **RadioGroup (Lesson 5)** | Fases 3, 4 y 5 |
 | 7 | `ConfirmacionActivity` | `ConstraintLayout` + `TableLayout` | TableLayout | Fase 2 |
 | 8 | `VehiculosActivity` | `LinearLayout` + `RelativeLayout` | RelativeLayout | Fase 2 |
@@ -208,24 +208,20 @@ fragments con pestañas y gana el `Spinner` de vehículo, y en la Fase 5 escribe
 
 ### Nota sobre el mapa
 
-`MapaActivity` NO usa Google Maps. Es una cuadrícula de 3 filas por 2 columnas hecha con
-`TableLayout` y `TableRow`,
-con `Edificio A` y `Edificio C` como `TextView` con fondo, y los lugares como `View` circulares de
-16dp coloreados con `@drawable/dot_disponible` y `dot_ocupado`.
+`MapaActivity` NO usa Google Maps. Hasta el Lote C.14 fue una cuadrícula de 3 filas por 2
+columnas hecha con `TableLayout` y `TableRow` (Edificio A, Edificio C y nueve puntos, A-01 a A-09,
+pintados con la ocupación real desde el C.14). **Desde el Lote C.17 es una vista previa del
+campus**: el mismo dibujo de `MapaCampusActivity` (el `<include>` `vista_mapa_campus` manejado por
+`ui/DibujoCampus.kt`), en modo informativo. Cada estacionamiento muestra cuántos cajones tiene
+libres hoy a la hora actual y no responde al toque. La cuadrícula, sus estilos `MiLugar.CeldaMapa`
+y los drawables `dot_disponible` y `dot_ocupado` se borraron. `TableLayout` sigue evidenciado en
+`ConfirmacionActivity` y `FechaHoraActivity`, así que los cinco layouts de Lesson 6 siguen
+apareciendo.
 
-- Cuadrante superior izquierdo: Edificio A
-- Cuadrante central izquierdo: 6 lugares, los cajones A-01 a A-06
-- Cuadrante central derecho: 3 lugares, los cajones A-07 a A-09
-- Cuadrante inferior derecho: Edificio C
+Debajo, el botón `Seleccionar lugar`. El mapa es informativo: la interacción real ocurre en
+`SeleccionLugarActivity`.
 
-Hasta la Fase 5 los colores eran fijos (verde, verde, rojo / azul, verde, verde y verde, rojo /
-verde). Desde el Lote C.14 de `FASES2.md` cada punto se pinta con la ocupación real de hoy a la
-hora actual, y el punto azul («seleccionado») y `dot_seleccionado` se borraron.
-
-Debajo, una leyenda horizontal (Disponible, Ocupado) y el botón `Seleccionar lugar`. El mapa es
-informativo: la interacción real ocurre en `SeleccionLugarActivity`.
-
-**Mapa del campus (Lote C.17).** Es otra pantalla y no sustituye a la tabla. «Buscar en el mapa»
+**Mapa del campus (Lote C.17).** Es la versión interactiva del mismo dibujo. «Buscar en el mapa»
 de la selección abre `MapaCampusActivity`: el campus dibujado con el `VectorDrawable`
 `mapa_campus`, con un área táctil por estacionamiento que muestra cuántos cajones tiene libres.
 Desde ahí, `DetalleLoteActivity` dibuja los cajones de ese estacionamiento con vistas creadas en
@@ -297,8 +293,7 @@ estos, que también se reutilizan en lugar de repetir atributos:
 | `MiLugar.ItemLista` | Texto de un renglón de lista |
 | `MiLugar.ItemMenu` | Renglón clicable (`RelativeLayout`) del menú y del perfil |
 | `MiLugar.BarraSuperior` | `Toolbar` navy con título y menú en blanco: la usan todas las barras superiores |
-| `MiLugar.CeldaMapa`, `MiLugar.CeldaMapa.Edificio` | Celdas del `TableLayout` del mapa |
-| `MiLugar.Lugar` | Círculo de 16dp de un lugar en el mapa |
+| `MiLugar.Lugar` | Muestra de 16dp de la leyenda del detalle del estacionamiento |
 
 `MiLugar.OpcionLugar` se borró en la Fase 4 junto con el `RadioGroup` de los lugares.
 
@@ -321,8 +316,9 @@ una nueva.
 De la Fase 1, shapes en XML:
 
 `bg_boton_primario`, `bg_boton_outline`, `bg_input`, `bg_header_navy`, `bg_card`,
-`dot_disponible`, `dot_ocupado`, `bg_avatar` (fondo del avatar del perfil) y
-`bg_circulo` (fondo circular del icono del vehículo en `VehiculosActivity`). `dot_seleccionado` se borró en el Lote C.14.
+`bg_avatar` (fondo del avatar del perfil) y `bg_circulo` (fondo circular del icono del vehículo
+en `VehiculosActivity`). `dot_seleccionado` se borró en el Lote C.14, y `dot_disponible` y
+`dot_ocupado` en el C.17, con la cuadrícula del mapa.
 
 Vectores que ya existen desde la Fase 1. **Reutilízalos, no crees otros con otro nombre:**
 
@@ -458,7 +454,8 @@ cvCalendario                 CalendarView        (Fase 3)
 wvReglamento, vvTutorial     WebView / VideoView (Fase 3)
 txvCamara                    TextureView         (Fase 3)
 pbBusqueda                   ProgressBar         (Fase 3)
-tabNiveles, vpNiveles        TabLayout / ViewPager2 (Fase 4; tl ya es de TableLayout)
+tabNiveles, vpNiveles        TabLayout / ViewPager2 (Fase 4; tl ya es de TableLayout; desde el
+                             C.17 las pestañas son estacionamientos, el nombre se conserva)
 cardCajon                    CardView            (Fase 4; cv ya es de CalendarView)
 babInferior, fabApartar      BottomAppBar / FloatingActionButton (Fase 4)
 dlMenu, nvMenu               DrawerLayout / NavigationView (Fase 4)

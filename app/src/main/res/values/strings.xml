@@ -48,9 +48,7 @@
 
     <!-- Mapa -->
     <string name="titulo_mapa">Mapa del estacionamiento</string>
-    <string name="subtitulo_mapa">Consulta la disponibilidad en tiempo real</string>
-    <string name="edificio_a">Edificio A</string>
-    <string name="edificio_c">Edificio C</string>
+    <string name="subtitulo_mapa">Cajones libres ahora en cada estacionamiento</string>
     <string name="disponible">Disponible</string>
     <string name="ocupado">Ocupado</string>
     <string name="seleccionar_lugar">Seleccionar lugar</string>
@@ -281,8 +279,6 @@
     </plurals>
 
     <!-- Pestañas (Lote 4.5) -->
-    <string name="tab_nivel_1">Nivel 1</string>
-    <string name="tab_nivel_2">Nivel 2</string>
     <string name="tab_mis_reservas">Mis reservas</string>
     <string name="msg_sin_reservas">Todavía no tienes reservas</string>
 

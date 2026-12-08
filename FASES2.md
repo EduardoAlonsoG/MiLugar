@@ -240,6 +240,21 @@ C.6 se apoya en el flujo de apartar ya corregido.
 - **7 dic 2026 · C.17, asignación:** el equipo asignó el campo `lote` a los 100 cajones desde la
   carga temporal. Se borraron `data/CargaLotes.kt`, «Asignar estacionamientos» del menú y sus
   cadenas; el código de la selección queda como antes de la carga.
+- **7 dic 2026 · C.17, ajustes del equipo:** tres cambios pedidos antes de probar en el celular.
+  (1) «Mis reservas» se ordena por estado: En curso, Activa, Cancelada y Concluida
+  (`Reserva.ORDEN_ESTADOS`). (2) Las pestañas «Nivel 1» y «Nivel 2» de la selección se cambian por
+  una por estacionamiento: Oriente, Sur, Poniente 1 y Poniente 2, más «Mis reservas». Salen de
+  `GeometriaCampus.LOTES`; `NivelFragment` pasa a `LoteFragment` (lee con
+  `CajonRepository.delLote`), `NivelPagerAdapter` a `SeleccionPagerAdapter` y `fragment_nivel` a
+  `fragment_lote`; `delNivel` se borró. Los IDs `tabNiveles` y `vpNiveles` se conservan. (3) El
+  mapa de la barra inferior (`MapaActivity`) deja la cuadrícula `TableLayout` y muestra el dibujo
+  del campus, sólo informativo, con los libres de cada estacionamiento hoy a la hora actual. Para
+  no repetirlo, el dibujo pasó de `MapaCampusActivity` al `<include>` `vista_mapa_campus` y a
+  `ui/DibujoCampus.kt`, que usan las dos pantallas; la cuenta de libres por estacionamiento es
+  `OcupacionRepository.libresPorLote()`. Se borraron la cuadrícula, `MiLugar.CeldaMapa`,
+  `dot_disponible`, `dot_ocupado`, `edificio_a`, `edificio_c`, `margen_celda`, `alto_celda_mapa`,
+  `tab_nivel_1` y `tab_nivel_2`. `TableLayout` sigue en `ConfirmacionActivity` y
+  `FechaHoraActivity`.
 
 ---
 
@@ -568,7 +583,7 @@ igual que desde la lista. Un estacionamiento sin libres no responde al toque.
 4. No hay pruebas automatizadas.
 5. El folio es aleatorio (1 a 9999 por año). Si choca con el de otra cuenta, las reglas rechazan la
    escritura y la persona tiene que volver a intentar (bitácora del C.9).
-6. El mapa de la tabla (`MapaActivity`) sólo representa A-01 a A-09 de los 100 cajones (C.14). El
-   mapa del campus (C.17) sí muestra los 100, pero el reparto entre estacionamientos (DC.10) y la
-   geometría de las filas son una aproximación hasta que se midan los lugares reales.
+6. Los mapas del campus (`MapaActivity` y `MapaCampusActivity`, C.17) muestran los 100 cajones,
+   pero el reparto entre estacionamientos (DC.10) y la geometría de las filas son una aproximación
+   hasta que se midan los lugares reales.
 7. Nueve avisos de lint que se dejan a propósito (bitácora del C.16).

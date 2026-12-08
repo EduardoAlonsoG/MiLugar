@@ -6,7 +6,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.escom.milugar.data.AuthRepository
-import com.escom.milugar.data.NivelPagerAdapter
+import com.escom.milugar.data.SeleccionPagerAdapter
 import com.escom.milugar.databinding.BarraInferiorBinding
 import com.escom.milugar.util.Extras
 
@@ -53,7 +53,7 @@ fun AppCompatActivity.configurarNavegacionInferior(
 /** Fase 4: «Mis reservaciones» abre la selección de lugar directo en la pestaña Mis reservas. */
 fun AppCompatActivity.abrirMisReservas() {
     val intent = Intent(this, SeleccionLugarActivity::class.java)
-    intent.putExtra(Extras.PESTANA, NivelPagerAdapter.PESTANA_MIS_RESERVAS)
+    intent.putExtra(Extras.PESTANA, SeleccionPagerAdapter.PESTANA_MIS_RESERVAS)
     startActivity(intent)
 }
 

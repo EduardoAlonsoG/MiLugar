@@ -12,15 +12,16 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import com.escom.milugar.data.AuthRepository
 import com.escom.milugar.data.AvisoRepository
-import com.escom.milugar.data.NivelPagerAdapter
+import com.escom.milugar.data.SeleccionPagerAdapter
 import com.escom.milugar.data.ReservaRepository
 import com.escom.milugar.data.VehiculoRepository
 import com.escom.milugar.databinding.ActivitySeleccionLugarBinding
 import com.escom.milugar.model.Aviso
 import com.escom.milugar.model.Cajon
+import com.escom.milugar.model.GeometriaCampus
 import com.escom.milugar.model.Ocupacion
 import com.escom.milugar.model.Reserva
-import com.escom.milugar.ui.NivelFragment
+import com.escom.milugar.ui.LoteFragment
 import com.escom.milugar.util.Extras
 import com.escom.milugar.util.Notificaciones
 import com.escom.milugar.util.mensajeDeError
@@ -91,15 +92,16 @@ class SeleccionLugarActivity : AppCompatActivity() {
     // ---------------------------------------------------------------- Lote 4.5 · Pestañas
 
     private fun configurarPestanas() {
-        binding.vpNiveles.adapter = NivelPagerAdapter(this)
+        binding.vpNiveles.adapter = SeleccionPagerAdapter(this)
 
-        val titulos = intArrayOf(R.string.tab_nivel_1, R.string.tab_nivel_2, R.string.tab_mis_reservas)
+        // Después del C.17: una pestaña por estacionamiento y al final Mis reservas
+        val titulos = GeometriaCampus.LOTES.map { it.nombreCorto } + R.string.tab_mis_reservas
         TabLayoutMediator(binding.tabNiveles, binding.vpNiveles) { pestana, posicion ->
             pestana.setText(titulos[posicion])
         }.attach() // D4.6: sin attach() las pestañas quedan vacías y no responden
 
         // Desde el drawer o el menú principal se puede llegar directo a «Mis reservas»
-        val pestanaInicial = intent.getIntExtra(Extras.PESTANA, NivelPagerAdapter.PESTANA_NIVEL_1)
+        val pestanaInicial = intent.getIntExtra(Extras.PESTANA, SeleccionPagerAdapter.PESTANA_PRIMER_LOTE)
         binding.vpNiveles.setCurrentItem(pestanaInicial, false)
     }
 
@@ -169,7 +171,7 @@ class SeleccionLugarActivity : AppCompatActivity() {
 
     // ---------------------------------------------------------------- Lote 4.3 · Cajón elegido
 
-    /** La llama NivelFragment al tocar una tarjeta. Un cajón ocupado no se puede elegir. */
+    /** La llama LoteFragment al tocar una tarjeta. Un cajón ocupado no se puede elegir. */
     fun elegirCajon(cajon: Cajon) {
         if (!cajon.disponible) {
             // D2.2: binding.root como vista
@@ -229,7 +231,7 @@ class SeleccionLugarActivity : AppCompatActivity() {
                 textoBusqueda = newText.orEmpty()
                 // Se filtran las pestañas de nivel que ya existen; las demás leen textoBusqueda al crearse
                 for (fragment in supportFragmentManager.fragments) {
-                    if (fragment is NivelFragment) fragment.filtrar(textoBusqueda)
+                    if (fragment is LoteFragment) fragment.filtrar(textoBusqueda)
                 }
                 return true
             }
@@ -351,7 +353,7 @@ class SeleccionLugarActivity : AppCompatActivity() {
      */
     fun recargarCajones() {
         for (fragment in supportFragmentManager.fragments) {
-            if (fragment is NivelFragment) fragment.cargarCajones()
+            if (fragment is LoteFragment) fragment.cargarCajones()
         }
     }
 

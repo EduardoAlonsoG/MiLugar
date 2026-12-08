@@ -37,6 +37,18 @@ data class Reserva(
         const val ESTADO_EN_CURSO = "en_curso"
         const val ESTADO_CONCLUIDA = "concluida"
 
+        /**
+         * Orden de «Mis reservas» por el color del estado: En curso (azul), Activa (verde),
+         * Cancelada (rojo) y Concluida (gris). Lo pidió el equipo después del Lote C.17.
+         */
+        private val ORDEN_ESTADOS = listOf(ESTADO_EN_CURSO, ESTADO_ACTIVA, ESTADO_CANCELADA, ESTADO_CONCLUIDA)
+
+        /** Posición de un estado en ORDEN_ESTADOS; uno desconocido va al final. */
+        fun ordenDe(estado: String): Int {
+            val posicion = ORDEN_ESTADOS.indexOf(estado)
+            return if (posicion >= 0) posicion else ORDEN_ESTADOS.size
+        }
+
         private const val MILIS_POR_MINUTO = 60_000L
     }
 
