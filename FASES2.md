@@ -106,7 +106,9 @@ C.6 se apoya en el flujo de apartar ya corregido.
   elemento «Cargar cajones» del menú de la selección (sólo en debug) y sus cadenas. Ahora el aviso
   dice si Firestore rechazó la escritura por las reglas. Pasos: abrir la regla de escritura de
   `cajones`, tocar «Cargar cajones», revisar en la consola los 100 documentos, regresar la regla a
-  `if false` y borrar la carga temporal.
+  `if false` y borrar la carga temporal. **Hecho:** la consola muestra los 100 cajones y la carga
+  temporal se borró. La primera vez Firestore la rechazó por las reglas; se pegaron completas las
+  de `firebase/firestore.rules` con la escritura de `cajones` abierta un momento.
 - **7 dic 2026 · C.1:** escrito. Modelos, repositorios y reglas en `firebase/`. Compila y pasa lint.
   Las reglas nuevas ya están publicadas en la consola.
 - **7 dic 2026 · C.7:** hecho. `CajonRepository` lee los cajones de Firestore y `NivelFragment` ya

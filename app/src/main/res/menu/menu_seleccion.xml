@@ -18,10 +18,4 @@
         android:id="@+id/action_limpiar_seleccion"
         android:title="@string/menu_limpiar_seleccion"
         app:showAsAction="never" />
-    <!-- TEMPORAL · Lote C.0: carga única de los cajones. Sólo se muestra en la versión debug -->
-    <item
-        android:id="@+id/action_cargar_cajones"
-        android:title="@string/menu_cargar_cajones"
-        android:visible="false"
-        app:showAsAction="never" />
 </menu>
