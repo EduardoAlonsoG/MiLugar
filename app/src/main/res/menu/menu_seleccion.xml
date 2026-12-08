@@ -18,10 +18,4 @@
         android:id="@+id/action_limpiar_seleccion"
         android:title="@string/menu_limpiar_seleccion"
         app:showAsAction="never" />
-    <!-- TEMPORAL · Lote C.17: asigna el campo lote a los cajones. Sólo en la versión debug -->
-    <item
-        android:id="@+id/action_asignar_lotes"
-        android:title="@string/menu_asignar_lotes"
-        android:visible="false"
-        app:showAsAction="never" />
 </menu>

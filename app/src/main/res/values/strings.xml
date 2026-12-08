@@ -438,10 +438,4 @@
     <string name="msg_cajon_seleccionado">Se seleccionó cajón %1$s</string>
     <string name="msg_lote_sin_cajones">Este estacionamiento todavía no tiene cajones</string>
     <string name="desc_lugar_elegido">Cajón %1$s elegido</string>
-    <!-- TEMPORAL · Lote C.17: asignación única del campo lote. Se borra con data/CargaLotes.kt -->
-    <string name="menu_asignar_lotes">Asignar estacionamientos</string>
-    <string name="msg_asignando_lotes">Asignando los estacionamientos…</string>
-    <string name="msg_lotes_asignados">Listo. Cajones con estacionamiento: %1$d</string>
-    <string name="msg_lotes_fallidos">Se asignaron %1$d y fallaron %2$d. Intenta de nuevo.</string>
-    <string name="msg_lotes_sin_permiso">Firestore rechazó la asignación: abre la regla de escritura de cajones y vuelve a intentar</string>
 </resources>

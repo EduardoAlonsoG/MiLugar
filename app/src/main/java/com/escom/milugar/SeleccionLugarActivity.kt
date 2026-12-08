@@ -1,7 +1,6 @@
 package com.escom.milugar
 
 import android.content.Intent
-import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -11,10 +10,8 @@ import android.widget.ArrayAdapter
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
-import androidx.core.content.ContextCompat
 import com.escom.milugar.data.AuthRepository
 import com.escom.milugar.data.AvisoRepository
-import com.escom.milugar.data.CargaLotes
 import com.escom.milugar.data.NivelPagerAdapter
 import com.escom.milugar.data.ReservaRepository
 import com.escom.milugar.data.VehiculoRepository
@@ -195,9 +192,6 @@ class SeleccionLugarActivity : AppCompatActivity() {
         menuInflater.inflate(R.menu.menu_buscar, menu)
         menuInflater.inflate(R.menu.menu_seleccion, menu)
         configurarBusqueda(menu)
-        // TEMPORAL · Lote C.17: la asignación de estacionamientos sólo aparece en la versión debug
-        menu.findItem(R.id.action_asignar_lotes).isVisible =
-            (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
         return true
     }
 
@@ -215,31 +209,8 @@ class SeleccionLugarActivity : AppCompatActivity() {
                 limpiarSeleccion()
                 true
             }
-            R.id.action_asignar_lotes -> {
-                asignarLotes()
-                true
-            }
             // Incluye la flecha de regreso, que termina en onSupportNavigateUp()
             else -> super.onOptionsItemSelected(item)
-        }
-    }
-
-    /**
-     * TEMPORAL · Lote C.17. Pone el campo `lote` a los cajones de Firestore y dice cuántos se
-     * actualizaron. Se borra, junto con data/CargaLotes.kt, en cuanto la consola lo muestre.
-     */
-    private fun asignarLotes() {
-        Snackbar.make(binding.root, R.string.msg_asignando_lotes, Snackbar.LENGTH_SHORT).show()
-        CargaLotes.asignar { actualizados, fallidos, sinPermiso ->
-            val mensaje = when {
-                sinPermiso -> getString(R.string.msg_lotes_sin_permiso)
-                fallidos == 0 -> getString(R.string.msg_lotes_asignados, actualizados)
-                else -> getString(R.string.msg_lotes_fallidos, actualizados, fallidos)
-            }
-            Snackbar.make(binding.root, mensaje, Snackbar.LENGTH_INDEFINITE)
-                .setAction(R.string.accion_ok) { }
-                .setActionTextColor(ContextCompat.getColor(this, R.color.blue_action))
-                .show()
         }
     }
 

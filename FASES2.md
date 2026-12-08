@@ -85,7 +85,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
 | 4 · Pantallas que faltan | C.11 a C.14 | Escrito; falta probarlo en el teléfono |
 | 5 · Cierre | C.15, C.16 | Escrito; falta probarlo en el teléfono |
-| 6 · Mapa interactivo | C.17 | Escrito; falta asignar `lote` en Firestore y probarlo en el teléfono |
+| 6 · Mapa interactivo | C.17 | Escrito; `lote` asignado en Firestore; falta probarlo en el teléfono |
 
 **Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
 Bloque 3 va antes porque sin él las reservas se traslapan y nunca cambian de estado; el Spinner del
@@ -237,6 +237,9 @@ C.6 se apoya en el flujo de apartar ya corregido.
   de `cajones` abierta un momento, igual que en el C.0. Mientras no se asigne, el mapa dice que los
   cajones no tienen estacionamiento y los cuatro salen deshabilitados. El `MapaActivity` de la
   tabla (A-01 a A-09) no cambia.
+- **7 dic 2026 · C.17, asignación:** el equipo asignó el campo `lote` a los 100 cajones desde la
+  carga temporal. Se borraron `data/CargaLotes.kt`, «Asignar estacionamientos» del menú y sus
+  cadenas; el código de la selección queda como antes de la carga.
 
 ---
 
@@ -551,7 +554,7 @@ igual que desde la lista. Un estacionamiento sin libres no responde al toque.
 | Poner el video en `app/src/main/res/raw/tutorial_milugar.mp4` y avisar para cambiar a `R.raw` | Cuando lo tengan | Pendiente |
 | Confirmar la fecha de fin de semestre (`FIN_SEMESTRE_*` en `FechaHoraActivity`) | Antes de entregar | Pendiente |
 | Probar en el teléfono los lotes C.2 a C.16 y mandar la lista de errores (C.0) | Ahora | Pendiente |
-| Abrir la escritura de `cajones`, tocar «Asignar estacionamientos» y cerrarla; avisar para borrar la carga temporal | Para probar el C.17 | Pendiente |
+| Abrir la escritura de `cajones`, tocar «Asignar estacionamientos» y cerrarla; avisar para borrar la carga temporal | Para probar el C.17 | Asignación hecha y carga borrada; confirmar que la regla volvió a `if false` |
 | Medir los lugares reales de cada estacionamiento y ajustar `model/GeometriaCampus.kt` | Cuando puedan | Pendiente |
 
 ---
