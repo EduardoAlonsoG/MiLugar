@@ -886,7 +886,7 @@ fase cierra esa deuda.
 | Widget | Dónde se aplica | Para qué |
 |---|---|---|
 | `ProgressBar` horizontal | Lista de cajones | Avance de la búsqueda |
-| `ProgressBar` circular | Lista de cajones | Sincronización sin duración conocida |
+| `ProgressBar` circular | Lista de cajones | Carga de Firestore (`pbCargando`); la fila de sincronización se quitó en el C.0 de `FASES2.md` |
 | `SeekBar` | `FechaHoraActivity` | Duración de la reserva, 1 a 8 horas |
 | `DatePickerDialog` | `FechaHoraActivity` | Día de la reserva |
 | `TimePickerDialog` | `FechaHoraActivity` | Hora de entrada |
@@ -1047,7 +1047,7 @@ queda en negro, que es el comportamiento esperado.
 |---|---|---|
 | 1 | Pulsar Buscar cajones | La barra avanza de 0 a 100 en pasos de 10 |
 | 2 | Esperar a que termine | La barra se oculta y aparece la lista, sin brinco |
-| 3 | Pulsar CANCELAR en la sincronización | El progreso circular desaparece |
+| 3 | ~~Pulsar CANCELAR en la sincronización~~ | Se quitó en el C.0 de `FASES2.md`: la fila no estaba ligada a ninguna carga |
 | 4 | Arrastrar el SeekBar al extremo | Muestra «8 horas» y recalcula el horario |
 | 5 | Elegir una fecha | Se muestra con el mes correcto |
 | 6 | Intentar elegir una fecha pasada | Los días anteriores están deshabilitados |

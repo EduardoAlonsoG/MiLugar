@@ -198,8 +198,6 @@
 
     <!-- ProgressBar en la selección de lugar (Lote 3.1) -->
     <string name="accion_buscar_cajones">Buscar cajones</string>
-    <string name="accion_cancelar">CANCELAR</string>
-    <string name="msg_sincronizando">Sincronizando lugares…</string>
     <string name="formato_porcentaje" translatable="false">%1$d %%</string>
 
     <!-- SeekBar de duración (Lote 3.2). getQuantityString elige singular o plural -->

@@ -94,6 +94,12 @@ C.6 se apoya en el flujo de apartar ya corregido.
 
 - **7 dic 2026 · C.0:** sin lista de errores todavía; se hará cuando el equipo termine las pruebas
   de la página «Pruebas de MiLugar».
+- **7 dic 2026 · C.0, error 1:** al abrir la selección con el FAB, «Sincronizando lugares…» giraba
+  sin terminar. Causa: era la demostración del Lote 3.1, un `ProgressBar` indeterminado que no
+  estaba ligado a ninguna carga y sólo se ocultaba con CANCELAR. Se quitó la fila
+  (`llSincronizacion`), su botón y las cadenas `accion_cancelar` y `msg_sincronizando`. La carga
+  real ya la indica `pbCargando` en `NivelFragment`, que sigue evidenciando el circular y el `GONE`
+  de D3.2.
 - **7 dic 2026 · C.1:** escrito. Modelos, repositorios y reglas en `firebase/`. Compila y pasa lint.
   Las reglas nuevas ya están publicadas en la consola.
 - **7 dic 2026 · C.7:** hecho. `CajonRepository` lee los cajones de Firestore y `NivelFragment` ya

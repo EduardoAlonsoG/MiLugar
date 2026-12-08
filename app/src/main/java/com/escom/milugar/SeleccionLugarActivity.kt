@@ -32,7 +32,8 @@ import java.util.Calendar
  * Selección y reserva de un cajón. Es la pantalla que más cambia en el proyecto:
  *
  * - Fase 2: diálogo de apartado, paso de datos y notificación.
- * - Fase 3: ProgressBar de búsqueda y sincronización, e ida y vuelta a FechaHoraActivity.
+ * - Fase 3: ProgressBar de búsqueda e ida y vuelta a FechaHoraActivity. La fila de
+ *   sincronización (ProgressBar circular) se quitó en el C.0: no estaba ligada a ninguna carga.
  * - Fase 4: menú de opciones (4.1), lista con RecyclerView en fragments (4.3), SearchView (4.4),
  *   pestañas con ViewPager2 (4.5) y Spinner de vehículo (4.6).
  * - Lotes C: cajones de Firestore (C.7), disponibilidad según la fecha y el horario (C.8) y
@@ -83,7 +84,6 @@ class SeleccionLugarActivity : AppCompatActivity() {
 
         binding.btnApartarLugar.setOnClickListener { apartarLugar() }
         binding.btnBuscarCajones.setOnClickListener { buscarCajones() }
-        binding.btnCancelarSincronizacion.setOnClickListener { cancelarSincronizacion() }
         binding.btnElegirFechaHora.setOnClickListener { abrirFechaHora() }
     }
 
@@ -321,11 +321,6 @@ class SeleccionLugarActivity : AppCompatActivity() {
         for (fragment in supportFragmentManager.fragments) {
             if (fragment is NivelFragment) fragment.cargarCajones()
         }
-    }
-
-    /** ProgressBar circular. GONE la quita y libera su espacio (D3.2). */
-    private fun cancelarSincronizacion() {
-        binding.llSincronizacion.visibility = View.GONE
     }
 
     // ---------------------------------------------------------------- Fase 2 · Apartar

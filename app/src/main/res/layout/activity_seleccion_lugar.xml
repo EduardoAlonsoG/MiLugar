@@ -47,41 +47,6 @@
             android:paddingTop="@dimen/espaciado_chico"
             android:paddingEnd="@dimen/espaciado_lateral">
 
-            <!-- Lote 3.1 · ProgressBar circular: sincronización sin duración conocida.
-                 CANCELAR pone la fila en GONE: desaparece y libera su espacio (D3.2) -->
-            <LinearLayout
-                android:id="@+id/llSincronizacion"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ProgressBar
-                    android:id="@+id/pbSincronizacion"
-                    style="?android:attr/progressBarStyleSmall"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:indeterminate="true" />
-
-                <TextView
-                    android:id="@+id/tvSincronizando"
-                    style="@style/MiLugar.Subtitulo"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/espaciado_chico"
-                    android:layout_weight="1"
-                    android:text="@string/msg_sincronizando" />
-
-                <Button
-                    android:id="@+id/btnCancelarSincronizacion"
-                    style="@style/Widget.MaterialComponents.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/accion_cancelar"
-                    android:textColor="@color/blue_action" />
-
-            </LinearLayout>
-
             <!-- Lote 4.6 · Spinner: con qué vehículo se aparta -->
             <LinearLayout
                 android:id="@+id/llVehiculo"
