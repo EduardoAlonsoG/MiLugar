@@ -100,6 +100,13 @@ C.6 se apoya en el flujo de apartar ya corregido.
   (`llSincronizacion`), su botón y las cadenas `accion_cancelar` y `msg_sincronizando`. La carga
   real ya la indica `pbCargando` en `NivelFragment`, que sigue evidenciando el circular y el `GONE`
   de D3.2.
+- **7 dic 2026 · C.0, error 2:** «Buscar cajones» mostraba «0 cajones» y «Todavía no hay cajones
+  cargados». Causa: la colección `cajones` no existe en Firestore; la carga del C.7 nunca llegó y su
+  código ya se había borrado. Se vuelve a poner la carga, **temporal**: `data/CargaCajones.kt`, el
+  elemento «Cargar cajones» del menú de la selección (sólo en debug) y sus cadenas. Ahora el aviso
+  dice si Firestore rechazó la escritura por las reglas. Pasos: abrir la regla de escritura de
+  `cajones`, tocar «Cargar cajones», revisar en la consola los 100 documentos, regresar la regla a
+  `if false` y borrar la carga temporal.
 - **7 dic 2026 · C.1:** escrito. Modelos, repositorios y reglas en `firebase/`. Compila y pasa lint.
   Las reglas nuevas ya están publicadas en la consola.
 - **7 dic 2026 · C.7:** hecho. `CajonRepository` lee los cajones de Firestore y `NivelFragment` ya

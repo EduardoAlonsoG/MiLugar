@@ -379,6 +379,22 @@
     <!-- Lote C.8: la disponibilidad depende de la fecha y el horario -->
     <string name="msg_elige_fecha_primero">Elige primero la fecha y la hora para ver qué lugares están libres</string>
 
+    <!-- TEMPORAL · Lote C.0: carga única de los cajones. Se borra junto con data/CargaCajones.kt -->
+    <string name="menu_cargar_cajones">Cargar cajones</string>
+    <string name="msg_cargando_catalogo">Cargando los cajones…</string>
+    <string name="msg_catalogo_cargado">Listo. Cajones guardados en Firestore: %1$d</string>
+    <string name="msg_catalogo_fallido">Se guardaron %1$d y fallaron %2$d. Intenta de nuevo.</string>
+    <string name="msg_catalogo_sin_permiso">Firestore rechazó la carga: abre la regla de escritura de cajones y vuelve a intentar</string>
+    <string name="serie_nivel_1" translatable="false">A</string>
+    <string name="serie_nivel_2" translatable="false">B</string>
+    <!-- Serie, guion y dos dígitos: A-01 -->
+    <string name="formato_clave_cajon" translatable="false">%1$s-%2$02d</string>
+    <string-array name="zonas_carga">
+        <item>Área de alumnos</item>
+        <item>Área de docentes</item>
+        <item>Área de visitas</item>
+    </string-array>
+
     <!-- Reglas de seguridad (Lote 5.6) -->
     <string name="msg_permiso_denegado">No tienes permiso para ver esa información</string>
     <string name="msg_sin_sesion">Inicia sesión para continuar</string>
