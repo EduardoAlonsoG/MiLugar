@@ -85,6 +85,7 @@ Por decisión del equipo, esto se deja para después y **no se contempla en ning
 | 1 · Perfil | C.2, C.3 | Escrito; falta probarlo en el teléfono |
 | 4 · Pantallas que faltan | C.11 a C.14 | Escrito; falta probarlo en el teléfono |
 | 5 · Cierre | C.15, C.16 | Escrito; falta probarlo en el teléfono |
+| 6 · Mapa interactivo | C.17 | Escrito; falta asignar `lote` en Firestore y probarlo en el teléfono |
 
 **Orden recomendado:** C.0 → C.1 → Bloque 3 → Bloque 2 → Bloque 1 → Bloque 4 → Bloque 5. El
 Bloque 3 va antes porque sin él las reservas se traslapan y nunca cambian de estado; el Spinner del
@@ -221,6 +222,21 @@ C.6 se apoya en el flujo de apartar ya corregido.
   siete avisos de versiones más nuevas (las versiones están fijadas en `CLAUDE.md`; subirlas a mitad
   de semestre es un riesgo sin beneficio para la entrega) y dos `UseKtx` por `Uri.parse()`, que es
   lo visto en clase. Tablas de `CLAUDE.md` al día: pantallas 17 a 21, recursos y navegación.
+- **7 dic 2026 · C.17:** escrito, a partir del prompt `prompt-mapa-interactivo.md` y del dibujo
+  `campus-escom-3d.svg` que trajo el equipo. «Buscar en el mapa» abre `MapaCampusActivity` (campus
+  con los cuatro estacionamientos y sus libres) y de ahí `DetalleLoteActivity` (los cajones del
+  estacionamiento); «Continuar» regresa el cajón a la selección como si se tocara en la lista.
+  Diferencias con el prompt, por la regla de oro y lo que ya existe: no hay ViewModel (tabla 2.1 de
+  `FASES.md`), el resultado viaja con `startActivityForResult`, el zoom es con botones (DC.11) y el
+  detalle se arma con vistas, no con `Canvas` (DC.12). El SVG se convirtió con un script a
+  `res/drawable/mapa_campus.xml`; sus 24 textos no caben en un `VectorDrawable` y se ponen como
+  `TextView` encima. La regla de disponibilidad salió de `NivelFragment` a
+  `OcupacionRepository.marcarDisponibles()`, que ahora usan la lista y el mapa. Los cajones ganan el
+  campo `lote` (DC.10); para asignarlo hay una carga **temporal** (`data/CargaLotes.kt` y
+  «Asignar estacionamientos» en el menú de la selección, sólo en debug), con la regla de escritura
+  de `cajones` abierta un momento, igual que en el C.0. Mientras no se asigne, el mapa dice que los
+  cajones no tienen estacionamiento y los cuatro salen deshabilitados. El `MapaActivity` de la
+  tabla (A-01 a A-09) no cambia.
 
 ---
 
@@ -259,6 +275,25 @@ opera de madrugada.
 `cancelada`. «En curso» y «Concluida» se calculan en la app comparando la fecha y el horario con la
 hora del teléfono, así nadie tiene que actualizar el documento cuando pasa el tiempo.
 
+**DC.10 · Cada cajón dice en qué estacionamiento está.** El mapa interactivo (C.17) agrupa los
+cajones en los cuatro estacionamientos del dibujo del campus. `nivel` (serie A o B) y `zona`
+(alumnos, docentes, visitas) no sirven para eso, así que `Cajon` gana el campo `lote` con el id del
+grupo del SVG: `lote-oriente`, `lote-sur`, `lote-poniente-1` o `lote-poniente-2`. Reparto inicial,
+según lo dibujado: Oriente A-01 a A-50, Sur B-01 a B-34, Poniente 1 B-35 a B-42 y Poniente 2 B-43 a
+B-50. Se eligió un campo en Firestore y no derivarlo de la clave, para que las cantidades salgan de
+los datos y no del código.
+
+**DC.11 · Zoom del mapa con botones.** Pellizcar con dos dedos necesita `ScaleGestureDetector`, que
+no se vio en clase. El mapa del campus se acerca y aleja con botones + y −, y se recorre con
+`ScrollView` y `HorizontalScrollView`. El zoom llega hasta 2 veces el ancho de la pantalla: el
+`VectorDrawable` se pinta en un bitmap del tamaño de la vista y más grande gastaría demasiada
+memoria.
+
+**DC.12 · El detalle del estacionamiento se arma con vistas.** Una vista propia con `Canvas` y
+`onDraw()` no se vio en clase. Cada cajón es un `TextView` creado en código dentro de filas de
+`LinearLayout`, como los círculos del `MapaActivity` de la Fase 1. La geometría de las filas vive en
+`model/GeometriaCampus.kt`, el único archivo que hay que tocar cuando se midan los lugares reales.
+
 **DC.9 · Las reglas viven también en el repositorio.** Las reglas de seguridad se publican a mano en
 la consola, pero su texto vigente se guarda en `firebase/firestore.rules` y
 `firebase/database.rules.json`, para que el equipo copie siempre la misma versión.
@@ -281,7 +316,7 @@ usuarios/
 | Colección | Documento | Contenido | Quién lo usa |
 |---|---|---|---|
 | `reservas` | `{folio}` | `Reserva` (ya existe) | C.9, C.10 |
-| `cajones` | `{clave}` | `Cajon`: clave, nivel, zona | C.7, C.8 |
+| `cajones` | `{clave}` | `Cajon`: clave, nivel, zona, lote (DC.10) | C.7, C.8, C.17 |
 | `ocupaciones` | `{clave}_{yyyyMMdd}` | `Ocupacion`: cajon, fecha y lista de `Bloque` (folio, inicio, fin) | C.8, C.9, C.10 |
 | `avisos` | id automático | `Aviso`: uid, tipo, folio, cajon, texto, creado | C.9, C.10, C.11 |
 | `calificaciones` | `{uid}` | `Calificacion`: uid, estrellas, comentario, fecha | C.13 |
@@ -487,6 +522,22 @@ no.
 > quedó). Corre `lintDebug` y corrige lo que salga. Actualiza la deuda de la sección 7, la tabla de
 > estado de este archivo, y las tablas de pantallas, recursos y navegación de `CLAUDE.md`.
 
+### Bloque 6 · Mapa interactivo
+
+#### Lote C.17 · Elegir el cajón en el mapa del campus
+
+> Agrega «Buscar en el mapa» entre «Buscar cajones» y el progreso de la búsqueda. Abre
+> `MapaCampusActivity` con la fecha y el horario elegidos: el campus (`mapa_campus`, convertido del
+> SVG) con un área táctil por estacionamiento que muestra sus libres y queda gris si no tiene. Al
+> tocarla abre `DetalleLoteActivity`, que dibuja los cajones del estacionamiento con vistas (DC.12)
+> según `GeometriaCampus`, verdes si están libres y rojos si no. Tocar uno verde lo elige;
+> «Continuar» revisa que siga libre y lo regresa a la selección con `startActivityForResult`. La
+> disponibilidad sale de `OcupacionRepository.marcarDisponibles()`, la misma que usa la lista.
+
+**Verificar:** con el campo `lote` asignado, el mapa muestra los libres de cada estacionamiento;
+elegir un cajón en el detalle lo deja como «Cajón elegido» en la selección, y «Apartar» funciona
+igual que desde la lista. Un estacionamiento sin libres no responde al toque.
+
 ---
 
 ## 7. Tareas manuales del equipo
@@ -500,6 +551,8 @@ no.
 | Poner el video en `app/src/main/res/raw/tutorial_milugar.mp4` y avisar para cambiar a `R.raw` | Cuando lo tengan | Pendiente |
 | Confirmar la fecha de fin de semestre (`FIN_SEMESTRE_*` en `FechaHoraActivity`) | Antes de entregar | Pendiente |
 | Probar en el teléfono los lotes C.2 a C.16 y mandar la lista de errores (C.0) | Ahora | Pendiente |
+| Abrir la escritura de `cajones`, tocar «Asignar estacionamientos» y cerrarla; avisar para borrar la carga temporal | Para probar el C.17 | Pendiente |
+| Medir los lugares reales de cada estacionamiento y ajustar `model/GeometriaCampus.kt` | Cuando puedan | Pendiente |
 
 ---
 
@@ -512,5 +565,7 @@ no.
 4. No hay pruebas automatizadas.
 5. El folio es aleatorio (1 a 9999 por año). Si choca con el de otra cuenta, las reglas rechazan la
    escritura y la persona tiene que volver a intentar (bitácora del C.9).
-6. El mapa sólo representa A-01 a A-09 de los 100 cajones (C.14).
+6. El mapa de la tabla (`MapaActivity`) sólo representa A-01 a A-09 de los 100 cajones (C.14). El
+   mapa del campus (C.17) sí muestra los 100, pero el reparto entre estacionamientos (DC.10) y la
+   geometría de las filas son una aproximación hasta que se midan los lugares reales.
 7. Nueve avisos de lint que se dejan a propósito (bitácora del C.16).

@@ -382,4 +382,66 @@
     <!-- Reglas de seguridad (Lote 5.6) -->
     <string name="msg_permiso_denegado">No tienes permiso para ver esa información</string>
     <string name="msg_sin_sesion">Inicia sesión para continuar</string>
+    <!-- Mapa interactivo para elegir cajón (Lote C.17) -->
+    <string name="accion_buscar_en_mapa">Buscar en el mapa</string>
+    <string name="titulo_mapa_campus">Elige un estacionamiento</string>
+    <string name="simbolo_acercar" translatable="false">+</string>
+    <string name="simbolo_alejar" translatable="false">−</string>
+    <string name="desc_acercar">Acercar el mapa</string>
+    <string name="desc_alejar">Alejar el mapa</string>
+    <string name="msg_cargando_disponibilidad">Revisando qué lugares están libres…</string>
+    <string name="msg_toca_estacionamiento">Toca un estacionamiento para ver sus cajones</string>
+    <string name="msg_lotes_sin_asignar">Los cajones todavía no tienen estacionamiento asignado</string>
+    <plurals name="libres_lote">
+        <item quantity="one">%d libre</item>
+        <item quantity="other">%d libres</item>
+    </plurals>
+    <!-- Nombre del estacionamiento y cuántos cajones libres tiene, para TalkBack -->
+    <plurals name="desc_lote_libres">
+        <item quantity="one">%2$s, %1$d cajón libre</item>
+        <item quantity="other">%2$s, %1$d cajones libres</item>
+    </plurals>
+    <string name="desc_lote_sin_libres">%1$s, sin cajones libres en tu horario</string>
+    <string name="lote_oriente">Estacionamiento Oriente</string>
+    <string name="lote_oriente_corto">Oriente</string>
+    <string name="lote_sur">Estacionamiento Sur</string>
+    <string name="lote_sur_corto">Sur</string>
+    <string name="lote_poniente_1">Estacionamiento Poniente 1</string>
+    <string name="lote_poniente_1_corto">Poniente 1</string>
+    <string name="lote_poniente_2">Estacionamiento Poniente 2</string>
+    <string name="lote_poniente_2_corto">Poniente 2</string>
+    <!-- Textos del dibujo del campus (GeometriaCampus.ETIQUETAS) -->
+    <string name="campus_edificio_gobierno">Edificio de Gobierno</string>
+    <string name="campus_celex">CELEX</string>
+    <string name="campus_biorrobotica">Bio-Robótica</string>
+    <string name="campus_urban_data_lab">Urban Data Lab</string>
+    <string name="campus_edificio_ia">Edificio de IA</string>
+    <string name="campus_edificio_principal">Edificio principal</string>
+    <string name="campus_ala_poniente">Ala poniente</string>
+    <string name="campus_fabrica_software">Fábrica de Software</string>
+    <string name="campus_cic_edificio">Centro de Investigación en Computación</string>
+    <string name="campus_planta_composta">Planta de Composta</string>
+    <string name="campus_condesi_ipn">Condesi IPN</string>
+    <string name="campus_escom">ESCOM</string>
+    <string name="campus_escom_nombre">Escuela Superior de Cómputo</string>
+    <string name="campus_cic">CIC</string>
+    <string name="campus_cic_nombre">Centro de Investigación en Computación</string>
+    <string name="campus_cidetec">CIDETEC</string>
+    <string name="campus_cidetec_nombre">Centro de Innovación y Desarrollo Tec.</string>
+    <string name="campus_condesi">CONDESI</string>
+    <string name="campus_condesi_nombre">Pabellones y áreas verdes</string>
+    <!-- Detalle de un estacionamiento -->
+    <string name="elegido">Elegido</string>
+    <string name="pasillo">Pasillo</string>
+    <string name="accion_reintentar">Reintentar</string>
+    <string name="msg_toca_cajon_libre">Toca un cajón verde para elegirlo</string>
+    <string name="msg_cajon_seleccionado">Se seleccionó cajón %1$s</string>
+    <string name="msg_lote_sin_cajones">Este estacionamiento todavía no tiene cajones</string>
+    <string name="desc_lugar_elegido">Cajón %1$s elegido</string>
+    <!-- TEMPORAL · Lote C.17: asignación única del campo lote. Se borra con data/CargaLotes.kt -->
+    <string name="menu_asignar_lotes">Asignar estacionamientos</string>
+    <string name="msg_asignando_lotes">Asignando los estacionamientos…</string>
+    <string name="msg_lotes_asignados">Listo. Cajones con estacionamiento: %1$d</string>
+    <string name="msg_lotes_fallidos">Se asignaron %1$d y fallaron %2$d. Intenta de nuevo.</string>
+    <string name="msg_lotes_sin_permiso">Firestore rechazó la asignación: abre la regla de escritura de cajones y vuelve a intentar</string>
 </resources>

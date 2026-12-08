@@ -25,4 +25,10 @@
     <!-- Fase 4: tarjeta del cajón -->
     <dimen name="elevacion_tarjeta">2dp</dimen>
     <dimen name="padding_chip">4dp</dimen>
+    <!-- Lote C.17 · Mapa interactivo -->
+    <dimen name="tamano_cajon">48dp</dimen>   <!-- celda de un cajón: área táctil mínima -->
+    <dimen name="margen_cajon">3dp</dimen>
+    <dimen name="alto_pasillo">24dp</dimen>
+    <dimen name="grosor_borde_lote">2dp</dimen>
+    <dimen name="tamano_boton_zoom">48dp</dimen>
 </resources>

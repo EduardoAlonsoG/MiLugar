@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote C.17 · Mapa interactivo, nivel 2: los cajones de un estacionamiento.
+    Las filas se dibujan en código dentro de llFilas, con vistas (DC.12), a partir de la geometría
+    de GeometriaCampus y de los cajones que lleguen de Firestore. Secundaria: flecha de regreso.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/clRaiz"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    tools:context=".DetalleLoteActivity">
+
+    <!-- El tema es NoActionBar: esta Toolbar hace de barra superior (D0.5) -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/tbDetalleLote"
+        style="@style/MiLugar.BarraSuperior"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:subtitleTextColor="@color/white"
+        tools:title="@string/lote_oriente" />
+
+    <!-- Leyenda: forma y color, para no depender sólo del color -->
+    <LinearLayout
+        android:id="@+id/llLeyenda"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/espaciado_lateral"
+        android:layout_marginTop="@dimen/espaciado_chico"
+        android:layout_marginEnd="@dimen/espaciado_lateral"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbDetalleLote">
+
+        <View
+            android:id="@+id/vLeyendaLibre"
+            style="@style/MiLugar.Lugar"
+            android:background="@drawable/bg_cajon_libre" />
+
+        <TextView
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/disponible" />
+
+        <View
+            android:id="@+id/vLeyendaOcupado"
+            style="@style/MiLugar.Lugar"
+            android:layout_marginStart="@dimen/espaciado_medio"
+            android:background="@drawable/bg_cajon_ocupado" />
+
+        <TextView
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ocupado" />
+
+        <!-- isSelected = true en código: así se ve como un cajón elegido -->
+        <View
+            android:id="@+id/vLeyendaElegido"
+            style="@style/MiLugar.Lugar"
+            android:layout_marginStart="@dimen/espaciado_medio"
+            android:background="@drawable/bg_cajon_libre" />
+
+        <TextView
+            style="@style/MiLugar.Subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/elegido" />
+
+    </LinearLayout>
+
+    <!-- Las filas de cajones, y encima el progreso o el mensaje, en el mismo espacio -->
+    <FrameLayout
+        android:id="@+id/flContenido"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/espaciado_chico"
+        app:layout_constraintBottom_toTopOf="@id/llSeleccion"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/llLeyenda">
+
+        <ScrollView
+            android:id="@+id/svCajones"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <HorizontalScrollView
+                android:id="@+id/hsvCajones"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:id="@+id/llFilas"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/espaciado_lateral" />
+
+            </HorizontalScrollView>
+
+        </ScrollView>
+
+        <LinearLayout
+            android:id="@+id/llEstado"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/espaciado_medio"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@+id/pbCargando"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:indeterminate="true" />
+
+            <TextView
+                android:id="@+id/tvEstado"
+                style="@style/MiLugar.Subtitulo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:gravity="center"
+                android:text="@string/msg_cargando_disponibilidad" />
+
+            <Button
+                android:id="@+id/btnReintentar"
+                style="@style/MiLugar.BotonSecundario"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/accion_reintentar"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/llSeleccion"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/espaciado_lateral"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tvSeleccion"
+            style="@style/MiLugar.Etiqueta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:accessibilityLiveRegion="polite"
+            android:text="@string/msg_toca_cajon_libre" />
+
+        <Button
+            android:id="@+id/btnContinuar"
+            style="@style/MiLugar.BotonPrimario"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/espaciado_chico"
+            android:enabled="false"
+            android:text="@string/accion_continuar" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

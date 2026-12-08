@@ -100,19 +100,14 @@ class NivelFragment : Fragment() {
         )
     }
 
-    /** Lote C.8 · Segunda lectura: qué cajones tienen un bloque que se cruza con el horario. */
+    /**
+     * Lote C.8 · Segunda lectura: qué cajones tienen un bloque que se cruza con el horario.
+     * Lote C.17: la regla vive en OcupacionRepository, la misma que usa el mapa.
+     */
     private fun marcarOcupados(numero: Int, cajones: List<Cajon>, fecha: String, inicio: Int, fin: Int) {
-        OcupacionRepository.delDia(
-            fecha,
-            alRecibir = { ocupaciones ->
-                if (!esVigente(numero)) return@delDia
-                // Una ocupación por cajón en ese día (DC.6), así que se buscan por clave
-                val porCajon = ocupaciones.associateBy { it.cajon }
-                for (cajon in cajones) {
-                    cajon.disponible = porCajon[cajon.clave]?.estaLibre(inicio, fin) ?: true
-                }
-                mostrarCajones(cajones)
-            },
+        OcupacionRepository.marcarDisponibles(
+            cajones, fecha, inicio, fin,
+            alTerminar = { marcados -> if (esVigente(numero)) mostrarCajones(marcados) },
             alFallar = { error -> if (esVigente(numero)) mostrarError(error) }
         )
     }

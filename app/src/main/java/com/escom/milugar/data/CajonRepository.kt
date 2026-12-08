@@ -15,6 +15,7 @@ object CajonRepository {
 
     private const val COLECCION_CAJONES = "cajones"
     private const val CAMPO_NIVEL = "nivel"
+    private const val CAMPO_LOTE = "lote"
 
     private val db: FirebaseFirestore get() = FirebaseFirestore.getInstance()
 
@@ -25,6 +26,28 @@ object CajonRepository {
     fun delNivel(nivel: Int, alRecibir: (List<Cajon>) -> Unit, alFallar: (Exception) -> Unit) {
         db.collection(COLECCION_CAJONES)
             .whereEqualTo(CAMPO_NIVEL, nivel)
+            .get()
+            .addOnSuccessListener { resultado ->
+                val cajones = resultado.documents.mapNotNull { it.toObject(Cajon::class.java) }
+                alRecibir(cajones.sortedBy { it.clave })
+            }
+            .addOnFailureListener { error -> alFallar(error) }
+    }
+
+    /** Lote C.17 · Todos los cajones, para contar los libres de cada estacionamiento del mapa. */
+    fun todos(alRecibir: (List<Cajon>) -> Unit, alFallar: (Exception) -> Unit) {
+        db.collection(COLECCION_CAJONES)
+            .get()
+            .addOnSuccessListener { resultado ->
+                alRecibir(resultado.documents.mapNotNull { it.toObject(Cajon::class.java) })
+            }
+            .addOnFailureListener { error -> alFallar(error) }
+    }
+
+    /** Lote C.17 · Los cajones de un estacionamiento (campo `lote`), ordenados por clave. */
+    fun delLote(lote: String, alRecibir: (List<Cajon>) -> Unit, alFallar: (Exception) -> Unit) {
+        db.collection(COLECCION_CAJONES)
+            .whereEqualTo(CAMPO_LOTE, lote)
             .get()
             .addOnSuccessListener { resultado ->
                 val cajones = resultado.documents.mapNotNull { it.toObject(Cajon::class.java) }

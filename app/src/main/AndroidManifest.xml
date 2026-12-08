@@ -75,6 +75,13 @@
             android:name=".ContactanosActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Lote C.17 · Mapa interactivo para elegir cajón -->
+        <activity
+            android:name=".MapaCampusActivity"
+            android:exported="false" />
+        <activity
+            android:name=".DetalleLoteActivity"
+            android:exported="false" />
         <!-- Lote C.11 -->
         <activity
             android:name=".NotificacionesActivity"

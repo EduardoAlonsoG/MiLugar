@@ -1,6 +1,7 @@
 package com.escom.milugar
 
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
@@ -10,8 +11,10 @@ import android.widget.ArrayAdapter
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
+import androidx.core.content.ContextCompat
 import com.escom.milugar.data.AuthRepository
 import com.escom.milugar.data.AvisoRepository
+import com.escom.milugar.data.CargaLotes
 import com.escom.milugar.data.NivelPagerAdapter
 import com.escom.milugar.data.ReservaRepository
 import com.escom.milugar.data.VehiculoRepository
@@ -84,6 +87,7 @@ class SeleccionLugarActivity : AppCompatActivity() {
 
         binding.btnApartarLugar.setOnClickListener { apartarLugar() }
         binding.btnBuscarCajones.setOnClickListener { buscarCajones() }
+        binding.btnBuscarEnMapa.setOnClickListener { abrirMapa() }
         binding.btnElegirFechaHora.setOnClickListener { abrirFechaHora() }
     }
 
@@ -191,6 +195,9 @@ class SeleccionLugarActivity : AppCompatActivity() {
         menuInflater.inflate(R.menu.menu_buscar, menu)
         menuInflater.inflate(R.menu.menu_seleccion, menu)
         configurarBusqueda(menu)
+        // TEMPORAL · Lote C.17: la asignación de estacionamientos sólo aparece en la versión debug
+        menu.findItem(R.id.action_asignar_lotes).isVisible =
+            (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
         return true
     }
 
@@ -208,8 +215,31 @@ class SeleccionLugarActivity : AppCompatActivity() {
                 limpiarSeleccion()
                 true
             }
+            R.id.action_asignar_lotes -> {
+                asignarLotes()
+                true
+            }
             // Incluye la flecha de regreso, que termina en onSupportNavigateUp()
             else -> super.onOptionsItemSelected(item)
+        }
+    }
+
+    /**
+     * TEMPORAL · Lote C.17. Pone el campo `lote` a los cajones de Firestore y dice cuántos se
+     * actualizaron. Se borra, junto con data/CargaLotes.kt, en cuanto la consola lo muestre.
+     */
+    private fun asignarLotes() {
+        Snackbar.make(binding.root, R.string.msg_asignando_lotes, Snackbar.LENGTH_SHORT).show()
+        CargaLotes.asignar { actualizados, fallidos, sinPermiso ->
+            val mensaje = when {
+                sinPermiso -> getString(R.string.msg_lotes_sin_permiso)
+                fallidos == 0 -> getString(R.string.msg_lotes_asignados, actualizados)
+                else -> getString(R.string.msg_lotes_fallidos, actualizados, fallidos)
+            }
+            Snackbar.make(binding.root, mensaje, Snackbar.LENGTH_INDEFINITE)
+                .setAction(R.string.accion_ok) { }
+                .setActionTextColor(ContextCompat.getColor(this, R.color.blue_action))
+                .show()
         }
     }
 
@@ -242,10 +272,41 @@ class SeleccionLugarActivity : AppCompatActivity() {
         startActivityForResult(Intent(this, FechaHoraActivity::class.java), CODIGO_FECHA_HORA)
     }
 
-    /** Recibe la fecha, la hora y la duración elegidas en FechaHoraActivity. */
+    /**
+     * Lote C.17 · Abre el mapa del campus con la fecha y el horario ya elegidos, para que muestre lo
+     * mismo que la lista. Sin horario no hay disponibilidad que mostrar.
+     */
+    private fun abrirMapa() {
+        if (fecha == null || hora == null) {
+            Snackbar.make(binding.root, R.string.msg_elige_fecha_primero, Snackbar.LENGTH_LONG).show()
+            return
+        }
+        val intent = Intent(this, MapaCampusActivity::class.java)
+        intent.putExtra(Extras.FECHA, fecha)
+        intent.putExtra(Extras.HORA, hora)
+        intent.putExtra(Extras.HORAS, horas)
+        @Suppress("DEPRECATION") // startActivityForResult es el mecanismo visto en clase
+        startActivityForResult(intent, CODIGO_MAPA)
+    }
+
+    /**
+     * Recibe la fecha, la hora y la duración elegidas en FechaHoraActivity.
+     * Lote C.17: también el cajón elegido en el mapa, que se toma igual que si se tocara en la lista.
+     */
     @Deprecated("Se conserva startActivityForResult, que es el mecanismo visto en clase")
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == CODIGO_MAPA && resultCode == RESULT_OK && data != null) {
+            val cajon = Cajon(
+                clave = data.getStringExtra(Extras.LUGAR).orEmpty(),
+                nivel = data.getIntExtra(Extras.NIVEL, 0),
+                zona = data.getStringExtra(Extras.ZONA).orEmpty(),
+                lote = data.getStringExtra(Extras.LOTE).orEmpty(),
+                disponible = true // El detalle acaba de revisar que sigue libre
+            )
+            if (cajon.clave.isNotEmpty()) elegirCajon(cajon)
+            return
+        }
         if (requestCode == CODIGO_FECHA_HORA && resultCode == RESULT_OK && data != null) {
             fecha = data.getStringExtra(Extras.FECHA)
             hora = data.getStringExtra(Extras.HORA)
@@ -495,5 +556,8 @@ class SeleccionLugarActivity : AppCompatActivity() {
 
         /** Identifica la respuesta de FechaHoraActivity en onActivityResult. */
         private const val CODIGO_FECHA_HORA = 3001
+
+        /** Lote C.17 · Identifica la respuesta de MapaCampusActivity (el cajón elegido en el mapa). */
+        private const val CODIGO_MAPA = 3006
     }
 }

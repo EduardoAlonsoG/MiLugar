@@ -192,6 +192,8 @@ construye conforme las lecciones dan las herramientas. El estado real está en l
 | 19 | `CambiarPasswordActivity` | `ConstraintLayout` | Formulario | Lote C.3 de `FASES2.md` |
 | 20 | `NotificacionesActivity` | `ConstraintLayout` | RecyclerView | Lote C.11 de `FASES2.md` |
 | 21 | `ContactanosActivity` | `ConstraintLayout` | Intent implícito, formulario | Lote C.12 de `FASES2.md` |
+| 22 | `MapaCampusActivity` | `ConstraintLayout` + `FrameLayout` | VectorDrawable con áreas táctiles encima | Lote C.17 de `FASES2.md` |
+| 23 | `DetalleLoteActivity` | `ConstraintLayout` | Cajones dibujados con vistas en código | Lote C.17 de `FASES2.md` |
 
 > La asignación de layouts de las nueve primeras no es arbitraria: está hecha para que **cada uno
 > de los cinco layouts de Lesson 6 aparezca al menos una vez** y quede evidenciado en el reporte.
@@ -222,6 +224,13 @@ hora actual, y el punto azul («seleccionado») y `dot_seleccionado` se borraron
 
 Debajo, una leyenda horizontal (Disponible, Ocupado) y el botón `Seleccionar lugar`. El mapa es
 informativo: la interacción real ocurre en `SeleccionLugarActivity`.
+
+**Mapa del campus (Lote C.17).** Es otra pantalla y no sustituye a la tabla. «Buscar en el mapa»
+de la selección abre `MapaCampusActivity`: el campus dibujado con el `VectorDrawable`
+`mapa_campus`, con un área táctil por estacionamiento que muestra cuántos cajones tiene libres.
+Desde ahí, `DetalleLoteActivity` dibuja los cajones de ese estacionamiento con vistas creadas en
+código y devuelve el elegido. Tampoco usa Google Maps. Su geometría está en
+`model/GeometriaCampus.kt`.
 
 ---
 
@@ -334,6 +343,18 @@ De la Fase 4 (ya existen):
 | `bg_chip_libre`, `bg_chip_ocupado` | Fondo redondeado del estado «Libre» u «Ocupado» en la tarjeta del cajón |
 | `bg_chip_en_curso`, `bg_chip_concluida` | Fondo del estado «En curso» (`seleccionado`) y «Concluida» (`text_muted`) en la tarjeta de la reserva (Lote C.10). «Activa» usa `bg_chip_libre` y «Cancelada» `bg_chip_ocupado`. El chip «Principal» de la tarjeta del vehículo (Lote C.4) reutiliza `bg_chip_en_curso` |
 | `ic_buscar` | Vector blanco, lupa del `SearchView` |
+
+Del Lote C.17 (mapa interactivo):
+
+| Recurso | Qué es |
+|---|---|
+| `mapa_campus` | `VectorDrawable` del campus, generado con un script desde `campus-escom-3d.svg`; sin textos |
+| `bg_lote_mapa`, `bg_chip_lote` | Área táctil y rótulo de un estacionamiento: azul en reposo, gris punteado si no tiene libres |
+| `bg_cajon_libre`, `bg_cajon_ocupado` | Celda de un cajón en el detalle: contorno verde (relleno azul si está elegido) o relleno rojo |
+| `res/color/texto_cajon.xml` | Texto de la celda libre: blanco si está elegida, navy si no |
+
+La geometría del mapa (áreas de los estacionamientos, textos y filas de cajones) vive en
+`model/GeometriaCampus.kt`.
 | `ic_agregar` | Vector blanco, el más del FAB |
 
 Los vectores se generan con **Vector Asset** (`res → New → Vector Asset`), que es un paso manual.
@@ -393,6 +414,7 @@ MenuPrincipal ──> Mapa / Vehiculos / Perfil
               ──> drawer con todas las secciones (desde Fase 4)
 Mapa          ──> SeleccionLugar ──> Confirmacion
 SeleccionLugar ──> FechaHora  (ida y vuelta, desde Fase 3)
+SeleccionLugar ──> MapaCampus ──> DetalleLote  (ida y vuelta con el cajón elegido, Lote C.17)
 Vehiculos     ──> AgregarVehiculo ──> Placa   (Placa desde Fase 3; desde el Lote C.16 sólo por aquí)
 Perfil        ──> EditarPerfil / CambiarPassword (desde los Lotes C.2 y C.3)
 Perfil        ──> Calificacion (desde Fase 3)

@@ -19,4 +19,7 @@ object Extras {
 
     /** Fase 4: pestaña con la que abre SeleccionLugarActivity (por ejemplo, Mis reservas). */
     const val PESTANA = "extra_pestana"
+
+    /** Lote C.17: id del estacionamiento del mapa, por ejemplo «lote-oriente» (GeometriaCampus). */
+    const val LOTE = "extra_lote"
 }

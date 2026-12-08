@@ -1,5 +1,6 @@
 package com.escom.milugar.data
 
+import com.escom.milugar.model.Cajon
 import com.escom.milugar.model.Ocupacion
 import com.google.firebase.firestore.FirebaseFirestore
 
@@ -37,6 +38,34 @@ object OcupacionRepository {
                 alRecibir(resultado.documents.mapNotNull { it.toObject(Ocupacion::class.java) })
             }
             .addOnFailureListener { error -> alFallar(error) }
+    }
+
+    /**
+     * Lote C.17 · La única regla de disponibilidad de la app: la usan la lista de cada nivel
+     * (NivelFragment) y el mapa (MapaCampusActivity y DetalleLoteActivity). Lee las ocupaciones
+     * del día y marca cada cajón como libre si ningún bloque se cruza con [inicio, fin) (DC.6).
+     * Los cajones que no tienen ocupación ese día quedan libres.
+     */
+    fun marcarDisponibles(
+        cajones: List<Cajon>,
+        fecha: String,
+        inicio: Int,
+        fin: Int,
+        alTerminar: (List<Cajon>) -> Unit,
+        alFallar: (Exception) -> Unit
+    ) {
+        delDia(
+            fecha,
+            alRecibir = { ocupaciones ->
+                // Una ocupación por cajón en ese día (DC.6), así que se buscan por clave
+                val porCajon = ocupaciones.associateBy { it.cajon }
+                for (cajon in cajones) {
+                    cajon.disponible = porCajon[cajon.clave]?.estaLibre(inicio, fin) ?: true
+                }
+                alTerminar(cajones)
+            },
+            alFallar = alFallar
+        )
     }
 
     /** La ocupación de un cajón en un día; si nadie lo ha apartado, una ocupación vacía. */

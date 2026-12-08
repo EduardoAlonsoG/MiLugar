@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Lote C.17 · Área táctil de un estacionamiento en el mapa del campus.
+    Reposo: contorno azul. Presionada: fondo claro con contorno más grueso.
+    Deshabilitada (sin cajones libres): contorno gris punteado, para no depender sólo del color.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="@dimen/grosor_borde_lote"
+                android:color="@color/text_muted"
+                android:dashWidth="6dp"
+                android:dashGap="4dp" />
+            <corners android:radius="@dimen/radio_esquina" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/borde_claro" />
+            <stroke
+                android:width="@dimen/grosor_borde_avatar"
+                android:color="@color/blue_action" />
+            <corners android:radius="@dimen/radio_esquina" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <stroke
+                android:width="@dimen/grosor_borde_lote"
+                android:color="@color/blue_action" />
+            <corners android:radius="@dimen/radio_esquina" />
+        </shape>
+    </item>
+</selector>

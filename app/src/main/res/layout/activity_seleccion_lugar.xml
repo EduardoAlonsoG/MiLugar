@@ -133,6 +133,15 @@
                 android:layout_marginTop="@dimen/espaciado_chico"
                 android:text="@string/accion_buscar_cajones" />
 
+            <!-- Lote C.17 · La misma búsqueda, pero eligiendo el cajón en el mapa del campus -->
+            <Button
+                android:id="@+id/btnBuscarEnMapa"
+                style="@style/MiLugar.BotonSecundario"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/espaciado_chico"
+                android:text="@string/accion_buscar_en_mapa" />
+
             <!-- Lote 3.1 · ProgressBar horizontal: avance de la búsqueda, de 10 en 10.
                  Empieza y termina en INVISIBLE: conserva su espacio y la lista no brinca (D3.2) -->
             <LinearLayout
