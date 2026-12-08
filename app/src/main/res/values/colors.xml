@@ -10,6 +10,9 @@
     <color name="text_muted">#8A94A6</color>
     <color name="destructive">#E53935</color>
     <color name="borde_claro">#E0E4EA</color>    <!-- bordes de inputs y tarjetas -->
+    <!-- Logo de MiLugar: sólo para los dibujos del logo y del icono, no para pantallas -->
+    <color name="logo_crema">#F6F1E8</color>
+    <color name="logo_ambar">#E8A33D</color>
     <color name="white">#FFFFFF</color>
     <!-- Parte de la paleta documentada en CLAUDE.md; hoy ninguna vista la usa -->
     <color name="black" tools:ignore="UnusedResources">#000000</color>

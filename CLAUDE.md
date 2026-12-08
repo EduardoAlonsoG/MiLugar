@@ -244,6 +244,8 @@ código y devuelve el elegido. Tampoco usa Google Maps. Su geometría está en
 <color name="text_muted">#8A94A6</color>
 <color name="destructive">#E53935</color>
 <color name="borde_claro">#E0E4EA</color>    <!-- bordes de inputs y tarjetas -->
+<color name="logo_crema">#F6F1E8</color>   <!-- sólo el logo y el icono -->
+<color name="logo_ambar">#E8A33D</color>   <!-- sólo el logo y el icono -->
 <color name="white">#FFFFFF</color>
 <color name="black">#000000</color>
 ```
@@ -252,7 +254,8 @@ código y devuelve el elegido. Tampoco usa Google Maps. Su geometría está en
 el Lote 0. El selector `res/color/texto_opcion.xml` de la Fase 1 se borró en la Fase 4, junto con
 el `RadioGroup` que lo usaba.
 
-**No inventes colores nuevos.** El color de acción de los Snackbar es `blue_action`. El de cerrar
+`logo_crema` y `logo_ambar` salen del logo que trajo el equipo y sólo se usan en sus dibujos
+(`ic_logo_milugar` e `ic_launcher_foreground`), nunca en pantallas. **No inventes colores nuevos.** El color de acción de los Snackbar es `blue_action`. El de cerrar
 sesión y acciones destructivas es `destructive`.
 
 ### `res/values/themes.xml`
@@ -325,8 +328,9 @@ Vectores que ya existen desde la Fase 1. **Reutilízalos, no crees otros con otr
 | Recurso | Dónde se usa |
 |---|---|
 | `ic_inicio`, `ic_mapa`, `ic_vehiculo`, `ic_perfil` | Barra inferior y menú principal. **`ic_vehiculo` va en singular.** En la Fase 4 los usan también la `BottomAppBar` y el drawer |
-| `ic_bell` | Notificaciones en el menú de opciones y en el menú principal. Es de un solo trazo, así que también sirve para `setSmallIcon` en la Fase 2; no se crea `ic_notificacion` |
-| `ic_logo_milugar` | Logo en Splash y Login |
+| `ic_bell` | Notificaciones en el menú de opciones y en el menú principal. Es de un solo trazo, y fue el `setSmallIcon` de la Fase 2. Desde que llegó el logo, el aviso usa `ic_logo_notificacion` |
+| `ic_logo_milugar` | Logo en Splash, Login y el encabezado del drawer: cajón abierto con palomita sobre fondo navy |
+| `ic_logo_notificacion` | El logo en blanco y sin fondo: icono chico (`setSmallIcon`) de los avisos |
 | `ic_reservaciones`, `ic_contacto`, `ic_salir`, `ic_editar`, `ic_candado`, `ic_chevron_derecha` | Renglones del menú principal y del perfil |
 | `ic_confirmado` | Palomita de `ConfirmacionActivity` |
 | `ic_reglamento`, `ic_tutorial` | Renglones Reglamento y Tutorial del menú principal (Fase 3) |
@@ -357,10 +361,12 @@ Los vectores se generan con **Vector Asset** (`res → New → Vector Asset`), q
 
 ### Icono de la app
 
-Pin de mapa con una "P" sobre fondo `navy_primary`. Generar con **Image Asset Studio**
-(`app → New → Image Asset`), tipo *Launcher Icons (Adaptive and Legacy)*. Definir `android:icon` y
-`android:roundIcon` en el manifest. **Pendiente:** hoy sigue el icono predeterminado de Android
-Studio en todas las densidades (deuda #6 de `FASES.md`).
+Cajón abierto (una U color `logo_crema`) con una palomita `logo_ambar`, sobre fondo
+`navy_primary`. Es un icono adaptativo en `mipmap-anydpi/ic_launcher.xml` e `ic_launcher_round.xml`:
+fondo `ic_launcher_background` y primer plano `ic_launcher_foreground`, que también es la capa
+monocromática. Los dos son vectores dibujados a mano a partir del PNG del equipo (no con Image
+Asset Studio). No hay versiones PNG/WebP por densidad: con `minSdk` 27 Android siempre usa el
+adaptativo, así que se borraron.
 
 ---
 

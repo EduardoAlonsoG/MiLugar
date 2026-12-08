@@ -255,6 +255,13 @@ C.6 se apoya en el flujo de apartar ya corregido.
   `dot_disponible`, `dot_ocupado`, `edificio_a`, `edificio_c`, `margen_celda`, `alto_celda_mapa`,
   `tab_nivel_1` y `tab_nivel_2`. `TableLayout` sigue en `ConfirmacionActivity` y
   `FechaHoraActivity`.
+- **7 dic 2026 · Logo:** el equipo trajo el logo (cajón abierto con palomita sobre azul marino) y
+  se puso en todos lados sin tocar código, salvo una línea: el icono de la app
+  (`ic_launcher_background` e `ic_launcher_foreground`, adaptativo y monocromático), el logo de
+  Splash, Login y el drawer (`ic_logo_milugar`) y el icono chico de los avisos
+  (`ic_logo_notificacion`, en `Notificaciones.kt`). Los vectores se midieron del PNG; sus colores
+  son `logo_crema` y `logo_ambar`, sólo para el logo. Se borraron los WebP por densidad del icono
+  predeterminado, que con `minSdk` 27 no se usaban. Cierra la deuda #6 de `FASES.md`.
 
 ---
 
@@ -565,7 +572,7 @@ igual que desde la lista. Un estacionamiento sin libres no responde al toque.
 | Publicar `firebase/firestore.rules` en la consola | Después del C.1 | Hecho |
 | Abrir y cerrar la escritura de `cajones` para la carga | Durante el C.7 | Carga hecha; confirmar que la regla volvió a `if false` |
 | Definir el teléfono y el horario reales de contacto (`telefono_contacto`, `uri_telefono_contacto`, `horario_atencion`) | Antes de entregar | Pendiente: hoy son el conmutador del IPN y un horario provisional |
-| Generar el icono de la app con Image Asset Studio (deuda #6) | Cuando quieran | Pendiente |
+| Generar el icono de la app (deuda #6) | Cuando quieran | Hecho: vectores a partir del logo del equipo |
 | Poner el video en `app/src/main/res/raw/tutorial_milugar.mp4` y avisar para cambiar a `R.raw` | Cuando lo tengan | Pendiente |
 | Confirmar la fecha de fin de semestre (`FIN_SEMESTRE_*` en `FechaHoraActivity`) | Antes de entregar | Pendiente |
 | Probar en el teléfono los lotes C.2 a C.16 y mandar la lista de errores (C.0) | Ahora | Pendiente |

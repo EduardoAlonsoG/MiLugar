@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Icono chico de las notificaciones: el logo sin fondo, en blanco. Android sólo usa la forma
+    (el canal alfa), así que va de un solo color. El viewport recorta el logo de 512 px a su
+    contenido para que llene los 24dp.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="264"
+    android:viewportHeight="264">
+    <group
+        android:translateX="-124"
+        android:translateY="-124">
+        <path
+            android:fillColor="@color/white"
+            android:pathData="M150,142H186V334H326V142H362V370H150Z" />
+        <path
+            android:pathData="M216,239.5L245,272.5L300.5,206.5"
+            android:strokeColor="@color/white"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="34.5" />
+    </group>
+</vector>

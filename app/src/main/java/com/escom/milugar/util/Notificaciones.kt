@@ -106,7 +106,7 @@ object Notificaciones {
 
         // 5. El aviso
         val notificacion = NotificationCompat.Builder(context, CANAL_RESERVAS)
-            .setSmallIcon(R.drawable.ic_bell)
+            .setSmallIcon(R.drawable.ic_logo_notificacion)
             .setContentTitle(context.getString(R.string.notif_reserva_titulo))
             .setContentText(context.getString(R.string.notif_reserva_texto, lugar, horario, folio))
             .setContentIntent(pendingIntent)
