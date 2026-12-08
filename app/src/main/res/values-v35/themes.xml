@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--
-        Android 15+ dibuja la app detrás de la barra de estado e ignora statusBarColor.
-        Se usan iconos oscuros para que se vean sobre el fondo blanco de las pantallas.
+        Android 15+ dibuja la app detrás de la barra de estado e ignora statusBarColor. Lo que se
+        ve ahí es el fondo de la ventana, así que bg_ventana trae una franja navy arriba; la barra
+        superior de cada pantalla, también navy, tapa lo que sobra. Iconos claros sobre el navy.
     -->
     <style name="Theme.MiLugar" parent="Base.Theme.MiLugar">
+        <item name="android:windowBackground">@drawable/bg_ventana</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Pantallas blancas sin barra superior: barra de estado blanca con iconos oscuros -->
+    <style name="Theme.MiLugar.PantallaClara" parent="Theme.MiLugar">
+        <item name="android:windowBackground">@color/white</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>
 </resources>

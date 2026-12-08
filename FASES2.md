@@ -262,6 +262,12 @@ C.6 se apoya en el flujo de apartar ya corregido.
   (`ic_logo_notificacion`, en `Notificaciones.kt`). Los vectores se midieron del PNG; sus colores
   son `logo_crema` y `logo_ambar`, sólo para el logo. Se borraron los WebP por densidad del icono
   predeterminado, que con `minSdk` 27 no se usaban. Cierra la deuda #6 de `FASES.md`.
+- **7 dic 2026 · Barra de estado:** se veía morada encima de la barra «MiLugar». Era el
+  `colorPrimaryDark` por defecto de Material Components, con el que `CoordinatorLayout` y
+  `DrawerLayout` pintan la barra de estado; ahora es `navy_primary`. En Android 15+, donde
+  `statusBarColor` se ignora, la ventana tiene una franja navy arriba (`bg_ventana`) e iconos
+  claros; Login, Recuperar contraseña y Bienvenida usan `Theme.MiLugar.PantallaClara` (barra
+  blanca, iconos oscuros). Sin cambios en Kotlin.
 
 ---
 

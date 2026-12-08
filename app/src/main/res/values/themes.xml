@@ -4,6 +4,11 @@
     <style name="Base.Theme.MiLugar" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/navy_primary</item>
         <item name="colorPrimaryVariant">@color/navy_primary</item>
+        <!--
+            CoordinatorLayout y DrawerLayout pintan ellos mismos el fondo de la barra de estado con
+            colorPrimaryDark. Material Components lo deja en morado (#3700B3) si no se define.
+        -->
+        <item name="colorPrimaryDark">@color/navy_primary</item>
         <item name="colorOnPrimary">@color/white</item>
         <item name="colorSecondary">@color/blue_action</item>
         <item name="android:windowBackground">@color/white</item>
@@ -12,4 +17,10 @@
 
     <!-- Tema que usa la app (se aplica en el AndroidManifest.xml) -->
     <style name="Theme.MiLugar" parent="Base.Theme.MiLugar" />
+
+    <!--
+        Pantallas blancas sin barra superior (Login, Recuperar contraseña, Bienvenida). Antes de
+        Android 15 son iguales al tema de la app; en values-v35 la barra de estado queda blanca.
+    -->
+    <style name="Theme.MiLugar.PantallaClara" parent="Theme.MiLugar" />
 </resources>

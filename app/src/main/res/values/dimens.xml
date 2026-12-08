@@ -13,6 +13,7 @@
     <dimen name="tamano_logo_chico">72dp</dimen>
     <dimen name="tamano_avatar">96dp</dimen>
     <dimen name="alto_header">160dp</dimen>
+    <dimen name="alto_franja_barra_estado">72dp</dimen> <!-- bg_ventana, Android 15+ -->
     <dimen name="tamano_lugar">16dp</dimen>   <!-- muestras de la leyenda del detalle -->
     <dimen name="margen_lugar">6dp</dimen>
     <dimen name="tamano_icono_grande">48dp</dimen>

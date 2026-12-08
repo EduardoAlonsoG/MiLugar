@@ -35,11 +35,13 @@
 
         <activity
             android:name=".LoginActivity"
+            android:theme="@style/Theme.MiLugar.PantallaClara"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".RecuperarPasswordActivity"
+            android:theme="@style/Theme.MiLugar.PantallaClara"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -102,6 +104,7 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".BienvenidaActivity"
+            android:theme="@style/Theme.MiLugar.PantallaClara"
             android:exported="false" />
 
         <!-- Fase 3 -->

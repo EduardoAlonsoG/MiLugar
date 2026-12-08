@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fondo de la ventana en Android 15+ (values-v35/themes.xml): blanco con una franja navy arriba
+    que queda detrás de la barra de estado. La franja es más alta que cualquier barra de estado;
+    el sobrante queda detrás de la barra superior navy de la pantalla y no se ve.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/white" />
+    <item
+        android:drawable="@color/navy_primary"
+        android:gravity="top"
+        android:height="@dimen/alto_franja_barra_estado" />
+</layer-list>

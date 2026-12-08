@@ -271,7 +271,15 @@ sesión y acciones destructivas es `destructive`.
 </style>
 ```
 
-Aplicar en `AndroidManifest.xml`: `android:theme="@style/Theme.MiLugar"`.
+Aplicar en `AndroidManifest.xml`: `android:theme="@style/Theme.MiLugar"`. El tema real se llama
+`Base.Theme.MiLugar` y además define `colorPrimaryDark` en `navy_primary`: `CoordinatorLayout` y
+`DrawerLayout` pintan con él la barra de estado, y sin él sale el morado de Material Components.
+
+**Barra de estado en Android 15+.** Ahí `statusBarColor` se ignora y se ve el fondo de la
+ventana. `values-v35/themes.xml` usa `bg_ventana` (blanco con una franja navy de
+`alto_franja_barra_estado` arriba, que la barra superior tapa) e iconos claros. Login, Recuperar
+contraseña y Bienvenida no tienen barra superior y usan `Theme.MiLugar.PantallaClara`: barra de
+estado blanca con iconos oscuros.
 
 ### `res/values/styles.xml`
 
